@@ -1,6 +1,0 @@
-name=Wandering Hordes - The Walking Dead preset (Zondre fork)
-id=ZondreWanderingHordesWalkingDead
-description=Preset of "Wandering Hordes" that created based on the The Walking Dead TV series. Zombies rarely migrate, but when they do, they move in large hordes. You can change the settings in the sandbox options. Zondre server fork of Wandering Hordes (original Workshop 3759920384): excludes Project A-Life NPCs and never materializes zombies before fences are verified.
-incompatible=ZondreWanderingHordes,ZondreWanderingHordes28DaysLater,ZondreWanderingHordesVanillaPlus,ZondreWanderingHordesNightPredators
-poster=poster.png
-require=ZondreWanderingHordesCore

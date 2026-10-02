@@ -1,6 +1,0 @@
-name=Wandering Hordes - Vanilla+ Lite preset
-id=WanderingHordesVanillaPlus
-description=Preset of "Wandering Hordes" that has a slight impact on gameplay and is more in line with vanilla gameplay. It's better suited for casual players. You can change the settings in the sandbox options.
-incompatible=WanderingHordes,WanderingHordes28DaysLater,WanderingHordesWalkingDead
-poster=poster.png
-require=WanderingHordesCore

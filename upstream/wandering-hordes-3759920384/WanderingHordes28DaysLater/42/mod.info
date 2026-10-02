@@ -1,6 +1,0 @@
-name=Wandering Hordes - 28 Days Later preset
-id=WanderingHordes28DaysLater
-description=Preset of "Wandering Hordes" that designed to keep you constantly on edge. Nowhere is safe - zombies aggressively roam the map. Best suited for experienced players. You can change the settings in the sandbox options.
-incompatible=WanderingHordes,WanderingHordesVanillaPlus,WanderingHordesWalkingDead
-poster=poster.png
-require=WanderingHordesCore

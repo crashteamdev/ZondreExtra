@@ -1,2 +1,4 @@
 .idea/
 .DS_Store
+# Project A-Life sources: third-party, 37 MB, kept locally as reference only
+/alife/
