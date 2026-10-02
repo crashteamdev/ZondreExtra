@@ -1,4 +1,5 @@
-if isServer() then return end
+-- Zondre: moved from client/ to shared/ and loaded on the server too, the server-side
+-- horde brain (server/ZWZ_HordeBrain.lua) works with the same vectors
 
 WZVector = {}
 

@@ -119,6 +119,14 @@ function PZ.newWorld(opts)
             getZ = function(s) return s.z end,
             isSolidFloor = function() return z == 0 end })
     end
+    -- the zombies the engine has loaded (dead or removed ones drop out)
+    function world.cell:getZombieList()
+        local list = {}
+        for _, z in ipairs(world.zombies) do
+            if not z.dead and z.exists then table.insert(list, z) end
+        end
+        return PZ.javaList(list)
+    end
     return world
 end
 
@@ -137,6 +145,8 @@ function World:addZombie(x, y, opts)
         __class = "IsoZombie",
         _world = self,
         id = self.nextZombieId,
+        onlineId = opts.onlineId or self.nextZombieId,
+        owner = opts.owner,
         x = x, y = y, z = opts.z or 0,
         modData = opts.modData or {},
         vars = opts.vars or {},
@@ -167,7 +177,19 @@ Zombie.hasModData = function(z) return next(z.modData) ~= nil end
 Zombie.GetVariable = function(z, name) return z.vars[name] end
 Zombie.getVariableString = function(z, name) return z.vars[name] end
 Zombie.SetVariable = function(z, name, value) z.vars[name] = tostring(value) end
-Zombie.isRemoteZombie = function(z) return z.remote end
+Zombie.getOnlineID = function(z) return z.onlineId end
+Zombie.getOwnerPlayer = function(z) return rawget(z, "owner") end
+-- With an owner set, "remote" depends on the VM asking: the owner's client
+-- simulates the zombie, every other client and the server see a remote one.
+Zombie.isRemoteZombie = function(z)
+    local owner = rawget(z, "owner")
+    local env = z._world.currentEnv
+    if owner ~= nil and env ~= nil then
+        if env.mode == "server" then return true end
+        if env.mode == "client" then return env.localPlayer ~= owner end
+    end
+    return z.remote
+end
 Zombie.isDead = function(z) return z.dead end
 Zombie.isExistInTheWorld = function(z) return z.exists end
 Zombie.getTarget = function(z) return rawget(z, "target") end
@@ -186,9 +208,10 @@ Zombie.getCurrentStateName = function(z)
 end
 
 local function recordPath(z, kind, x, y, zz)
+    local env = z._world.currentEnv
     z.path = { x = x, y = y, z = zz, kind = kind }
     table.insert(z.paths, { x = x, y = y, z = zz, kind = kind, tick = z._world.tick or 0,
-        fromX = z.x, fromY = z.y })
+        fromX = z.x, fromY = z.y, by = env and env.name })
 end
 Zombie.pathToLocation = function(z, x, y, zz) recordPath(z, "location", x, y, zz) end
 Zombie.pathToLocationF = function(z, x, y, zz) recordPath(z, "location", x, y, zz) end
@@ -254,6 +277,9 @@ function PZ.newEnv(world, opts)
 
     local env = setmetatable({}, { __index = _G })
     env._G = env
+    env.mode = mode
+    env.name = opts.name or mode
+    env.localPlayer = opts.localPlayer
     env.logs = {}
     env.world = world
 
@@ -317,8 +343,12 @@ function PZ.newEnv(world, opts)
     env.getGameTime = function() return gameTime end
 
     -- players / world ---------------------------------------------------------------
-    env.IsoPlayer = { getPlayers = function() return PZ.javaList(world.players) end }
-    env.getPlayer = function() return world.players[1] end
+    -- a client VM with a localPlayer only sees that player as local
+    env.IsoPlayer = { getPlayers = function()
+        if env.localPlayer ~= nil then return PZ.javaList({ env.localPlayer }) end
+        return PZ.javaList(world.players)
+    end }
+    env.getPlayer = function() return env.localPlayer or world.players[1] end
     env.getSpecificPlayer = function(i) return world.players[i + 1] end
     env.getNumActivePlayers = function() return #world.players end
     env.getOnlinePlayers = function() return PZ.javaList(world.players) end
@@ -349,7 +379,15 @@ function PZ.newEnv(world, opts)
             table.insert(env.sentServerCommands, { player = a, module = b, command = c, args = d })
         end
     end
-    env.sendClientCommand = function() end
+    -- sendClientCommand(module, command, args) or (player, module, command, args)
+    env.sentClientCommands = {}
+    env.sendClientCommand = function(a, b, c, d)
+        if type(a) == "string" then
+            table.insert(env.sentClientCommands, { module = a, command = b, args = c })
+        else
+            table.insert(env.sentClientCommands, { player = a, module = b, command = c, args = d })
+        end
+    end
 
     env.print = function(...)
         local parts = {}

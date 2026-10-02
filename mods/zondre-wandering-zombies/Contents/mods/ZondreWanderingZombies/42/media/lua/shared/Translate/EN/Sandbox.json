@@ -344,6 +344,8 @@
     "Sandbox_WanderingZombies_HoursSurvived_tooltip": "Minimum amount of hours a player needs to of survived before zeds will home in on them",
 
     "Sandbox_ZondreHordes": "Wandering Zombies: Zondre Hordes",
+    "Sandbox_ZondreHordes_ServerHordes": "Server-Side Hordes",
+    "Sandbox_ZondreHordes_ServerHordes_tooltip": "The server forms and leads hordes for all zombies, whoever's client simulates them, and sends paths to the owning clients<br>Zombies near different players can join one horde, and a horde survives a change of owner<br>Off = the original client-side hordes, each client groups only its own zombies",
     "Sandbox_ZondreHordes_Growth": "Gradual Growth",
     "Sandbox_ZondreHordes_Growth_tooltip": "Hordes start as small seeds and grow by recruiting nearby lone zombies one at a time<br>Replaces the instant recruitment of the original mod<br>Turn off together with Cohesion to get the original Wandering Zombies hordes",
     "Sandbox_ZondreHordes_SeedSize": "Seed Size",

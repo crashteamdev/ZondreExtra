@@ -958,6 +958,14 @@ option WanderingZombies.HoursSurvived
     translation = WanderingZombies_HoursSurvived,
 }
 
+option ZondreHordes.ServerHordes
+{
+    type = boolean,
+    default = true,
+    page = ZondreHordes,
+    translation = ZondreHordes_ServerHordes,
+}
+
 option ZondreHordes.Growth
 {
     type = boolean,

@@ -7,6 +7,7 @@ local H = { PZ = PZ }
 H.MOD = "mods/zondre-wandering-zombies/Contents/mods/ZondreWanderingZombies/42/media"
 H.SHARED = H.MOD .. "/lua/shared"
 H.CLIENT = H.MOD .. "/lua/client"
+H.SERVER = H.MOD .. "/lua/server"
 H.FIXTURES = "mods/zondre-wandering-zombies/tests/fixtures"
 
 local function listLua(dir)
@@ -22,6 +23,8 @@ end
 
 -- Sandbox used by most tests: defaults from sandbox-options.txt, hordes on,
 -- and counters driven by OnTick so tests run in a few hundred ticks.
+-- Client-side hordes (ServerHordes = false): the suites written for them keep
+-- covering that mode, which stays available as the fallback.
 function H.sandbox(overrides)
     local sandbox = PZ.readSandboxDefaults(H.MOD .. "/sandbox-options.txt")
     sandbox.ZombieConfig = { RallyTravelDistance = 20, RallyGroupSize = 20, RallyGroupRadius = 3 }
@@ -31,6 +34,7 @@ function H.sandbox(overrides)
     wz.Counter, wz.NumTicks, wz.RandTicks = 2, 20, 0
     wz.HordeCounter, wz.HordeNumTicks, wz.HordeRandTicks = 2, 20, 0
     wz.UpdateZedLimit = 100
+    sandbox.ZondreHordes.ServerHordes = false
 
     for ns, values in pairs(overrides or {}) do
         sandbox[ns] = sandbox[ns] or {}
@@ -39,25 +43,40 @@ function H.sandbox(overrides)
     return sandbox
 end
 
--- Loads the mod the way PZ does for the given VM: shared first, then client.
+-- The same with the server-side horde brain leading hordes.
+function H.serverSandbox(overrides)
+    local sandbox = H.sandbox(overrides)
+    local own = overrides and overrides.ZondreHordes
+    if own == nil or own.ServerHordes == nil then sandbox.ZondreHordes.ServerHordes = true end
+    return sandbox
+end
+
+-- Loads the mod the way PZ does for the given VM: shared, client, server
+-- (a dedicated server skips client/, a client's server/ files return early).
 function H.boot(world, opts)
     opts = opts or {}
+    local mode = opts.mode or "sp"
     local env = PZ.newEnv(world, {
-        mode = opts.mode or "sp",
+        mode = mode,
+        name = opts.name,
+        localPlayer = opts.player,
         sandbox = opts.sandbox or H.sandbox(),
-        searchDirs = { H.SHARED, H.CLIENT },
+        searchDirs = { H.SHARED, H.CLIENT, H.SERVER },
     })
     env.ticksPerGameMinute = opts.ticksPerGameMinute or 30
 
+    world.currentEnv = env
     for _, path in ipairs(listLua(H.SHARED)) do env.loadFile(path) end
-    if (opts.mode or "sp") ~= "server" then
+    if mode ~= "server" then
         for _, path in ipairs(listLua(H.CLIENT)) do
             if not path:match("_UI%.lua$") then env.loadFile(path) end
         end
     end
+    for _, path in ipairs(listLua(H.SERVER)) do env.loadFile(path) end
     for _, path in ipairs(opts.extraFiles or {}) do env.loadFile(path) end
 
     env.fire("OnGameStart")
+    world.currentEnv = nil
     return env
 end
 
@@ -73,23 +92,45 @@ function H.tickAll(envs, n)
         if newMinute then world.gameMs = world.gameMs + 60000 end
 
         for _, env in ipairs(envs) do
+            world.currentEnv = env
             if newMinute then env.fire("EveryOneMinute") end
         end
 
+        -- server -> client: to one player's client, or to every client
         for _, server in ipairs(envs) do
             if server.isServer() then
-                for _, cmd in ipairs(server.sentServerCommands) do
+                local commands = server.sentServerCommands
+                server.sentServerCommands = {}
+                for _, cmd in ipairs(commands) do
                     for _, client in ipairs(envs) do
-                        if client.isClient() then
-                            client.fire("OnServerCommand", cmd.module, cmd.command, cmd.args)
+                        if client.isClient() and (cmd.player == nil or cmd.player == client.localPlayer) then
+                            world.currentEnv = client
+                            client.fire("OnServerCommand", cmd.module, cmd.command, H.PZ.deepCopy(cmd.args))
                         end
                     end
                 end
-                server.sentServerCommands = {}
+            end
+        end
+
+        -- client -> server, with the sending client's player
+        for _, client in ipairs(envs) do
+            if client.isClient() then
+                local commands = client.sentClientCommands
+                client.sentClientCommands = {}
+                for _, cmd in ipairs(commands) do
+                    for _, server in ipairs(envs) do
+                        if server.isServer() then
+                            world.currentEnv = server
+                            server.fire("OnClientCommand", cmd.module, cmd.command, client.localPlayer,
+                                H.PZ.deepCopy(cmd.args))
+                        end
+                    end
+                end
             end
         end
 
         for _, env in ipairs(envs) do
+            world.currentEnv = env
             if not env.isServer() then
                 for _, z in ipairs(world.zombies) do
                     if not z.dead and z.exists then env.fire("OnZombieUpdate", z) end
@@ -97,6 +138,7 @@ function H.tickAll(envs, n)
             end
             env.fire("OnTick", world.tick)
         end
+        world.currentEnv = nil
         world:stepMovement()
     end
 end

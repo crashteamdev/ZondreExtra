@@ -5,6 +5,7 @@ require "RYUKU_WanderingZombies_SandboxVars"
 require "RYUKU_WanderingZombies_Hordes"
 require "ZWZ_HordeGrowth"
 require "ZWZ_HordeCohesion"
+require "ZWZ_HordeOrders"
 
 -- Calm Before The Storm --
 -- this will need to be adjusted when the data is synced between all clients
@@ -228,9 +229,16 @@ local function WZUpdate(ticks)
                 zData.soundTime = nil
             end
 
+            -- Zondre: with server-side hordes the server forms and leads them; a zombie in
+            -- one (or held for one) only follows its orders, the rest wander as loners
+            if zwzServerHordes() and zwzIsManaged(zombie) then
+                wzUpdateTicks(zData)
+                break
+            end
+
             -- if hordes are enabled, execute the horde logic
             -- otherwise if zombie has any horde data, reset it
-            if WZSandboxVars.HordesEnabled then
+            if WZSandboxVars.HordesEnabled and not zwzServerHordes() then
                 if zData.leader ~= nil then
                     -- if zombie has a leader, if they're no longer close enough, don't share the same speed or have changed
                     -- to a speed that is not allowed in hordes, reset them
@@ -394,7 +402,7 @@ local function WZUpdate(ticks)
         )
     end
 
-    if WZSandboxVars.HordesEnabled and getInCooldownPhase() then wzHordeUpdate() end
+    if WZSandboxVars.HordesEnabled and not zwzServerHordes() and getInCooldownPhase() then wzHordeUpdate() end
 end
 
 Events.OnTick.Add(WZUpdate)

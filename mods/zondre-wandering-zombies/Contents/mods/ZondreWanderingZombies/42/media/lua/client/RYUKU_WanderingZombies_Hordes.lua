@@ -316,11 +316,4 @@ function wzResetHorde(zData)
 end
 
 -- Allowed Zombie Speeds --
-
-function wzIsSpeedAllowed(zombie)
-    local speed = wzGetZombieSpeed(zombie)
-    return (speed == 1 and SandboxVars.WanderingZombies.AllowSprinters) or
-        (speed == 2 and SandboxVars.WanderingZombies.AllowFastShamblers) or
-        (speed == 3 and SandboxVars.WanderingZombies.AllowShamblers) or
-        (speed == 5 and SandboxVars.WanderingZombies.AllowCrawlers)
-end
+-- Zondre: wzIsSpeedAllowed moved to shared/RYUKU_WanderingZombies_Utility.lua (the server brain needs it)
