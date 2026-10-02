@@ -1,0 +1,6 @@
+name=Wandering Hordes - Author's preset (Zondre fork)
+id=ZondreWanderingHordes
+description=Preset of "Wandering Hordes" as originally conceived by the author. The values are like "28 Days Later" extreme version. You can change the settings in the sandbox options. Zondre server fork of Wandering Hordes (original Workshop 3759920384): excludes Project A-Life NPCs and never materializes zombies before fences are verified.
+incompatible=ZondreWanderingHordes28DaysLater,ZondreWanderingHordesVanillaPlus,ZondreWanderingHordesWalkingDead,ZondreWanderingHordesNightPredators
+poster=poster.png
+require=ZondreWanderingHordesCore

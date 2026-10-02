@@ -1,0 +1,6 @@
+name=Wandering Hordes - Vanilla+ Lite preset (Zondre fork)
+id=ZondreWanderingHordesVanillaPlus
+description=Preset of "Wandering Hordes" that has a slight impact on gameplay and is more in line with vanilla gameplay. It's better suited for casual players. You can change the settings in the sandbox options. Zondre server fork of Wandering Hordes (original Workshop 3759920384): excludes Project A-Life NPCs and never materializes zombies before fences are verified.
+incompatible=ZondreWanderingHordes,ZondreWanderingHordes28DaysLater,ZondreWanderingHordesWalkingDead,ZondreWanderingHordesNightPredators
+poster=poster.png
+require=ZondreWanderingHordesCore

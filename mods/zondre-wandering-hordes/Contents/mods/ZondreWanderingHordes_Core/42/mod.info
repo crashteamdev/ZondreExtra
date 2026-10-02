@@ -1,0 +1,4 @@
+name=Wandering Hordes [Core] (Zondre fork)
+id=ZondreWanderingHordesCore
+description=The main part of the mod. Requires one of the included presets to work (DON'T TURN IT ON WITHOUT PRESET!) Zondre server fork of Wandering Hordes (original Workshop 3759920384): excludes Project A-Life NPCs and never materializes zombies before fences are verified.
+poster=poster.png

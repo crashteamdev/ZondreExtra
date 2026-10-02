@@ -1,0 +1,12 @@
+version=1
+title=Wandering Hordes (Zondre fork)
+description=Server fork of "Wandering Hordes: Dynamic Zombie & Hordes Wandering System" (original Workshop item 3759920384; all credit for the original mod goes to its author).
+description=
+description=Changes in this fork:
+description=- Project A-Life NPCs (ProjectALifeOwned / ProjectALifeActor / ALifeUID) are never claimed, bound, virtualized or removed by the horde system.
+description=- Zombies are never materialized at a point whose surrounding fences have not been verified; the virtual zombie keeps walking and retries.
+description=
+description=Mod IDs: ZondreWanderingHordesCore + exactly one preset (ZondreWanderingHordes, ZondreWanderingHordes28DaysLater, ZondreWanderingHordesVanillaPlus, ZondreWanderingHordesWalkingDead, ZondreWanderingHordesNightPredators).
+description=Do NOT enable together with the original WanderingHordesCore.
+tags=Build 42;Multiplayer;Misc
+visibility=unlisted

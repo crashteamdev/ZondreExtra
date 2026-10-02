@@ -1,0 +1,6 @@
+name=Wandering Hordes - 28 Days Later preset (Zondre fork)
+id=ZondreWanderingHordes28DaysLater
+description=Preset of "Wandering Hordes" that designed to keep you constantly on edge. Nowhere is safe - zombies aggressively roam the map. Best suited for experienced players. You can change the settings in the sandbox options. Zondre server fork of Wandering Hordes (original Workshop 3759920384): excludes Project A-Life NPCs and never materializes zombies before fences are verified.
+incompatible=ZondreWanderingHordes,ZondreWanderingHordesVanillaPlus,ZondreWanderingHordesWalkingDead,ZondreWanderingHordesNightPredators
+poster=poster.png
+require=ZondreWanderingHordesCore
