@@ -1,0 +1,934 @@
+VERSION = 1,
+
+option WanderingHordes.EnableWanderingHorde
+{
+    type = boolean,
+    default = true,
+    page = WanderingHordes,
+    translation = WanderingHordes_EnableWanderingHorde,
+}
+
+option WanderingHordes.WanderingMaxHours
+{
+    type = integer,
+    min = 1,
+    max = 720,
+    default = 720,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingMaxHours,
+}
+
+option WanderingHordes.WanderingSoloChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 50.0,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingSoloChance,
+}
+
+option WanderingHordes.WanderingSmallChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 30.0,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingSmallChance,
+}
+
+option WanderingHordes.WanderingMediumChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 15.0,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingMediumChance,
+}
+
+option WanderingHordes.WanderingLargeChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 5.0,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingLargeChance,
+}
+
+option WanderingHordes.WanderingSoloMin
+{
+    type = integer,
+    min = 1,
+    max = 500,
+    default = 1,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingSoloMin,
+}
+
+option WanderingHordes.WanderingSoloMax
+{
+    type = integer,
+    min = 1,
+    max = 500,
+    default = 2,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingSoloMax,
+}
+
+option WanderingHordes.WanderingSmallMin
+{
+    type = integer,
+    min = 1,
+    max = 500,
+    default = 5,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingSmallMin,
+}
+
+option WanderingHordes.WanderingSmallMax
+{
+    type = integer,
+    min = 1,
+    max = 500,
+    default = 10,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingSmallMax,
+}
+
+option WanderingHordes.WanderingMediumMin
+{
+    type = integer,
+    min = 1,
+    max = 500,
+    default = 15,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingMediumMin,
+}
+
+option WanderingHordes.WanderingMediumMax
+{
+    type = integer,
+    min = 1,
+    max = 500,
+    default = 25,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingMediumMax,
+}
+
+option WanderingHordes.WanderingLargeMin
+{
+    type = integer,
+    min = 1,
+    max = 500,
+    default = 30,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingLargeMin,
+}
+
+option WanderingHordes.WanderingLargeMax
+{
+    type = integer,
+    min = 1,
+    max = 500,
+    default = 50,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingLargeMax,
+}
+
+option WanderingHordes.ZombieRenderDist
+{
+    type = integer,
+    min = 10,
+    max = 75,
+    default = 60,
+    page = WanderingHordes,
+    translation = WanderingHordes_ZombieRenderDist,
+}
+
+option WanderingHordes.WanderingSpawnRadiusTiles
+{
+    type = integer,
+    min = 10,
+    max = 1000,
+    default = 75,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingSpawnRadiusTiles,
+}
+
+option WanderingHordes.WanderingExitDistance
+{
+    type = integer,
+    min = 100,
+    max = 5000,
+    default = 300,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingExitDistance,
+}
+
+option WanderingHordes.HouseAssaultRadius
+{
+    type = integer,
+    min = 0,
+    max = 75,
+    default = 30,
+    page = WanderingHordes,
+    translation = WanderingHordes_HouseAssaultRadius,
+}
+
+option WanderingHordes.WanderingSpread
+{
+    type = integer,
+    min = 3,
+    max = 24,
+    default = 18,
+    page = WanderingHordes,
+    translation = WanderingHordes_WanderingSpread,
+}
+
+option WanderingHordes.DirectionSpread
+{
+    type = integer,
+    min = 0,
+    max = 360,
+    default = 110,
+    page = WanderingHordes,
+    translation = WanderingHordes_DirectionSpread,
+}
+
+option WanderingHordes.ZombieSpeedToggle
+{
+    type = enum,
+    numValues = 2,
+    default = 1,
+    page = WanderingHordes,
+    translation = WanderingHordes_ZombieSpeedToggle,
+}
+
+option WanderingHordes.ZombieSprintersPercent
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 0,
+    page = WanderingHordes,
+    translation = WanderingHordes_ZombieSprintersPercent,
+}
+
+option WanderingHordes.TurnPassabilityCheck
+{
+    type = boolean,
+    default = true,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_TurnPassabilityCheck,
+}
+
+option WanderingHordes.MigrationFinalDay
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 14,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationFinalDay,
+}
+
+option WanderingHordes.MigrationFinalPopDistributionPercent
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 30.0,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationFinalPopDistributionPercent,
+}
+
+option WanderingHordes.MigrationStartHighwayPassability
+{
+    type = double,
+    min = 0.0,
+    max = 0.99,
+    default = 0.72,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationStartHighwayPassability,
+}
+
+option WanderingHordes.MigrationFinalHighwayPassability
+{
+    type = double,
+    min = 0.0,
+    max = 0.99,
+    default = 0.95,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationFinalHighwayPassability,
+}
+
+option WanderingHordes.MigrationStartForestPassability
+{
+    type = double,
+    min = 0.0,
+    max = 0.99,
+    default = 0.50,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationStartForestPassability,
+}
+
+option WanderingHordes.MigrationFinalForestPassability
+{
+    type = double,
+    min = 0.0,
+    max = 0.99,
+    default = 0.75,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationFinalForestPassability,
+}
+
+option WanderingHordes.MigrationMinSpawnChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 1.0,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationMinSpawnChance,
+}
+
+option WanderingHordes.MigrationRosewoodChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 4.0,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationRosewoodChance,
+}
+
+option WanderingHordes.MigrationRiversideChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 9.0,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationRiversideChance,
+}
+
+option WanderingHordes.MigrationMuldraughChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 10.0,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationMuldraughChance,
+}
+
+option WanderingHordes.MigrationWestPointChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 14.0,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationWestPointChance,
+}
+
+option WanderingHordes.MigrationLouisvilleChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 29.0,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationLouisvilleChance,
+}
+
+option WanderingHordes.MigrationMarchRidgeChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 14.0,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationMarchRidgeChance,
+}
+
+option WanderingHordes.MigrationFallasLakeChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 3.0,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationFallasLakeChance,
+}
+
+option WanderingHordes.MigrationBrandenburgChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 10.0,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationBrandenburgChance,
+}
+
+option WanderingHordes.MigrationEkronChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 4.0,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationEkronChance,
+}
+
+option WanderingHordes.MigrationIrvingtonChance
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 9.0,
+    page = WanderingHordesMigration,
+    translation = WanderingHordes_MigrationIrvingtonChance,
+}
+
+option WanderingHordes.Hour0spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour0spawnrate,
+}
+
+option WanderingHordes.Hour0SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour0SprintersPercent,
+}
+
+option WanderingHordes.Hour1spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour1spawnrate,
+}
+
+option WanderingHordes.Hour1SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour1SprintersPercent,
+}
+
+option WanderingHordes.Hour2spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour2spawnrate,
+}
+
+option WanderingHordes.Hour2SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour2SprintersPercent,
+}
+
+option WanderingHordes.Hour3spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour3spawnrate,
+}
+
+option WanderingHordes.Hour3SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour3SprintersPercent,
+}
+
+option WanderingHordes.Hour4spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour4spawnrate,
+}
+
+option WanderingHordes.Hour4SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour4SprintersPercent,
+}
+
+option WanderingHordes.Hour5spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour5spawnrate,
+}
+
+option WanderingHordes.Hour5SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour5SprintersPercent,
+}
+
+option WanderingHordes.Hour6spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour6spawnrate,
+}
+
+option WanderingHordes.Hour6SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour6SprintersPercent,
+}
+
+option WanderingHordes.Hour7spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour7spawnrate,
+}
+
+option WanderingHordes.Hour7SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour7SprintersPercent,
+}
+
+option WanderingHordes.Hour8spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour8spawnrate,
+}
+
+option WanderingHordes.Hour8SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour8SprintersPercent,
+}
+
+option WanderingHordes.Hour9spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour9spawnrate,
+}
+
+option WanderingHordes.Hour9SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour9SprintersPercent,
+}
+option WanderingHordes.Hour10spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour10spawnrate,
+}
+
+option WanderingHordes.Hour10SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour10SprintersPercent,
+}
+
+option WanderingHordes.Hour11spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour11spawnrate,
+}
+
+option WanderingHordes.Hour11SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour11SprintersPercent,
+}
+
+option WanderingHordes.Hour12spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour12spawnrate,
+}
+
+option WanderingHordes.Hour12SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour12SprintersPercent,
+}
+
+option WanderingHordes.Hour13spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour13spawnrate,
+}
+
+option WanderingHordes.Hour13SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour13SprintersPercent,
+}
+
+option WanderingHordes.Hour14spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour14spawnrate,
+}
+
+option WanderingHordes.Hour14SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour14SprintersPercent,
+}
+
+option WanderingHordes.Hour15spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour15spawnrate,
+}
+
+option WanderingHordes.Hour15SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour15SprintersPercent,
+}
+option WanderingHordes.Hour16spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour16spawnrate,
+}
+
+option WanderingHordes.Hour16SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour16SprintersPercent,
+}
+
+option WanderingHordes.Hour17spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour17spawnrate,
+}
+
+option WanderingHordes.Hour17SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour17SprintersPercent,
+}
+
+option WanderingHordes.Hour18spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour18spawnrate,
+}
+
+option WanderingHordes.Hour18SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour18SprintersPercent,
+}
+
+option WanderingHordes.Hour19spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour19spawnrate,
+}
+
+option WanderingHordes.Hour19SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour19SprintersPercent,
+}
+
+option WanderingHordes.Hour20spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour20spawnrate,
+}
+
+option WanderingHordes.Hour20SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour20SprintersPercent,
+}
+
+option WanderingHordes.Hour21spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour21spawnrate,
+}
+
+option WanderingHordes.Hour21SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour21SprintersPercent,
+}
+
+option WanderingHordes.Hour22spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour22spawnrate,
+}
+
+option WanderingHordes.Hour22SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour22SprintersPercent,
+}
+
+option WanderingHordes.Hour23spawnrate
+{
+    type = double,
+    min = 0.0,
+    max = 1000.0,
+    default = 100,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour23spawnrate,
+}
+
+option WanderingHordes.Hour23SprintersPercent
+{
+    type = integer,
+    min = -1,
+    max = 100,
+    default = -1,
+    page = WanderingHordesTimeDependentZombieBehavior,
+    translation = WanderingHordes_Hour23SprintersPercent,
+}
+
+option WanderingHordes.ManualSpawnX
+{
+    type = integer,
+    min = -1,
+    max = 20000,
+    default = -1,
+    page = WanderingHordesManualSpawn,
+    translation = WanderingHordes_ManualSpawnX,
+}
+
+option WanderingHordes.ManualSpawnY
+{
+    type = integer,
+    min = -1,
+    max = 20000,
+    default = -1,
+    page = WanderingHordesManualSpawn,
+    translation = WanderingHordes_ManualSpawnY,
+}
+
+option WanderingHordes.ManualTargetX
+{
+    type = integer,
+    min = -1,
+    max = 20000,
+    default = -1,
+    page = WanderingHordesManualSpawn,
+    translation = WanderingHordes_ManualTargetX,
+}
+
+option WanderingHordes.ManualTargetY
+{
+    type = integer,
+    min = -1,
+    max = 20000,
+    default = -1,
+    page = WanderingHordesManualSpawn,
+    translation = WanderingHordes_ManualTargetY,
+}
+
+option WanderingHordes.SafeSpawn
+{
+    type = integer,
+    min = 0,
+    max = 1,
+    default = 1,
+    page = WanderingHordesManualSpawn,
+    translation = WanderingHordes_SafeSpawn,
+}
+
+option WanderingHordes.ManualChance
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 0,
+    page = WanderingHordesManualSpawn,
+    translation = WanderingHordes_ManualChance,
+}

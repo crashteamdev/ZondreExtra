@@ -1,0 +1,6 @@
+name=Wandering Hordes - The Walking Dead preset
+id=WanderingHordesWalkingDead
+description=Preset of "Wandering Hordes" that created based on the The Walking Dead TV series. Zombies rarely migrate, but when they do, they move in large hordes. You can change the settings in the sandbox options.
+incompatible=WanderingHordes,WanderingHordes28DaysLater,WanderingHordesVanillaPlus
+poster=poster.png
+require=WanderingHordesCore

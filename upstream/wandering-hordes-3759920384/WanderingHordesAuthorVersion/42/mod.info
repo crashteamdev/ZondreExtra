@@ -1,0 +1,6 @@
+name=Wandering Hordes - Author's preset
+id=WanderingHordes
+description=Preset of "Wandering Hordes" as originally conceived by the author. The values are like "28 Days Later" extreme version. You can change the settings in the sandbox options.
+incompatible=WanderingHordes28DaysLater,WanderingHordesVanillaPlus,WanderingHordesWalkingDead
+poster=poster.png
+require=WanderingHordesCore

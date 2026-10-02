@@ -1,0 +1,6 @@
+name=Wandering Hordes - Night Predators preset
+id=WanderingHordesNightPredators
+description=Preset of "Wandering Hordes" that designed to make nights the real hell. Most settings are similar to 28 Days Later version, with difference that in the day spawn chance multiplier is 3x lower, and in nights it's 3x higher. Also all wandering zombies are sprinters in the night. 
+incompatible=WanderingHordes,WanderingHordesVanillaPlus,WanderingHordesWalkingDead,WanderingHordes28DaysLater
+poster=poster.png
+require=WanderingHordesCore
