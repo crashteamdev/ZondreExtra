@@ -48,8 +48,9 @@ describe("Project A-Life NPCs", function()
         local pack = H.addPack(world, 1000, 1000, 6)
         local env = H.boot(world)
 
-        H.tick(env, 300)
+        H.tick(env, 1200)
         assert_eq(H.hordeStats(env), 1, "horde formed")
+        assert_eq(#env.wzGetHordes()[1].followers, 5, "whole pack gathered")
 
         -- A-Life takes over two members, one of which may be the leader.
         local victims = { pack[1], pack[2] }

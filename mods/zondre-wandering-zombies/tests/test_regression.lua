@@ -1,10 +1,13 @@
 local H = dofile("mods/zondre-wandering-zombies/tests/wz_harness.lua")
 
+-- With the fork's growth/cohesion switched off the mod must behave like upstream.
+local UPSTREAM = { ZondreHordes = { Growth = false, Cohesion = false } }
+
 describe("upstream behaviour is preserved", function()
     it("idle zombies outside form a horde and get horde paths", function()
         local world = H.newWorld()
         local pack = H.addPack(world, 1000, 1000, 6)
-        local env = H.boot(world)
+        local env = H.boot(world, { sandbox = H.sandbox(UPSTREAM) })
 
         H.tick(env, 400)
 
@@ -19,7 +22,7 @@ describe("upstream behaviour is preserved", function()
         local world = H.newWorld()
         world:addZombie(1000, 1000)
         world:addZombie(1100, 1100)
-        local env = H.boot(world)
+        local env = H.boot(world, { sandbox = H.sandbox(UPSTREAM) })
 
         H.tick(env, 400)
 
@@ -31,7 +34,7 @@ describe("upstream behaviour is preserved", function()
     it("zombies with a target are left to vanilla AI", function()
         local world = H.newWorld()
         local pack = H.addPack(world, 1000, 1000, 4, { target = {} })
-        local env = H.boot(world)
+        local env = H.boot(world, { sandbox = H.sandbox(UPSTREAM) })
 
         H.tick(env, 400)
 
@@ -41,8 +44,8 @@ describe("upstream behaviour is preserved", function()
     it("remote zombies are not driven on an MP client", function()
         local world = H.newWorld()
         local pack = H.addPack(world, 1000, 1000, 4, { remote = true })
-        local server = H.boot(world, { mode = "server" })
-        local client = H.boot(world, { mode = "client" })
+        local server = H.boot(world, { mode = "server", sandbox = H.sandbox(UPSTREAM) })
+        local client = H.boot(world, { mode = "client", sandbox = H.sandbox(UPSTREAM) })
 
         H.tickAll({ server, client }, 400)
 
@@ -52,8 +55,8 @@ describe("upstream behaviour is preserved", function()
     it("an MP client drives its own zombies with vars received from the server", function()
         local world = H.newWorld()
         local pack = H.addPack(world, 1000, 1000, 5)
-        local server = H.boot(world, { mode = "server" })
-        local client = H.boot(world, { mode = "client" })
+        local server = H.boot(world, { mode = "server", sandbox = H.sandbox(UPSTREAM) })
+        local client = H.boot(world, { mode = "client", sandbox = H.sandbox(UPSTREAM) })
 
         H.tickAll({ server, client }, 400)
 

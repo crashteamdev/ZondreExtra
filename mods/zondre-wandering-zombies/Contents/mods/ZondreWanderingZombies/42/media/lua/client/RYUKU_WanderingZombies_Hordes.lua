@@ -2,6 +2,7 @@ if isServer() then return end
 
 require "RYUKU_WanderingZombies_LinkedList"
 require "RYUKU_WanderingZombies_Utility"
+require "ZWZ_HordeGrowth"
 
 -- Waiting / Leaders --
 
@@ -169,6 +170,12 @@ local function createHorde(startLink, startPos, startZ, startData, nextLink, nex
     if not wzIsValidZombie(startLink.ref.zed) then return false end
     if not wzIsValidZombie(nextLink.ref.zed) then return true end
 
+    -- Zondre: with gradual growth a new horde starts as a small seed, and loners
+    -- next to a leader with room wait to be recruited by it instead
+    if zwzSeedFull(startData) then return false end
+    if not startData.isLeader and zwzNearRecruitingLeader(startLink.ref.zed) then return false end
+    if zwzNearRecruitingLeader(nextLink.ref.zed, startLink.ref.zed) then return true end
+
     -- if leader, make sure we don't exceed the Rally Group Size
     if startData.followers ~= nil and SandboxVars.ZombieConfig.RallyGroupSize > 0 and
         startData.followers:size() >= SandboxVars.ZombieConfig.RallyGroupSize
@@ -233,6 +240,11 @@ local function mergeHorde(startLink, startPos, startZ, startData, nextLink, next
         return true
     end
 
+    -- Zondre: merged hordes respect Max Horde Size
+    if not zwzMergeAllowed(startData, nextData) then
+        return true
+    end
+
     -- as long as leaders are close enough, and share the same z height, merge the hordes
     if startPos:distanceTo(nextPos) <= SandboxVars.ZombieConfig.RallyTravelDistance and startZ == nextZ then
 
@@ -278,7 +290,10 @@ end
 function wzHordeUpdate()
     wzDoHordeLoop(hordeWaiting, createHorde)
     if SandboxVars.WanderingZombies.Merge then wzDoHordeLoop(hordeLeaders, mergeHorde)
-    elseif hordeLeaders:size() > 0 then wzDoHordeLoop(hordeWaiting, createHorde, hordeLeaders:next()) end
+    elseif hordeLeaders:size() > 0 and not zwzGrowthEnabled() then wzDoHordeLoop(hordeWaiting, createHorde, hordeLeaders:next()) end
+
+    -- Zondre: leaders recruit loners gradually (replaces the instant recruitment above)
+    if zwzGrowthEnabled() then zwzHordeGrowthUpdate() end
 end
 
 -- Reset Horde --

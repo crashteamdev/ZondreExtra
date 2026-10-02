@@ -957,3 +957,120 @@ option WanderingZombies.HoursSurvived
     page = WanderingZombiesOther,
     translation = WanderingZombies_HoursSurvived,
 }
+
+option ZondreHordes.Growth
+{
+    type = boolean,
+    default = true,
+    page = ZondreHordes,
+    translation = ZondreHordes_Growth,
+}
+
+option ZondreHordes.SeedSize
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 4,
+    page = ZondreHordes,
+    translation = ZondreHordes_SeedSize,
+}
+
+option ZondreHordes.RecruitRadius
+{
+    type = integer,
+    min = 1,
+    max = 100,
+    default = 12,
+    page = ZondreHordes,
+    translation = ZondreHordes_RecruitRadius,
+}
+
+option ZondreHordes.RecruitIntervalMs
+{
+    type = integer,
+    min = 0,
+    max = 600000,
+    default = 4000,
+    page = ZondreHordes,
+    translation = ZondreHordes_RecruitIntervalMs,
+}
+
+option ZondreHordes.MaxHordeSize
+{
+    type = integer,
+    min = 0,
+    max = 1000,
+    default = 60,
+    page = ZondreHordes,
+    translation = ZondreHordes_MaxHordeSize,
+}
+
+option ZondreHordes.GatherWaitMs
+{
+    type = integer,
+    min = 0,
+    max = 600000,
+    default = 15000,
+    page = ZondreHordes,
+    translation = ZondreHordes_GatherWaitMs,
+}
+
+option ZondreHordes.Cohesion
+{
+    type = boolean,
+    default = true,
+    page = ZondreHordes,
+    translation = ZondreHordes_Cohesion,
+}
+
+option ZondreHordes.CohesionRadius
+{
+    type = integer,
+    min = 1,
+    max = 100,
+    default = 8,
+    page = ZondreHordes,
+    translation = ZondreHordes_CohesionRadius,
+}
+
+option ZondreHordes.StragglerShare
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 30,
+    page = ZondreHordes,
+    translation = ZondreHordes_StragglerShare,
+}
+
+option ZondreHordes.StragglerWaitMs
+{
+    type = integer,
+    min = 0,
+    max = 600000,
+    default = 20000,
+    page = ZondreHordes,
+    translation = ZondreHordes_StragglerWaitMs,
+}
+
+option ZondreHordes.CatchUpIntervalMs
+{
+    type = integer,
+    min = 0,
+    max = 600000,
+    default = 3000,
+    page = ZondreHordes,
+    translation = ZondreHordes_CatchUpIntervalMs,
+}
+
+option ZondreHordes.HeadingJitter
+{
+    type = integer,
+    min = 0,
+    max = 180,
+    default = 35,
+    page = ZondreHordes,
+    translation = ZondreHordes_HeadingJitter,
+}
+

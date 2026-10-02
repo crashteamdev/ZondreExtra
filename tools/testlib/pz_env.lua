@@ -187,7 +187,8 @@ end
 
 local function recordPath(z, kind, x, y, zz)
     z.path = { x = x, y = y, z = zz, kind = kind }
-    table.insert(z.paths, { x = x, y = y, z = zz, kind = kind, tick = z._world.tick or 0 })
+    table.insert(z.paths, { x = x, y = y, z = zz, kind = kind, tick = z._world.tick or 0,
+        fromX = z.x, fromY = z.y })
 end
 Zombie.pathToLocation = function(z, x, y, zz) recordPath(z, "location", x, y, zz) end
 Zombie.pathToLocationF = function(z, x, y, zz) recordPath(z, "location", x, y, zz) end

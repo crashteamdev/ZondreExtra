@@ -3,6 +3,8 @@ if isServer() then return end
 require "RYUKU_WanderingZombies_Vector"
 require "RYUKU_WanderingZombies_SandboxVars"
 require "RYUKU_WanderingZombies_Hordes"
+require "ZWZ_HordeGrowth"
+require "ZWZ_HordeCohesion"
 
 -- Calm Before The Storm --
 -- this will need to be adjusted when the data is synced between all clients
@@ -102,6 +104,7 @@ local wzSession = tostring(getTimestampMs()) .. "-" .. tostring(ZombRand(1000000
 function wzGetNumTracked()
     return (zombies and zombies:size()) or 0
 end
+
 local function OnZombieUpdate(zombie)
     if zombies == nil then zombies = WZLinkedList:new("zombies") end
 
@@ -235,6 +238,9 @@ local function WZUpdate(ticks)
                         not wzIsMatchingSpeed(zombie, zData.leader) or not wzIsSpeedAllowed(zombie)
                     then
                         wzResetHorde(zData)
+                    else
+                        -- Zondre: a follower that fell behind walks back to its leader
+                        zwzFollowerCatchUp(zombie, zData, zombiePos)
                     end
 
                     wzUpdateTicks(zData)
@@ -306,6 +312,17 @@ local function WZUpdate(ticks)
                 break
             end
 
+            -- Zondre: a loner next to a horde with room holds position until it is recruited
+            if zData.isWaiting and zwzNearRecruitingLeader(zombie) then
+                wzUpdateTicks(zData)
+                break
+            end
+
+            -- Zondre: a horde leader gathers nearby loners and waits for its stragglers before moving on
+            if zData.isLeader and (zwzLeaderGathering(zombie, zData) or zwzLeaderWaitsForStragglers(zData, zombiePos)) then
+                break
+            end
+
             -- pathfind if set to always or the ticks have elapsed
             zData.targetPos = nil
             targetPos = nil
@@ -343,7 +360,9 @@ local function WZUpdate(ticks)
                     -- set the zpos to a random value, using the player's zpos as the limit
                     zPos = ZombRand(0, math.floor(closestAgedPlayer.zpos))
                 elseif wzIsTimeNow("StartHour", zData.isLeader) and ZombRand(100) < wzGetSandboxVar("WanderChance", zData.isLeader) then
-                    targetPos = zombiePos:addRand(maxTravel)
+                    -- Zondre: a wandering horde keeps its heading
+                    targetPos = (zData.isLeader and zwzHordeWanderTarget(zombiePos, zData, maxTravel)) or
+                        zombiePos:addRand(maxTravel)
                     zPos = ZombRand(0, 4)
                 end
 

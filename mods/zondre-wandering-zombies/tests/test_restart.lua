@@ -5,15 +5,16 @@ describe("recovery", function()
         local world = H.newWorld()
         H.addPack(world, 1000, 1000, 6)
         local env = H.boot(world)
-        H.tick(env, 400)
+        H.tick(env, 1200)
         assert_eq(H.hordeStats(env), 1, "horde before restart")
 
         -- Server restart: new Lua VM, new zombie objects, persisted modData.
         local restarted = world:cloneForRestart()
         local env2 = H.boot(restarted)
-        H.tick(env2, 400)
+        H.tick(env2, 1200)
 
         assert_eq(H.hordeStats(env2), 1, "horde formed again after restart")
+        assert_eq(#env2.wzGetHordes()[1].followers, 5, "whole pack regrouped")
         for i, z in ipairs(restarted.zombies) do
             assert_gt(#z.paths, 0, "zombie " .. i .. " pathed after restart")
         end

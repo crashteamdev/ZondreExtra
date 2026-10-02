@@ -341,5 +341,31 @@
     "Sandbox_WanderingZombies_TryStopVirtual_tooltip": "Monitor zed pathing to try and stop them walking outside the active area around a player",
 
     "Sandbox_WanderingZombies_HoursSurvived": "Hours Survived",
-    "Sandbox_WanderingZombies_HoursSurvived_tooltip": "Minimum amount of hours a player needs to of survived before zeds will home in on them"
+    "Sandbox_WanderingZombies_HoursSurvived_tooltip": "Minimum amount of hours a player needs to of survived before zeds will home in on them",
+
+    "Sandbox_ZondreHordes": "Wandering Zombies: Zondre Hordes",
+    "Sandbox_ZondreHordes_Growth": "Gradual Growth",
+    "Sandbox_ZondreHordes_Growth_tooltip": "Hordes start as small seeds and grow by recruiting nearby lone zombies one at a time<br>Replaces the instant recruitment of the original mod<br>Turn off together with Cohesion to get the original Wandering Zombies hordes",
+    "Sandbox_ZondreHordes_SeedSize": "Seed Size",
+    "Sandbox_ZondreHordes_SeedSize_tooltip": "How many zombies (leader included) a new horde starts with<br>0 = original behaviour, limited only by Rally Group Size",
+    "Sandbox_ZondreHordes_RecruitRadius": "Recruit Radius",
+    "Sandbox_ZondreHordes_RecruitRadius_tooltip": "Tiles around a leader in which lone zombies can be recruited<br>Capped by Rally Travel Distance",
+    "Sandbox_ZondreHordes_RecruitIntervalMs": "Recruit Interval",
+    "Sandbox_ZondreHordes_RecruitIntervalMs_tooltip": "A leader recruits at most one lone zombie per interval<br>Time is in milliseconds",
+    "Sandbox_ZondreHordes_MaxHordeSize": "Max Horde Size",
+    "Sandbox_ZondreHordes_MaxHordeSize_tooltip": "Maximum zombies in one horde (leader included), applies to recruiting and merging<br>0 = no limit",
+    "Sandbox_ZondreHordes_GatherWaitMs": "Gather Time",
+    "Sandbox_ZondreHordes_GatherWaitMs_tooltip": "A horde stays put at most this long while lone zombies around it can still join<br>Time is in milliseconds",
+    "Sandbox_ZondreHordes_Cohesion": "Cohesion",
+    "Sandbox_ZondreHordes_Cohesion_tooltip": "Hordes keep a travel heading, wait for stragglers and stragglers walk back to their leader",
+    "Sandbox_ZondreHordes_CohesionRadius": "Cohesion Radius",
+    "Sandbox_ZondreHordes_CohesionRadius_tooltip": "Followers farther than this many tiles from their leader count as stragglers",
+    "Sandbox_ZondreHordes_StragglerShare": "Straggler Share",
+    "Sandbox_ZondreHordes_StragglerShare_tooltip": "The leader waits when more than this percent of its followers are stragglers",
+    "Sandbox_ZondreHordes_StragglerWaitMs": "Straggler Wait",
+    "Sandbox_ZondreHordes_StragglerWaitMs_tooltip": "Longest time a leader waits for stragglers<br>Time is in milliseconds",
+    "Sandbox_ZondreHordes_CatchUpIntervalMs": "Catch-up Interval",
+    "Sandbox_ZondreHordes_CatchUpIntervalMs_tooltip": "A straggler gets a new path to its leader at most this often<br>Time is in milliseconds",
+    "Sandbox_ZondreHordes_HeadingJitter": "Heading Jitter",
+    "Sandbox_ZondreHordes_HeadingJitter_tooltip": "Degrees a wandering horde may turn per move<br>Low values make hordes travel far in one direction, 180 = original random wandering"
 }
