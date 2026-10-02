@@ -1,0 +1,12 @@
+version=1
+title=Wandering Zombies (Zondre fork)
+description=Server fork of "Wandering Zombies" by Ryuku (original Workshop item 2983905789). All credit for the original mod goes to its author.
+description=
+description=Changes in this fork:
+description=- Project A-Life NPCs (ProjectALifeOwned / ProjectALifeActor / ALifeUID / ALifeActor) are never registered, grouped into hordes or given paths.
+description=- Zombie registration is session-scoped, so wandering and hordes recover after a server restart or chunk reload.
+description=- Hordes grow gradually by recruiting nearby loners and keep together (shared heading, waiting for stragglers, catch-up paths).
+description=
+description=Mod ID: ZondreWanderingZombies. Do NOT enable together with WanderingZombies / WanderingZombiesWIP.
+tags=Build 42;Multiplayer;Misc
+visibility=unlisted

@@ -1,0 +1,7 @@
+name=Wandering Zombies (Zondre fork)
+id=ZondreWanderingZombies
+description=Zondre server fork of Wandering Zombies by Ryuku (Workshop 2983905789). All credit for the original mod goes to Ryuku.
+description=Fork changes: Project A-Life NPCs are never pulled into wandering/hordes, registration survives restarts, hordes grow gradually and move together.
+description=Do not enable together with WanderingZombies or WanderingZombiesWIP.
+poster=poster.png
+incompatible=WanderingZombies,WanderingZombiesWIP
