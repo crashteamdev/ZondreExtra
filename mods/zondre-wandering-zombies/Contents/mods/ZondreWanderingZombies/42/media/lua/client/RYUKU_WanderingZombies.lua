@@ -96,6 +96,12 @@ end
 
 local zedIdCount = 0
 local zombies, zData, vehicle
+local wzSession = tostring(getTimestampMs()) .. "-" .. tostring(ZombRand(1000000))
+
+-- Zondre: number of zombies currently driven by this client (debug / tests)
+function wzGetNumTracked()
+    return (zombies and zombies:size()) or 0
+end
 local function OnZombieUpdate(zombie)
     if zombies == nil then zombies = WZLinkedList:new("zombies") end
 
@@ -110,12 +116,20 @@ local function OnZombieUpdate(zombie)
     -- getModData() can not be used to store "complex" data structures without causing a stack overflow (LuaManager:copyTable)
     -- so, we need to store the data used by Wandering Zombies in a different manner
 
+    -- Zondre: registration is scoped to this Lua session. modData can outlive
+    -- the in-memory list (save/restart, chunk reload), and a stale "registered"
+    -- flag used to keep such zombies out of wandering and hordes forever.
+    local modData = zombie:getModData()
+    if modData.rwzSession == wzSession then return end
+
+    -- Zondre: never register NPC shells, and don't touch their modData
+    if wzIsForeignActor(zombie) then return end
+
     -- isExistInTheWorld is throwing errors?
     -- so delaying once..
-    local modData = zombie:getModData()
-    if modData.rwzDelay == nil then
-        modData.rwzDelay = true
-    elseif modData.rwzDelay == true then
+    if modData.rwzDelay ~= wzSession then
+        modData.rwzDelay = wzSession
+    else
         -- add new zombies to the list
         zombies:push({
             zed = zombie,
@@ -128,7 +142,8 @@ local function OnZombieUpdate(zombie)
         })
 
         zedIdCount = zedIdCount + 1
-        modData.rwzDelay = false
+        modData.rwzDelay = nil
+        modData.rwzSession = wzSession
     end
 end
 
@@ -158,7 +173,7 @@ local function WZUpdate(ticks)
             if WZSandboxVars.HordesEnabled then wzResetHorde(zData) end
 
             nextLink.ref = nil
-            zombie:getModData().rwzDelay = nil
+            zombie:getModData().rwzSession = nil -- Zondre: may register again once valid
 
             if zombies:size() == 0 or getTimeInMillis() - startMs > WZSandboxVars.UpdateMsLimit then
                 zCount = zombies:size()

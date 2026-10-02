@@ -1,9 +1,12 @@
+require "ZWZ_ForeignActors"
+
 function wzPrint(data, msg)
     print("(" .. tostring(data.id) .. ") " .. msg)
 end
 
 function wzIsValidZombie(zombie)
-    return (not isClient() or not zombie:isRemoteZombie()) and not zombie:isDead() and zombie:isExistInTheWorld()
+    return (not isClient() or not zombie:isRemoteZombie()) and not zombie:isDead() and zombie:isExistInTheWorld() and
+        not wzIsForeignActor(zombie) -- Zondre: NPC shells (Project A-Life) are never ours
 end
 
 local destructive, indoorDestructive
@@ -24,6 +27,9 @@ local function isDestructive(zombie, inHorde)
 end
 
 function wzDoPath(zombie, pos, zPos, inHorde)
+    -- Zondre: last line of defence, an NPC shell must never receive a WZ path
+    if wzIsForeignActor(zombie) then return end
+
     if isDestructive(zombie, inHorde) then
         zombie:pathToSound(math.floor(pos.x), math.floor(pos.y), zPos)
     else

@@ -16,6 +16,29 @@ function wzGetNumWaiting()
     return hordeWaiting:size()
 end
 
+-- Zondre: the waiting and leader lists, for the growth/cohesion modules
+function wzGetHordeLists()
+    return hordeWaiting, hordeLeaders
+end
+
+-- Zondre: read-only snapshot { { leader = zed, followers = { zed, ... } }, ... } (debug / tests)
+function wzGetHordes()
+    local result = {}
+    local leaderLink = hordeLeaders.first
+    for _ = 1, hordeLeaders:size() do
+        local entry = { leader = leaderLink.ref.zed, followers = {} }
+        local followers = leaderLink.ref.data.followers
+        local followerLink = followers and followers.first
+        for _ = 1, (followers and followers:size()) or 0 do
+            table.insert(entry.followers, followerLink.ref.zed)
+            followerLink = followerLink.next
+        end
+        table.insert(result, entry)
+        leaderLink = leaderLink.next
+    end
+    return result
+end
+
 function wzAddWaiting(zombie, zData)
     if zData.isWaiting then return wzPrint(zData, "wzAddWaiting, got waiting?") end
     if zData.isLeader then return wzPrint(zData, "wzAddWaiting, got leader?") end
@@ -141,6 +164,11 @@ end
 -- Horde Creation --
 
 local function createHorde(startLink, startPos, startZ, startData, nextLink, nextPos, nextZ, nextData)
+    -- Zondre: a zombie may have become invalid (NPC stamp, ownership change) since it
+    -- started waiting; WZUpdate removes it on its next pass, until then never group it
+    if not wzIsValidZombie(startLink.ref.zed) then return false end
+    if not wzIsValidZombie(nextLink.ref.zed) then return true end
+
     -- if leader, make sure we don't exceed the Rally Group Size
     if startData.followers ~= nil and SandboxVars.ZombieConfig.RallyGroupSize > 0 and
         startData.followers:size() >= SandboxVars.ZombieConfig.RallyGroupSize
@@ -186,6 +214,10 @@ local function isMergeExpired(zData)
 end
 
 local function mergeHorde(startLink, startPos, startZ, startData, nextLink, nextPos, nextZ, nextData)
+    -- Zondre: see createHorde
+    if not wzIsValidZombie(startLink.ref.zed) then return false end
+    if not wzIsValidZombie(nextLink.ref.zed) then return true end
+
     -- skip start leader if not ready to merge
     if not isMergeExpired(startData) then
         return false
