@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+    <m_Name>PZTheMutants_Leaper_HopObstacle_fence</m_Name>
+    <m_ConditionPriority>1000</m_ConditionPriority>
+    <m_AnimName>Zombie_PZM_Leaper_HopObstacle</m_AnimName>
+    <m_Looped>false</m_Looped>
+    <m_BlendTime>0.20</m_BlendTime>
+    <m_SpeedScale>1.28</m_SpeedScale>
+    <m_useDeferredMovement>true</m_useDeferredMovement>
+    <m_DeferredBoneName>Translation_Data</m_DeferredBoneName>
+    <m_Conditions>
+        <m_Name>PZTheMutants_MutantType</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_StringValue>Leaper</m_StringValue>
+    </m_Conditions>
+    <m_Conditions>
+        <m_Name>ClimbFenceStarted</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_Value>true</m_Value>
+    </m_Conditions>
+    <m_Conditions>
+        <m_Name>ClimbFenceOutcome</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_Value>obstacle</m_Value>
+    </m_Conditions>
+    <m_Events>
+        <m_EventName>SetVariable</m_EventName>
+        <m_Time>End</m_Time>
+        <m_ParameterValue>ClimbFenceFinished=true</m_ParameterValue>
+    </m_Events>
+</animNode>

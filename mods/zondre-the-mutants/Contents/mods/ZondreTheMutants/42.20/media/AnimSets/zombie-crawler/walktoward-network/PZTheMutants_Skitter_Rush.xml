@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode x_extends="ZondreTheMutants-961be54f-311d-40e0-8047-195a7694d10b">
+    <m_Name>PZTheMutants_Skitter_Rush_Walktoward_Network</m_Name>
+
+    <m_useDeferredMovement>true</m_useDeferredMovement>
+    <m_DeferredBoneName>Translation_Data</m_DeferredBoneName>
+</animNode>

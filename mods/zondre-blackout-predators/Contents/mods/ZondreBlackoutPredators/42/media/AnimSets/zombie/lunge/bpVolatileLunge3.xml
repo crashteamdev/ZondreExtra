@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>bpVolatileLunge3</m_Name>
+	<m_AnimName>Zombie_Sprint06</m_AnimName>
+	<m_BlendTime>0.35</m_BlendTime>
+	<m_SpeedScale>BPVolatileSpeed</m_SpeedScale>
+	<m_Conditions x_name="43100000-1431-4341-8143-431431431431">
+		<m_Name>intrees</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>false</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="43200000-1432-4342-8243-432432432432">
+		<m_Name>zombieWalkType</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>sprint3</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="43300000-1433-4343-8343-433433433433">
+		<m_Name>isVolatile</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<m_Events x_name="43400000-1434-4344-8443-434434434434">
+		<m_EventName>Footstep</m_EventName>
+		<m_TimePc>0.15</m_TimePc>
+		<m_ParameterValue>sprint</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="43500000-1435-4345-8543-435435435435">
+		<m_EventName>Footstep</m_EventName>
+		<m_TimePc>0.6</m_TimePc>
+		<m_ParameterValue>sprint</m_ParameterValue>
+	</m_Events>
+</animNode>

@@ -28,7 +28,11 @@ local Brain = {
     hordeCursor = 1,
     nextSeq = 0,       -- creation order of entries, a stable tiebreak
     cursor = 0,        -- scan position in the cell zombie list
-    grid = {},         -- "cx:cy" -> array of loner entries, rebuilt every scan lap
+    lap = 0,           -- number of finished scan laps
+    lapStartMs = nil,
+    lapMs = 0,         -- duration of the last scan lap
+    timeActive = false, -- horde time window, evaluated once per tick
+    grid = {},         -- cell key -> array of loner entries, rebuilt every scan lap
     gridSize = 20,
     seedQueue = {},
     seedCursor = 1,
@@ -37,7 +41,8 @@ local Brain = {
     nextKeepAliveMs = 0,
     nextStatsMs = 0,
     nextGridMs = 0,
-    stats = { scanned = 0, orders = 0, sent = 0, busyReports = 0 },
+    stats = { scanned = 0, visited = 0, orders = 0, sent = 0, sendErrors = 0, busyReports = 0,
+        rejected = { missing = 0, remote = 0, dead = 0, unloaded = 0, foreign = 0, special = 0, external = 0 } },
 }
 ZWZBrain = Brain
 
@@ -77,6 +82,8 @@ local function matchingSpeed(a, b)
     return not sandbox().GroupBySpeed or a.speed == b.speed
 end
 
+local function speedAllowed(e) return wzIsSpeedTypeAllowed(e.speed) end
+
 local function ownerOf(zombie)
     if not isServer() then return nil end
     local ok, owner = pcall(zombie.getOwnerPlayer, zombie)
@@ -104,6 +111,9 @@ end
 -- the latest order of a zombie replaces any order not sent yet
 local function queue(e, kind, x, y, z)
     e.pending = { k = kind, x = x, y = y, z = z }
+    -- a zombie needs time to receive a path and start walking: it counts as
+    -- moving for a while, so it is neither taken for stuck nor re-pathed at once
+    if kind == "p" then e.movedAt = nowMs() end
     if kind == "r" then
         e.managed = false
     else
@@ -118,6 +128,18 @@ end
 
 local function release(e)
     if e.managed then queue(e, "r") end
+end
+
+-- a player who just left may still be the owner the scan knows; the rest of the
+-- batches must go out anyway (the next scan picks the new owner and resends)
+local function send(owner, chunk)
+    local ok, err = pcall(sendServerCommand, owner, ZWZ_MODULE, "orders", { o = chunk })
+    if ok then
+        Brain.stats.sent = Brain.stats.sent + 1
+    else
+        Brain.stats.sendErrors = Brain.stats.sendErrors + 1
+        if Brain.stats.sendErrors <= 3 then print("[ZondreHordes] send failed: " .. tostring(err)) end
+    end
 end
 
 local function flush(now)
@@ -149,15 +171,11 @@ local function flush(now)
         for _, order in ipairs(batch) do
             table.insert(chunk, order)
             if #chunk >= C.MaxOrdersPerMessage then
-                sendServerCommand(owner, ZWZ_MODULE, "orders", { o = chunk })
-                Brain.stats.sent = Brain.stats.sent + 1
+                send(owner, chunk)
                 chunk = {}
             end
         end
-        if #chunk > 0 then
-            sendServerCommand(owner, ZWZ_MODULE, "orders", { o = chunk })
-            Brain.stats.sent = Brain.stats.sent + 1
-        end
+        if #chunk > 0 then send(owner, chunk) end
     end
 end
 
@@ -284,21 +302,30 @@ end
 
 -- grid of loners ----------------------------------------------------------------
 
+-- numeric keys: no string garbage per lookup (map coordinates stay far below 100000)
+local function key(gx, gy) return gx * 100000 + gy end
+
 local function cellKey(x, y)
-    return math.floor(x / Brain.gridSize) .. ":" .. math.floor(y / Brain.gridSize)
+    return key(math.floor(x / Brain.gridSize), math.floor(y / Brain.gridSize))
 end
+
+-- loners walk a little between scans: positions are refreshed only for those
+-- that could be in range, the rest are skipped by their scanned position
+local REFRESH_MARGIN = 6
 
 -- free loners within radius of p on level z, closest first
 local function lonersNear(p, z, radius, accept)
     local found = {}
     local cx, cy = math.floor(p.x / Brain.gridSize), math.floor(p.y / Brain.gridSize)
-    local reach = math.ceil(radius / Brain.gridSize)
+    local reach = math.ceil((radius + REFRESH_MARGIN) / Brain.gridSize)
     for gx = cx - reach, cx + reach do
         for gy = cy - reach, cy + reach do
-            local cell = Brain.grid[gx .. ":" .. gy]
+            local cell = Brain.grid[key(gx, gy)]
             if cell ~= nil then
                 for _, e in ipairs(cell) do
-                    if not e.gone and e.role == nil and e.eligible and floorZ(e.z) == z then
+                    if not e.gone and e.role == nil and e.eligible and floorZ(e.z) == z and
+                        dist(e, p) <= radius + REFRESH_MARGIN
+                    then
                         e.x, e.y = e.zed:getX(), e.zed:getY()
                         local d = dist(e, p)
                         if d <= radius and (accept == nil or accept(e)) then
@@ -316,27 +343,25 @@ local function lonersNear(p, z, radius, accept)
     return found
 end
 
--- loners around e by their last scanned position (cheap, for ordering only)
-local DENSITY_CAP = 16
-
-local function density(e, radius)
-    local count = 0
-    local cx, cy = math.floor(e.x / Brain.gridSize), math.floor(e.y / Brain.gridSize)
-    local reach = math.ceil(radius / Brain.gridSize)
-    for gx = cx - reach, cx + reach do
-        for gy = cy - reach, cy + reach do
-            local cell = Brain.grid[gx .. ":" .. gy]
-            if cell ~= nil then
-                for _, other in ipairs(cell) do
-                    if other ~= e and floorZ(other.z) == floorZ(e.z) and dist(other, e) <= radius then
-                        count = count + 1
-                        if count >= DENSITY_CAP then return count end
-                    end
-                end
+-- Loners around each seed candidate, for ordering only: counts in a fine grid
+-- of cells `size` wide, summed over the 3x3 cells around a loner. Linear in the
+-- number of loners; comparing every pair of a crowded city spiked the tick.
+local function setDensities(list, size)
+    local counts = {}
+    for _, e in ipairs(list) do
+        local k = key(math.floor(e.x / size), math.floor(e.y / size))
+        counts[k] = (counts[k] or 0) + 1
+    end
+    for _, e in ipairs(list) do
+        local cx, cy = math.floor(e.x / size), math.floor(e.y / size)
+        local n = -1 -- itself
+        for gx = cx - 1, cx + 1 do
+            for gy = cy - 1, cy + 1 do
+                n = n + (counts[key(gx, gy)] or 0)
             end
         end
+        e.density = n
     end
-    return count
 end
 
 -- a live horde with room whose leader is within recruit radius of the loner
@@ -344,8 +369,8 @@ local function recruitingHordeNear(e)
     if not zwzGrowthEnabled() then return nil end
     local radius = recruitRadius()
     for _, h in ipairs(Brain.hordes) do
-        if not h.dead and hasRoom(h) and floorZ(h.leader.z) == floorZ(e.z) and matchingSpeed(h.leader, e) and
-            dist(h.leader, e) <= radius
+        if not h.dead and dist(h.leader, e) <= radius and floorZ(h.leader.z) == floorZ(e.z) and
+            matchingSpeed(h.leader, e) and hasRoom(h)
         then
             return h
         end
@@ -357,7 +382,13 @@ end
 
 local function observe(zombie, now)
     local e = Brain.entries[zombie]
-    if not wzIsValidZombie(zombie) then
+    Brain.stats.visited = Brain.stats.visited + 1
+    -- This object came directly from the current cell zombie list.
+    local valid, reason = wzIsValidZombie(zombie, true)
+    if not valid then
+        local rejected = Brain.stats.rejected
+        if reason == nil or rejected[reason] == nil then reason = "external" end
+        rejected[reason] = rejected[reason] + 1
         if e ~= nil then forget(e) end
         return
     end
@@ -369,6 +400,7 @@ local function observe(zombie, now)
     end
     Brain.stats.scanned = Brain.stats.scanned + 1
     e.seen = now
+    e.lap = Brain.lap
     e.x, e.y, e.z = zombie:getX(), zombie:getY(), zombie:getZ()
     e.speed = wzGetZombieSpeed(zombie)
 
@@ -392,12 +424,19 @@ local function observe(zombie, now)
 end
 
 local function finishLap(now)
+    -- forgotten: missed by two whole laps (one may skip a zombie when the list
+    -- shifts) and not seen for Entry TTL. Time alone dissolved every horde when
+    -- a lap took longer than the TTL (many zombies, a slow server tick).
     local stale = {}
     for _, e in pairs(Brain.entries) do
-        if now - e.seen > C.EntryTtlMs then table.insert(stale, e) end
+        if e.lap < Brain.lap - 1 and now - e.seen > C.EntryTtlMs then table.insert(stale, e) end
     end
     table.sort(stale, function(a, b) return a.seq < b.seq end)
     for _, e in ipairs(stale) do forget(e) end
+
+    Brain.lap = Brain.lap + 1
+    if Brain.lapStartMs ~= nil then Brain.lapMs = now - Brain.lapStartMs end
+    Brain.lapStartMs = now
 
     local alive = {}
     for _, h in ipairs(Brain.hordes) do
@@ -436,8 +475,7 @@ local function finishLap(now)
 
     -- hordes are seeded from the densest spots first: the middle of a pack leads
     -- it, and outliers are recruited later instead of starting hordes of their own
-    local dense = math.max(3, rally("RallyGroupRadius") * 2)
-    for _, e in ipairs(Brain.seedQueue) do e.density = density(e, dense) end
+    setDensities(Brain.seedQueue, math.max(3, rally("RallyGroupRadius") * 2))
     table.sort(Brain.seedQueue, function(a, b)
         if a.density ~= b.density then return a.density > b.density end
         return a.seq < b.seq
@@ -464,14 +502,15 @@ end
 -- seeding: loners close together start a horde -----------------------------------
 
 local function seedLimit()
-    if zwzGrowthEnabled() and zwzGet("SeedSize") > 0 then
-        local limit = zwzGet("SeedSize")
+    local groupSize = rally("RallyGroupSize")
+    local limit = (groupSize > 0 and groupSize + 1) or math.huge
+    if zwzGrowthEnabled() then
+        if zwzGet("SeedSize") > 0 then limit = zwzGet("SeedSize") end
         local maxSize = zwzGet("MaxHordeSize")
         if maxSize > 0 then limit = math.min(limit, maxSize) end
-        return limit
     end
-    local groupSize = rally("RallyGroupSize")
-    return (groupSize > 0 and groupSize + 1) or math.huge
+    -- a horde has at least one follower: a lone leader would never dissolve
+    return math.max(2, limit)
 end
 
 local function seed(e, now)
@@ -648,11 +687,12 @@ end
 
 local function tryMerge(h, now)
     if not sandbox().Merge or (h.mergeTime ~= nil and now < h.mergeTime) then return end
+    local reach = rally("RallyTravelDistance")
     for _, other in ipairs(Brain.hordes) do
-        if other ~= h and not other.dead and (other.mergeTime == nil or now >= other.mergeTime) and
+        if other ~= h and not other.dead and dist(h.leader, other.leader) <= reach and
+            (other.mergeTime == nil or now >= other.mergeTime) and
             floorZ(other.leader.z) == floorZ(h.leader.z) and matchingSpeed(h.leader, other.leader) and
-            (not zwzGrowthEnabled() or hasRoom(h, hordeSize(other))) and
-            dist(h.leader, other.leader) <= rally("RallyTravelDistance")
+            (not zwzGrowthEnabled() or hasRoom(h, hordeSize(other)))
         then
             if #h.followers >= #other.followers then mergeInto(h, other, now) else mergeInto(other, h, now) end
             return
@@ -692,27 +732,26 @@ end
 local function upkeep(h, now)
     local leader = h.leader
     progress(leader, now)
-    if not wzIsSpeedAllowed(leader.zed) then
+    if not speedAllowed(leader) then
         leave(leader)
         return
     end
 
     -- followers that strayed too far or changed speed drop out
     local leaderPos = { x = leader.x, y = leader.y }
+    local reach = rally("RallyTravelDistance")
     for i = #h.followers, 1, -1 do
         local f = h.followers[i]
         if f ~= nil then
             progress(f, now)
-            if dist(f, leaderPos) > rally("RallyTravelDistance") or not matchingSpeed(leader, f) or
-                not wzIsSpeedAllowed(f.zed)
-            then
+            if dist(f, leaderPos) > reach or not matchingSpeed(leader, f) or not speedAllowed(f) then
                 leave(f)
             end
         end
     end
     if h.dead or h.leader ~= leader then return end
 
-    if not hordeTimeActive() then return end
+    if not Brain.timeActive then return end
 
     local gathering = grow(h, now, leaderPos)
     if h.dead then return end
@@ -725,7 +764,6 @@ local function upkeep(h, now)
         if h.homing and wzGetSandboxVar("RadiusInterrupt", true) then
             local players = closestPlayers(leaderPos)
             if #players > 0 and players[1].dist <= wzGetSandboxVar("Radius", true) then
-                h.target = nil
                 moveHorde(h, WZVector:copy(leaderPos), floorZ(leader.z))
                 h.target = nil
             end
@@ -768,12 +806,19 @@ local function printStats(now)
     end
     print("[ZondreHordes] tracked=" .. tracked .. " hordes=" .. hordes .. " members=" .. members ..
         " held=" .. held .. " busy=" .. busy .. " managed=" .. managed ..
-        " orders=" .. Brain.stats.orders .. " messages=" .. Brain.stats.sent .. " busyReports=" .. Brain.stats.busyReports)
+        " orders=" .. Brain.stats.orders .. " messages=" .. Brain.stats.sent .. " sendErrors=" .. Brain.stats.sendErrors ..
+        " busyReports=" .. Brain.stats.busyReports .. " lapMs=" .. Brain.lapMs ..
+        " visited=" .. Brain.stats.visited .. " accepted=" .. Brain.stats.scanned ..
+        " rejectDead=" .. Brain.stats.rejected.dead .. " rejectUnloaded=" .. Brain.stats.rejected.unloaded ..
+        " rejectForeign=" .. Brain.stats.rejected.foreign .. " rejectSpecial=" .. Brain.stats.rejected.special ..
+        " rejectRemote=" .. Brain.stats.rejected.remote .. " rejectMissing=" .. Brain.stats.rejected.missing ..
+        " rejectExternal=" .. Brain.stats.rejected.external)
 end
 
 local function onTick()
     if not zwzServerHordes() or WZSandboxVars.HordeCounter == nil then return end
     local now = nowMs()
+    Brain.timeActive = hordeTimeActive()
 
     scanStep(now)
 
@@ -790,7 +835,7 @@ local function onTick()
         end
     end
 
-    if hordeTimeActive() then
+    if Brain.timeActive then
         while Brain.seedCursor <= #Brain.seedQueue and nowMs() - startMs <= C.BudgetMs do
             seed(Brain.seedQueue[Brain.seedCursor], now)
             Brain.seedCursor = Brain.seedCursor + 1
@@ -819,6 +864,8 @@ local function onClientCommand(module, command, player, args)
     local now = nowMs()
     for _, id in pairs(args.ids) do
         local e = Brain.byId[tonumber(id)]
+        -- the owner may have changed since the scan last looked
+        if e ~= nil and e.owner ~= player and ownerOf(e.zed) == player then e.owner = player end
         if e ~= nil and e.owner == player then
             Brain.stats.busyReports = Brain.stats.busyReports + 1
             markBusy(e, now)

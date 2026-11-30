@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>bpVolatileSprint5</m_Name>
+	<m_AnimName>Zombie_Sprint</m_AnimName>
+	<m_BlendTime>0.35</m_BlendTime>
+	<m_SpeedScale>BPVolatileSpeed</m_SpeedScale>
+	<m_randomAdvanceFraction>0.25</m_randomAdvanceFraction>
+	<m_Conditions x_name="25200000-1252-4522-8225-252252252252">
+		<m_Name>intrees</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>false</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="25300000-1253-4523-8325-253253253253">
+		<m_Name>shouldSprint</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="25400000-1254-4524-8425-254254254254">
+		<m_Name>zombieWalkType</m_Name>
+		<m_Type>STRING</m_Type>
+		<m_Value>sprint5</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="25500000-1255-4525-8525-255255255255">
+		<m_Name>isVolatile</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<m_Events x_name="25600000-1256-4526-8625-256256256256">
+		<m_EventName>Footstep</m_EventName>
+		<m_TimePc>0.15</m_TimePc>
+		<m_ParameterValue>sprint</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="25700000-1257-4527-8725-257257257257">
+		<m_EventName>Footstep</m_EventName>
+		<m_TimePc>0.6</m_TimePc>
+		<m_ParameterValue>sprint</m_ParameterValue>
+	</m_Events>
+</animNode>

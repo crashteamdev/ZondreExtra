@@ -1,0 +1,47 @@
+VERSION = 1,
+
+option HereGoesTheSun.EnableGodRays {
+    page = HGTS,
+    translation = HereGoesTheSun_EnableGodRays,
+    tooltip = HereGoesTheSun_EnableGodRays_Tooltip,
+    type = boolean,
+    default = true,
+}
+
+option HereGoesTheSun.EnableStormMood {
+    page = HGTS,
+    translation = HereGoesTheSun_EnableStormMood,
+    tooltip = HereGoesTheSun_EnableStormMood_Tooltip,
+    type = boolean,
+    default = true,
+}
+
+option HereGoesTheSun.StormMoodDesaturation {
+    page = HGTS,
+    translation = HereGoesTheSun_StormMoodDesaturation,
+    tooltip = HereGoesTheSun_StormMoodDesaturation_Tooltip,
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 40,
+}
+
+option HereGoesTheSun.StormMoodDarkening {
+    page = HGTS,
+    translation = HereGoesTheSun_StormMoodDarkening,
+    tooltip = HereGoesTheSun_StormMoodDarkening_Tooltip,
+    type = integer,
+    min = 0,
+    max = 50,
+    default = 10,
+}
+
+option HereGoesTheSun.StormMoodMaxHours {
+    page = HGTS,
+    translation = HereGoesTheSun_StormMoodMaxHours,
+    tooltip = HereGoesTheSun_StormMoodMaxHours_Tooltip,
+    type = integer,
+    min = 0,
+    max = 72,
+    default = 6,
+}

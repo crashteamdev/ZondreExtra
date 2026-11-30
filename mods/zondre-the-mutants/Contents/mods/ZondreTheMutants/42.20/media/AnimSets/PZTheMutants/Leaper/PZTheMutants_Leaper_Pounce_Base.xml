@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+    <m_Name>PZTheMutants_Leaper_PounceJump_Base</m_Name>
+    <m_Priority>10</m_Priority>
+    <m_ConditionPriority>1000</m_ConditionPriority>
+    <m_AnimName>Zombie_PZM_Leaper_PounceJump</m_AnimName>
+    <m_useDeferredMovement>true</m_useDeferredMovement>
+    <m_DeferredBoneName>Translation_Data</m_DeferredBoneName>
+    <m_Looped>false</m_Looped>
+    <m_BlendTime>0.10</m_BlendTime>
+    <m_BlendOutTime>0.10</m_BlendOutTime>
+    <m_StopAnimOnExit>true</m_StopAnimOnExit>
+    <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+    <m_Conditions>
+        <m_Name>PZTheMutants_LeaperActive</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_BoolValue>true</m_BoolValue>
+    </m_Conditions>
+    <m_Conditions>
+        <m_Name>PZTheMutants_ActionId</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_StringValue>pounce</m_StringValue>
+    </m_Conditions>
+    <m_Conditions>
+        <m_Name>PZTheMutants_ActionPhase</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_StringValue>jump</m_StringValue>
+    </m_Conditions>
+</animNode>

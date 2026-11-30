@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<outfitManager>
+    <m_FemaleOutfits>
+        <m_Name>BP_Volatile</m_Name>
+        <m_Guid>83744ab1-b508-4c8f-a8be-31485d05554d</m_Guid>
+        <m_Top>false</m_Top>
+        <m_Pants>false</m_Pants>
+        <m_items>
+            <itemGUID>0dcbdf37-56de-48f1-a8df-8c50b0d2f9d1</itemGUID>
+        </m_items>
+    </m_FemaleOutfits>
+    <m_MaleOutfits>
+        <m_Name>BP_Volatile</m_Name>
+        <m_Guid>ea110ac6-c8a0-4cb8-8e9f-b709b0ac2aba</m_Guid>
+        <m_Top>false</m_Top>
+        <m_Pants>false</m_Pants>
+        <m_items>
+            <itemGUID>0dcbdf37-56de-48f1-a8df-8c50b0d2f9d1</itemGUID>
+        </m_items>
+    </m_MaleOutfits>
+</outfitManager>

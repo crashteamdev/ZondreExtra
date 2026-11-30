@@ -1,0 +1,15 @@
+{
+    "Sandbox_PZTheMutants": "The Mutants",
+    "Sandbox_PZTheMutants_PukerSpawnPercentage": "Puker Spawn Percentage",
+    "Sandbox_PZTheMutants_PukerSpawnPercentage_tooltip": "Percentage of zombies classified as Pukers.",
+    "Sandbox_PZTheMutants_HuskSpawnPercentage": "Husk Spawn Percentage",
+    "Sandbox_PZTheMutants_HuskSpawnPercentage_tooltip": "Percentage of zombies classified as Husks.",
+    "Sandbox_PZTheMutants_SkitterSpawnPercentage": "Skitter Spawn Percentage",
+    "Sandbox_PZTheMutants_SkitterSpawnPercentage_tooltip": "Percentage of zombies classified as Skitter.",
+    "Sandbox_PZTheMutants_WreckerSpawnPercentage": "Wrecker Spawn Percentage",
+    "Sandbox_PZTheMutants_WreckerSpawnPercentage_tooltip": "Percentage of zombies classified as Wreckers.",
+    "Sandbox_PZTheMutants_LeaperSpawnPercentage": "Leaper Spawn Percentage",
+    "Sandbox_PZTheMutants_LeaperSpawnPercentage_tooltip": "Percentage of zombies classified as Leapers.",
+    "Sandbox_PZTheMutants_WeeperSpawnPercentage": "Weeper Spawn Percentage",
+    "Sandbox_PZTheMutants_WeeperSpawnPercentage_tooltip": "Percentage of zombies classified as Weepers."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ZondreExtra",
+  "version": "0.1.16",
+  "preview": "mods/zondre-wandering-zombies/preview.png",
+  "mods": [
+    {"source": "mods/zondre-wandering-zombies/Contents/mods/ZondreWanderingZombies", "id": "ZondreWanderingZombies"},
+    {"source": "mods/zondre-blackout-predators/Contents/mods/ZondreBlackoutPredators", "id": "ZondreBlackoutPredators"},
+    {"source": "mods/zondre-the-mutants/Contents/mods/ZondreTheMutants", "id": "ZondreTheMutants", "validate_guid_namespace": true},
+    {"source": "mods/zondre-settlement/Contents/mods/ZondreSettlement", "id": "ZondreSettlement"},
+    {"source": "mods/zondre-here-goes-the-sun/Contents/mods/ZondreHereGoesTheSun", "id": "ZondreHereGoesTheSun"},
+    {"source": "mods/zondre-zombie-dismemberment/Contents/mods/ZondreZombieDismemberment", "id": "ZondreZombieDismemberment"}
+  ]
+}

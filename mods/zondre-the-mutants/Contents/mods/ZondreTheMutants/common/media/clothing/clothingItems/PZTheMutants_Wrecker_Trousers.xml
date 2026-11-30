@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>Clothing\Wrecker\PZTheMutants_Wrecker_Trousers</m_MaleModel>
+    <m_FemaleModel>Clothing\Wrecker\PZTheMutants_Wrecker_Trousers</m_FemaleModel>
+    <m_GUID>ab71632e-3097-4b4f-81b0-545b37dcb1e2</m_GUID>
+    <m_Static>false</m_Static>
+    <m_AllowRandomHue>false</m_AllowRandomHue>
+    <m_AllowRandomTint>false</m_AllowRandomTint>
+    <m_AttachBone></m_AttachBone>
+
+    <textureChoices>Clothing\PZM_Trousers_Denim</textureChoices>
+
+</clothingItem>

@@ -1,0 +1,34 @@
+module PZTheMutants
+{
+    imports
+    {
+        Base
+    }
+
+    item HuskBodyArmor
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:Clothing,
+        ClothingItem = PZTheMutants_Husk_Body_Armor,
+        BodyLocation = PZTheMutants:InvisibleArmor01,
+        Weight = 0.0,
+        WorldRender = false,
+        hidden = true,
+        CanHaveHoles = false,
+        BloodLocation = Neck;UpperBody;LowerBody;Bag;Groin;UpperArms;LowerArms;Hands;UpperLegs;LowerLegs;Shoes,
+        BulletDefense = 100,
+    }
+    item HuskHeadArmor
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:Clothing,
+        ClothingItem = PZTheMutants_Husk_Head_Armor,
+        BodyLocation = PZTheMutants:InvisibleArmor02,
+        Weight = 0.0,
+        WorldRender = false,
+        hidden = true,
+        CanHaveHoles = false,
+        BloodLocation = Head,
+        BulletDefense = 100,
+    }
+}

@@ -1,0 +1,660 @@
+module BlackoutPredators
+{
+    sound BPV_Attack_01
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Attack_01.wav,
+            distanceMax = 28,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Attack_02
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Attack_02.wav,
+            distanceMax = 28,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Attack_03
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Attack_03.wav,
+            distanceMax = 28,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Attack_04
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Attack_04.wav,
+            distanceMax = 28,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Attack_05
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Attack_05.wav,
+            distanceMax = 28,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Attack_06
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Attack_06.wav,
+            distanceMax = 28,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Attack_07
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Attack_07.wav,
+            distanceMax = 28,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Attack_08
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Attack_08.wav,
+            distanceMax = 28,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Attack_09
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Attack_09.wav,
+            distanceMax = 28,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Attack_10
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Attack_10.wav,
+            distanceMax = 28,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Attack_11
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Attack_11.wav,
+            distanceMax = 28,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Bite_01
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Bite_01.wav,
+            distanceMax = 24,
+            volume = 0.84,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Bite_02
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Bite_02.wav,
+            distanceMax = 24,
+            volume = 0.84,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Bite_03
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Bite_03.wav,
+            distanceMax = 24,
+            volume = 0.84,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Chase_01
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Chase_01.wav,
+            distanceMax = 36,
+            volume = 0.66,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Chase_02
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Chase_02.wav,
+            distanceMax = 36,
+            volume = 0.66,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Chase_03
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Chase_03.wav,
+            distanceMax = 36,
+            volume = 0.66,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Death_01
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Death_01.wav,
+            distanceMax = 30,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Death_02
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Death_02.wav,
+            distanceMax = 30,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Death_03
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Death_03.wav,
+            distanceMax = 30,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Death_04
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Death_04.wav,
+            distanceMax = 30,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Hit_01
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Hit_01.wav,
+            distanceMax = 24,
+            volume = 0.66,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Hit_02
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Hit_02.wav,
+            distanceMax = 24,
+            volume = 0.66,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Hit_03
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Hit_03.wav,
+            distanceMax = 24,
+            volume = 0.66,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Hit_04
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Hit_04.wav,
+            distanceMax = 24,
+            volume = 0.66,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_ReturnHome_01
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_ReturnHome_01.wav,
+            distanceMax = 38,
+            volume = 0.72,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Scream_01
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Scream_01.wav,
+            distanceMax = 45,
+            volume = 0.72,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Scream_02
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Scream_02.wav,
+            distanceMax = 45,
+            volume = 0.72,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Search_01
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Search_01.wav,
+            distanceMax = 32,
+            volume = 0.58,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Search_02
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Search_02.wav,
+            distanceMax = 32,
+            volume = 0.58,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Search_03
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Search_03.wav,
+            distanceMax = 32,
+            volume = 0.58,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Search_04
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Search_04.wav,
+            distanceMax = 32,
+            volume = 0.58,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_SeePlayer_01
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_SeePlayer_01.wav,
+            distanceMax = 40,
+            volume = 0.82,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_SeePlayer_02
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_SeePlayer_02.wav,
+            distanceMax = 40,
+            volume = 0.82,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_SeePlayer_03
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_SeePlayer_03.wav,
+            distanceMax = 40,
+            volume = 0.82,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_SeePlayer_04
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_SeePlayer_04.wav,
+            distanceMax = 40,
+            volume = 0.82,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_SleepBreath_01
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_SleepBreath_01.wav,
+            distanceMax = 18,
+            volume = 0.38,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_SleepBreath_02
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_SleepBreath_02.wav,
+            distanceMax = 18,
+            volume = 0.38,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_UVPain_01
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_UVPain_01.wav,
+            distanceMax = 32,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_UVPain_02
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_UVPain_02.wav,
+            distanceMax = 32,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_UVPain_03
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_UVPain_03.wav,
+            distanceMax = 32,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_UVPain_04
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_UVPain_04.wav,
+            distanceMax = 32,
+            volume = 0.78,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Wake_01
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Wake_01.wav,
+            distanceMax = 38,
+            volume = 0.74,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Wake_02
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Wake_02.wav,
+            distanceMax = 38,
+            volume = 0.74,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Wake_03
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Wake_03.wav,
+            distanceMax = 38,
+            volume = 0.74,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Wake_04
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Wake_04.wav,
+            distanceMax = 38,
+            volume = 0.74,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+
+    sound BPV_Wake_05
+    {
+        category = Zombie,
+        loop = false,
+        is3D = true,
+        clip
+        {
+            file = media/sound/BP_Volatile_Wake_05.wav,
+            distanceMax = 38,
+            volume = 0.74,
+            maxInstancesPerEmitter = 1,
+        }
+    }
+}

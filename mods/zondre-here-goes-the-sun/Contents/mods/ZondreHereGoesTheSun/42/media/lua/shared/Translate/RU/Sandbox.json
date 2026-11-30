@@ -1,0 +1,18 @@
+{
+  "Sandbox_HGTS": "Here Goes The Sun",
+
+  "Sandbox_HereGoesTheSun_EnableGodRays": "Включить солнечные лучи",
+  "Sandbox_HereGoesTheSun_EnableGodRays_Tooltip": "При включении этой опции солнечные лучи будут визуально отображаться на экране во время рассвета и заката в зависимости от положения солнца.",
+
+  "Sandbox_HereGoesTheSun_EnableStormMood": "Включить штормовое настроение",
+  "Sandbox_HereGoesTheSun_EnableStormMood_Tooltip": "Во время дождя цвета приглушаются, а дневной свет немного тускнеет. Сила зависит от дождя: морось почти ничего не меняет, ливень даёт полный эффект. Плавно появляется и уходит.",
+
+  "Sandbox_HereGoesTheSun_StormMoodDesaturation": "Штормовое настроение: потеря цвета (%)",
+  "Sandbox_HereGoesTheSun_StormMoodDesaturation_Tooltip": "Насколько серым становится мир в самый сильный ливень. 0 = цвета без изменений, 100 = чёрно-белый. Не серее, чем делает сама игра (туман). В оригинальном моде было 60 / 85 / 100.",
+
+  "Sandbox_HereGoesTheSun_StormMoodDarkening": "Штормовое настроение: затемнение дня (%)",
+  "Sandbox_HereGoesTheSun_StormMoodDarkening_Tooltip": "Насколько темнее дневной свет в самый сильный ливень, относительно обычного света в этот час (ночи остаются такими же тёмными).",
+
+  "Sandbox_HereGoesTheSun_StormMoodMaxHours": "Штормовое настроение: максимум часов",
+  "Sandbox_HereGoesTheSun_StormMoodMaxHours_Tooltip": "Через столько игровых часов штормового настроения цвета возвращаются, даже если дождь продолжается. Настроение может вернуться, когда погода будет ясной примерно половину этого времени. 0 = без ограничения."
+}

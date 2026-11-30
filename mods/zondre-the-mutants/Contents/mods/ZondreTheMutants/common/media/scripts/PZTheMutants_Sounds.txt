@@ -1,0 +1,137 @@
+module Base
+{
+    sound PZTheMutants_Puker_Windup
+    {
+        category = Zombie,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+
+        clip
+        {
+            file = media/sound/PZTheMutants_Puker_Windup.ogg,
+            volume = 0.5,
+            distanceMin = 2,
+            distanceMax = 100,
+        }
+    }
+
+    sound PZTheMutants_Puker_Release
+    {
+        category = Zombie,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+
+        clip
+        {
+            file = media/sound/PZTheMutants_Puker_Release.ogg,
+            volume = 0.5,
+            distanceMin = 2,
+            distanceMax = 100,
+        }
+    }
+
+    sound PZTheMutants_Weeper_Cry_Outdoor_A
+    {
+        category = Zombie,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+
+        clip
+        {
+            file = media/sound/PZTheMutants_Weeper_Cry_Outdoor_A.ogg,
+            volume = 0.8,
+            distanceMin = 3,
+            distanceMax = 100,
+        }
+    }
+
+    sound PZTheMutants_Weeper_Cry_Outdoor_B
+    {
+        category = Zombie,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+
+        clip
+        {
+            file = media/sound/PZTheMutants_Weeper_Cry_Outdoor_B.ogg,
+            volume = 0.8,
+            distanceMin = 3,
+            distanceMax = 100,
+        }
+    }
+
+    sound PZTheMutants_Weeper_Cry_Outdoor_C
+    {
+        category = Zombie,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+
+        clip
+        {
+            file = media/sound/PZTheMutants_Weeper_Cry_Outdoor_C.ogg,
+            volume = 0.8,
+            distanceMin = 3,
+            distanceMax = 100,
+        }
+    }
+
+    sound PZTheMutants_Weeper_Cry_Indoor_A
+    {
+        category = Zombie,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+
+        clip
+        {
+            file = media/sound/PZTheMutants_Weeper_Cry_Indoor_A.ogg,
+            volume = 0.8,
+            distanceMin = 3,
+            distanceMax = 100,
+        }
+    }
+
+    sound PZTheMutants_Weeper_Cry_Indoor_B
+    {
+        category = Zombie,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+
+        clip
+        {
+            file = media/sound/PZTheMutants_Weeper_Cry_Indoor_B.ogg,
+            volume = 0.8,
+            distanceMin = 3,
+            distanceMax = 100,
+        }
+    }
+
+    sound PZTheMutants_Weeper_Cry_Indoor_C
+    {
+        category = Zombie,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+
+        clip
+        {
+            file = media/sound/PZTheMutants_Weeper_Cry_Indoor_C.ogg,
+            volume = 0.8,
+            distanceMin = 3,
+            distanceMax = 100,
+        }
+    }
+
+    sound PZTheMutants_Wrecker_ChargeWarn
+    {
+        category = Zombie,
+        is3D = true,
+        maxInstancesPerEmitter = 1,
+
+        clip
+        {
+            file = media/sound/PZTheMutants_Wrecker_ChargeWarn.ogg,
+            volume = 0.7,
+            distanceMin = 2,
+            distanceMax = 100,
+        }
+    }
+}

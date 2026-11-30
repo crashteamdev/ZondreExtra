@@ -53,6 +53,12 @@ local function reportBusy(id)
     end
 end
 
+-- Project Zomboid's Kahlua has pairs(), but no global next().
+local function hasBusyReports()
+    for _ in pairs(Exec.busy) do return true end
+    return false
+end
+
 local function apply(order, now)
     local id = tonumber(order.i)
     if id == nil then return end
@@ -113,7 +119,7 @@ local function onTick()
         end
     end
 
-    if now >= Exec.nextReportMs and next(Exec.busy) ~= nil then
+    if now >= Exec.nextReportMs and hasBusyReports() then
         Exec.nextReportMs = now + REPORT_MS
         local ids = {}
         for id in pairs(Exec.busy) do table.insert(ids, id) end

@@ -1,0 +1,20 @@
+{
+    "Sandbox_PZTheMutants": "The Mutants",
+    "Sandbox_PZTheMutants_PukerSpawnPercentage": "퓨커(Puker) 출현 비율",
+    "Sandbox_PZTheMutants_PukerSpawnPercentage_tooltip": "좀비 중 퓨커(Puker)로 분류되는 비율입니다.",
+
+    "Sandbox_PZTheMutants_HuskSpawnPercentage": "허스크(Husk) 출현 비율",
+    "Sandbox_PZTheMutants_HuskSpawnPercentage_tooltip": "좀비 중 허스크(Husk)로 분류되는 비율입니다.",
+
+    "Sandbox_PZTheMutants_SkitterSpawnPercentage": "스키터(Skitter) 출현 비율",
+    "Sandbox_PZTheMutants_SkitterSpawnPercentage_tooltip": "좀비 중 스키터(Skitter)로 분류되는 비율입니다.",
+
+    "Sandbox_PZTheMutants_WreckerSpawnPercentage": "레커(Wrecker) 출현 비율",
+    "Sandbox_PZTheMutants_WreckerSpawnPercentage_tooltip": "좀비 중 레커(Wrecker)로 분류되는 비율입니다.",
+
+    "Sandbox_PZTheMutants_LeaperSpawnPercentage": "리퍼(Leaper) 출현 비율",
+    "Sandbox_PZTheMutants_LeaperSpawnPercentage_tooltip": "좀비 중 리퍼(Leaper)로 분류되는 비율입니다.",
+
+    "Sandbox_PZTheMutants_WeeperSpawnPercentage": "위퍼(Weeper) 출현 비율",
+    "Sandbox_PZTheMutants_WeeperSpawnPercentage_tooltip": "좀비 중 위퍼(Weeper)로 분류되는 비율입니다."
+}

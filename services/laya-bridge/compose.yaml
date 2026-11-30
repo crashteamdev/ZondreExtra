@@ -1,0 +1,29 @@
+# Private sidecar: no ports, no whole world/game directory mount.
+services:
+  laya-bridge:
+    build: .
+    image: gloombox/zondre-laya-bridge:1
+    restart: unless-stopped
+    user: "10001:10001"
+    group_add: ["1000"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 0.25
+    mem_limit: 128m
+    memswap_limit: 128m
+    pids_limit: 32
+    environment:
+      LAYA_URL: http://laya:8000
+      MAILBOX_DIR: /mailbox
+    volumes:
+      - /home/server/dokploy/zomboid-data/Zomboid/Lua/ZondreAI:/mailbox
+      - /home/server/dokploy/laya/secrets/api-key:/run/secrets/laya_api_key:ro
+    networks: [laya]
+    logging:
+      driver: json-file
+      options: {max-size: "5m", max-file: "2"}
+networks:
+  laya:
+    external: true
+    name: ai-services-laya-hobnux_default

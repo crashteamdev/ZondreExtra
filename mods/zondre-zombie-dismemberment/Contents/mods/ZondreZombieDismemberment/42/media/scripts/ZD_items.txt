@@ -1,0 +1,199 @@
+/* Zondre: every stump lives on the ZedDmg body location (like vanilla zombie
+   damage models). ZedDmg is a multi-item location, rendered after all clothing
+   and exclusive with nothing, so:
+   - several stumps can be worn at once and all reach the corpse
+     (one TorsoExtra slot kept only the last one);
+   - a stump no longer pushes vests, coveralls, hazmat/full suits, costumes or
+     bulky jackets off the corpse (TorsoExtra / Neck exclusivity did);
+   - its masks hide sleeves and trousers on the corpse too, so long-sleeved
+     clothes no longer have to be destroyed on death.
+   The same items are used alive and dead. The ZD_Corpse_* items of the
+   original are kept only so that corpses saved with them still load. */
+module ZombieDismemberment
+{
+    imports { Base }
+
+    item ZD_ForeArm_L
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie left forearm stump (visual),
+        DisplayCategory = ZD,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_ForeArm_L,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+        BloodLocation = UpperArms;LowerArms,
+    }
+
+    item ZD_ForeArm_R
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie right forearm stump (visual),
+        DisplayCategory = ZD,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_ForeArm_R,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+        BloodLocation = UpperArms;LowerArms,
+    }
+
+    item ZD_UpperArm_L
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie left upper-arm stump (visual),
+        DisplayCategory = ZD,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_UpperArm_L,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+        BloodLocation = UpperArms;UpperBody,
+    }
+
+    item ZD_UpperArm_R
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie right upper-arm stump (visual),
+        DisplayCategory = ZD,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_UpperArm_R,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+        BloodLocation = UpperArms;UpperBody,
+    }
+
+    item ZD_Leg_L
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie left leg stump (visual),
+        DisplayCategory = ZD,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_Leg_L,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+        BloodLocation = Groin;UpperLegs;LowerLegs,
+    }
+
+    item ZD_Leg_R
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie right leg stump (visual),
+        DisplayCategory = ZD,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_Leg_R,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+        BloodLocation = Groin;UpperLegs;LowerLegs,
+    }
+
+    item ZD_Head
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie decapitation neck stump (visual),
+        DisplayCategory = ZD,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_Head,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+        BloodLocation = Head;Neck;UpperBody,
+    }
+
+    /* Legacy corpse items of the original mod (not created by this fork). */
+
+    item ZD_Corpse_ForeArm_L
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie left forearm stump corpse visual,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_ForeArm_L,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+    }
+
+    item ZD_Corpse_ForeArm_R
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie right forearm stump corpse visual,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_ForeArm_R,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+    }
+
+    item ZD_Corpse_UpperArm_L
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie left upper-arm stump corpse visual,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_UpperArm_L,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+    }
+
+    item ZD_Corpse_UpperArm_R
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie right upper-arm stump corpse visual,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_UpperArm_R,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+    }
+
+    item ZD_Corpse_Leg_L
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie left leg stump corpse visual,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_Leg_L,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+    }
+
+    item ZD_Corpse_Leg_R
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie right leg stump corpse visual,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_Leg_R,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+    }
+
+    item ZD_Corpse_Head
+    {
+        ItemType = base:clothing,
+        DisplayName = Zombie decapitation corpse visual,
+        hidden = true,
+        WorldRender = false,
+        ClothingItem = ZD_Head,
+        BodyLocation = base:zeddmg,
+        Weight = 0,
+        CanHaveHoles = false,
+    }
+}

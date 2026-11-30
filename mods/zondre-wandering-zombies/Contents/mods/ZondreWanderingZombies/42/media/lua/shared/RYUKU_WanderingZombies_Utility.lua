@@ -4,9 +4,28 @@ function wzPrint(data, msg)
     print("(" .. tostring(data.id) .. ") " .. msg)
 end
 
-function wzIsValidZombie(zombie)
-    return (not isClient() or not zombie:isRemoteZombie()) and not zombie:isDead() and zombie:isExistInTheWorld() and
-        not wzIsForeignActor(zombie) -- Zondre: NPC shells (Project A-Life) are never ours
+-- Zondre: dedicated-server network mirrors update current/movingSq, not the
+-- legacy square used by isExistInTheWorld(). Only the cell-list scanner may
+-- supply listed=true, avoiding a second linear search for every scanned zombie.
+function wzIsZombiePresent(zombie, listed)
+    if not isServer() then return zombie:isExistInTheWorld() end
+    local square = zombie:getCurrentSquare()
+    if square == nil then return false end
+    if listed == true then return true end
+    local moving = square:getMovingObjects()
+    if moving ~= nil and moving:contains(zombie) then return true end
+    local cell = getCell()
+    local zombies = cell ~= nil and cell:getZombieList() or nil
+    return zombies ~= nil and zombies:contains(zombie)
+end
+
+function wzIsValidZombie(zombie, listed)
+    if zombie == nil then return false, "missing" end
+    if isClient() and zombie:isRemoteZombie() then return false, "remote" end
+    if zombie:isDead() then return false, "dead" end
+    if not wzIsZombiePresent(zombie, listed) then return false, "unloaded" end
+    if wzIsForeignActor(zombie) then return false, "foreign" end
+    return true
 end
 
 local destructive, indoorDestructive
@@ -57,7 +76,11 @@ end
 
 -- Zondre: moved here from client/RYUKU_WanderingZombies_Hordes.lua, the server-side horde brain uses it too
 function wzIsSpeedAllowed(zombie)
-    local speed = wzGetZombieSpeed(zombie)
+    return wzIsSpeedTypeAllowed(wzGetZombieSpeed(zombie))
+end
+
+-- Zondre: the same for a speed already read with wzGetZombieSpeed
+function wzIsSpeedTypeAllowed(speed)
     return (speed == 1 and SandboxVars.WanderingZombies.AllowSprinters) or
         (speed == 2 and SandboxVars.WanderingZombies.AllowFastShamblers) or
         (speed == 3 and SandboxVars.WanderingZombies.AllowShamblers) or

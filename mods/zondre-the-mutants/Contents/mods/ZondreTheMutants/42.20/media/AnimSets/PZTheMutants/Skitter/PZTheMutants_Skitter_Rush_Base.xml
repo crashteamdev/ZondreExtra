@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+    <m_Name>PZTheMutants_Skitter_Rush_Base</m_Name>
+
+    <m_Priority>10</m_Priority>
+    <m_ConditionPriority>1000</m_ConditionPriority>
+
+    <m_AnimName>Zombie_PZM_Skitter_Rush</m_AnimName>
+
+    <m_Looped>true</m_Looped>
+
+    <m_BlendTime>0.1</m_BlendTime>
+    <m_SpeedScale>1.60</m_SpeedScale>
+    <m_randomAdvanceFraction>0.25</m_randomAdvanceFraction>
+
+    <m_SyncTrackingEnabled>true</m_SyncTrackingEnabled>
+
+    <m_Conditions>
+        <m_Name>PZTheMutants_SkitterActive</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_BoolValue>true</m_BoolValue>
+    </m_Conditions>
+
+    <m_Conditions>
+        <m_Name>PZTheMutants_ActionId</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_StringValue>rush</m_StringValue>
+    </m_Conditions>
+
+    <m_Events>
+        <m_EventName>Footstep</m_EventName>
+        <m_TimePc>0.15</m_TimePc>
+        <m_ParameterValue>walk</m_ParameterValue>
+    </m_Events>
+
+    <m_Events>
+        <m_EventName>Footstep</m_EventName>
+        <m_TimePc>0.60</m_TimePc>
+        <m_ParameterValue>walk</m_ParameterValue>
+    </m_Events>
+</animNode>

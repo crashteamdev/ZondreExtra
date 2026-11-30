@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+    <m_Name>PZTheMutants_Wrecker_ChargeWarn_Base</m_Name>
+    <m_Priority>10</m_Priority>
+    <m_ConditionPriority>1000</m_ConditionPriority>
+    <m_AnimName>Zombie_PZM_Wrecker_ChargeWarn</m_AnimName>
+    <m_useDeferredMovement>false</m_useDeferredMovement>
+    <m_Looped>false</m_Looped>
+    <m_BlendTime>0.10</m_BlendTime>
+    <m_BlendOutTime>0.10</m_BlendOutTime>
+    <m_StopAnimOnExit>true</m_StopAnimOnExit>
+    <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+    <m_TrackTimeToVariable>PZTheMutants_ActionProgress</m_TrackTimeToVariable>
+    <m_Conditions>
+        <m_Name>PZTheMutants_WreckerActive</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_BoolValue>true</m_BoolValue>
+    </m_Conditions>
+    <m_Conditions>
+        <m_Name>PZTheMutants_ActionId</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_StringValue>charge</m_StringValue>
+    </m_Conditions>
+    <m_Conditions>
+        <m_Name>PZTheMutants_ActionPhase</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_StringValue>warn</m_StringValue>
+    </m_Conditions>
+</animNode>

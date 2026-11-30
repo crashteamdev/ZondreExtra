@@ -1,0 +1,154 @@
+VERSION = 1,
+
+option ZombieDismemberment.Enabled
+{
+    type = boolean,
+    default = true,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_Enabled,
+}
+
+option ZombieDismemberment.LongBladeChance
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 45,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_LongBladeChance,
+}
+
+option ZombieDismemberment.AxeChance
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 25,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_AxeChance,
+}
+
+option ZombieDismemberment.DamageThreshold
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 0.75,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_DamageThreshold,
+}
+
+option ZombieDismemberment.UpperArmDamage
+{
+    type = double,
+    min = 0.0,
+    max = 5.0,
+    default = 1.8,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_UpperArmDamage,
+}
+
+option ZombieDismemberment.CriticalAlwaysCuts
+{
+    type = boolean,
+    default = true,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_CriticalAlwaysCuts,
+}
+
+option ZombieDismemberment.EnableLegs
+{
+    type = boolean,
+    default = true,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_EnableLegs,
+}
+
+option ZombieDismemberment.LegTargetChance
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 30,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_LegTargetChance,
+}
+
+option ZombieDismemberment.EnableShotguns
+{
+    type = boolean,
+    default = true,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_EnableShotguns,
+}
+
+option ZombieDismemberment.ShotgunChance
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 25,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_ShotgunChance,
+}
+
+option ZombieDismemberment.EnableDecapitation
+{
+    type = boolean,
+    default = true,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_EnableDecapitation,
+}
+
+option ZombieDismemberment.DecapitationChance
+{
+    type = integer,
+    min = 0,
+    max = 100,
+    default = 5,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_DecapitationChance,
+}
+
+option ZombieDismemberment.DecapitationStrength
+{
+    type = boolean,
+    default = true,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_DecapitationStrength,
+}
+
+option ZombieDismemberment.RemovedGear
+{
+    type = enum,
+    numValues = 3,
+    default = 1,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_RemovedGear,
+}
+
+option ZombieDismemberment.NoArmsStayDown
+{
+    type = boolean,
+    default = true,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_NoArmsStayDown,
+}
+
+option ZombieDismemberment.SpecialZombies
+{
+    type = boolean,
+    default = false,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_SpecialZombies,
+}
+
+option ZombieDismemberment.RememberDays
+{
+    type = integer,
+    min = 0,
+    max = 365,
+    default = 30,
+    page = ZombieDismemberment,
+    translation = ZombieDismemberment_RememberDays,
+}

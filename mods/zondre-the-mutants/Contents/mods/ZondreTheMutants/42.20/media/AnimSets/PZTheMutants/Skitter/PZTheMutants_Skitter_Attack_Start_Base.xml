@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+    <m_Name>PZTheMutants_Skitter_Attack_Start_Base</m_Name>
+
+    <m_Priority>10</m_Priority>
+    <m_ConditionPriority>1000</m_ConditionPriority>
+
+    <m_AnimName>Zombie_CrawlLunge_Start</m_AnimName>
+    <m_Looped>false</m_Looped>
+    <m_BlendTime>0.50</m_BlendTime>
+
+    <!-- Vanilla is 0.40. Only the attack startup is accelerated. -->
+    <m_SpeedScale>0.80</m_SpeedScale>
+
+    <m_Conditions>
+        <m_Name>PZTheMutants_SkitterActive</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_BoolValue>true</m_BoolValue>
+    </m_Conditions>
+
+    <m_Conditions>
+        <m_Name>PZTheMutants_ActionId</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_StringValue>rush</m_StringValue>
+    </m_Conditions>
+
+    <m_Events x_name="535e11e8-531f-498f-937f-5496f754505d">
+        <m_EventName>SetVariable</m_EventName>
+        <m_Time>End</m_Time>
+        <m_ParameterValue>ZombieBiteStarted=true</m_ParameterValue>
+    </m_Events>
+
+    <m_Events x_name="849d3d3e-7be4-4004-b958-95e063ead916">
+        <m_EventName>SetState</m_EventName>
+        <m_Time>Start</m_Time>
+        <m_ParameterValue></m_ParameterValue>
+    </m_Events>
+</animNode>

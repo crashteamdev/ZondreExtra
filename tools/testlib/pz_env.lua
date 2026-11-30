@@ -192,6 +192,10 @@ Zombie.isRemoteZombie = function(z)
 end
 Zombie.isDead = function(z) return z.dead end
 Zombie.isExistInTheWorld = function(z) return z.exists end
+Zombie.getCurrentSquare = function(z)
+    if not z.exists then return nil end
+    return z._world.cell:getGridSquare(z.x, z.y, z.z)
+end
 Zombie.getTarget = function(z) return rawget(z, "target") end
 Zombie.getThumpTarget = function(z) return rawget(z, "thumpTarget") end
 Zombie.getEatBodyTarget = function(z) return rawget(z, "eatTarget") end
@@ -275,7 +279,12 @@ function PZ.newEnv(world, opts)
     opts = opts or {}
     local mode = opts.mode or "sp" -- "sp" | "client" | "server"
 
-    local env = setmetatable({}, { __index = _G })
+    local env = setmetatable({}, { __index = function(_, key)
+        -- Native Project Zomboid Kahlua does not provide Lua 5.1's next().
+        -- Never inherit it from the stock test interpreter into a game VM.
+        if key == 'next' then return nil end
+        return _G[key]
+    end })
     env._G = env
     env.mode = mode
     env.name = opts.name or mode

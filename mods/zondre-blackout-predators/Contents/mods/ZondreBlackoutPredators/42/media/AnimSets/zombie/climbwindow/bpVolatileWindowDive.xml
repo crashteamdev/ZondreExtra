@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>bpVolatileWindowDive</m_Name>
+	<m_AnimName>Bob_ValultOver_RunFail</m_AnimName>
+	<m_Priority>5</m_Priority>
+	<m_deferredBoneAxis>Y</m_deferredBoneAxis>
+	<m_Looped>false</m_Looped>
+	<m_EarlyTransitionOut>true</m_EarlyTransitionOut>
+	<m_SpeedScale>1.28</m_SpeedScale>
+	<m_BlendTime>0.20</m_BlendTime>
+	<m_Conditions x_name="db31ab56-68f9-4626-b5d8-627ac8c5047f">
+		<m_Name>isVolatile</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>true</m_Value>
+	</m_Conditions>
+	<m_Conditions x_name="ae66c1fa-5461-45a6-b68e-14b7f85b6e09">
+		<m_Name>ClimbWindowStarted</m_Name>
+		<m_Type>BOOL</m_Type>
+		<m_Value>false</m_Value>
+	</m_Conditions>
+	<m_Events x_name="a5f559cf-f667-4ccc-887c-b19f91c9c160">
+		<m_EventName>SetVariable</m_EventName>
+		<m_TimePc>0.5</m_TimePc>
+		<m_ParameterValue>BlockWindow=true</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="b49f25ec-79e5-4451-83a7-0bb2236ed268">
+		<m_EventName>PlayWindowSound</m_EventName>
+		<m_Time>Start</m_Time>
+		<m_ParameterValue>ZombieTrip</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="03afe18f-b8f3-46f4-92cd-c29bd38487db">
+		<m_EventName>SetVariable</m_EventName>
+		<m_Time>End</m_Time>
+		<m_ParameterValue>BlockWindow=false</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="3486d694-5c5c-4707-bb27-d7a06f770e21">
+		<m_EventName>SetVariable</m_EventName>
+		<m_Time>End</m_Time>
+		<m_ParameterValue>ClimbWindowStarted=true</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="881668b4-c02a-4f76-841c-e4a31c855055">
+		<m_EventName>SetVariable</m_EventName>
+		<m_Time>End</m_Time>
+		<m_ParameterValue>ClimbWindowFinished=true</m_ParameterValue>
+	</m_Events>
+</animNode>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>skinned\clothes\bob_weddingdress</m_MaleModel>
+    <m_FemaleModel>skinned\clothes\kate_weddingdress</m_FemaleModel>
+
+    <m_GUID>b4db1607-b0a3-4ff1-b870-5406dda7103f</m_GUID>
+
+    <m_AltMaleModel>null</m_AltMaleModel>
+    <m_AltFemaleModel>null</m_AltFemaleModel>
+
+    <m_Static>false</m_Static>
+    <m_AllowRandomHue>false</m_AllowRandomHue>
+    <m_AllowRandomTint>false</m_AllowRandomTint>
+
+    <m_AttachBone></m_AttachBone>
+
+    <m_Masks>13</m_Masks>
+    <m_Masks>14</m_Masks>
+    <m_Masks>15</m_Masks>
+
+    <m_MasksFolder>media/textures/Clothes/WeddingDress_Jacket/Mask_WeddingDress</m_MasksFolder>
+    <m_UnderlayMasksFolder>media/textures/Clothes/WeddingDress_Jacket/Mask_WeddingDress</m_UnderlayMasksFolder>
+
+    <textureChoices>Clothing\PZM_WeddingDress_Black</textureChoices>
+</clothingItem>

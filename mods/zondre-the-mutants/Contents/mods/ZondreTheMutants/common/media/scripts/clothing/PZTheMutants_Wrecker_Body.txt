@@ -1,0 +1,20 @@
+module PZTheMutants
+{
+    imports
+    {
+        Base
+    }
+
+    item WreckerBody
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:Clothing,
+        ClothingItem = PZTheMutants_Wrecker_Body,
+        BodyLocation = PZTheMutants:MutantBody,
+        Weight = 0.0,
+        WorldRender = false,
+        hidden = true,
+        CanHaveHoles = false,
+        BloodLocation = Head;Neck;UpperBody;LowerBody;Bag;Groin;Hands;UpperLegs;LowerLegs;Shoes,
+    }
+}

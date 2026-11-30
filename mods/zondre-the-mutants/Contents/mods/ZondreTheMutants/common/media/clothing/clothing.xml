@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<outfitManager>
+    <m_MaleOutfits>
+        <m_Name>PZTheMutants_Puker</m_Name>
+        <m_Top>false</m_Top>
+        <m_Pants>false</m_Pants>
+        <m_AllowPantsHue>false</m_AllowPantsHue>
+        <m_AllowPantsTint>false</m_AllowPantsTint>
+        <m_AllowTopTint>false</m_AllowTopTint>
+        <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+
+        <m_items>
+            <itemGUID>d7236896-254d-5767-9c87-3a0b2b515499</itemGUID>
+        </m_items>
+    </m_MaleOutfits>
+
+    <m_FemaleOutfits>
+        <m_Name>PZTheMutants_Puker</m_Name>
+        <m_Top>false</m_Top>
+        <m_Pants>false</m_Pants>
+        <m_AllowPantsHue>false</m_AllowPantsHue>
+        <m_AllowPantsTint>false</m_AllowPantsTint>
+        <m_AllowTopTint>false</m_AllowTopTint>
+        <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+
+        <m_items>
+            <itemGUID>0025799b-a431-42a8-93f1-2856959565ed</itemGUID>
+        </m_items>
+    </m_FemaleOutfits>
+
+    <m_MaleOutfits>
+        <m_Name>PZTheMutants_Husk</m_Name>
+        <m_Top>false</m_Top>
+        <m_Pants>false</m_Pants>
+        <m_AllowPantsHue>false</m_AllowPantsHue>
+        <m_AllowPantsTint>false</m_AllowPantsTint>
+        <m_AllowTopTint>false</m_AllowTopTint>
+        <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+
+        <m_items>
+            <itemGUID>3f4d7a12-8c61-4e2b-a9f3-7d6c1b508e42</itemGUID>
+        </m_items>
+        <m_items>
+            <itemGUID>61c9f30e-d2a7-4b85-bf14-9e63a728c1d5</itemGUID>
+        </m_items>
+        <m_items>
+            <itemGUID>aceefad1-e66f-45d2-8d16-c99ea31a6ec4</itemGUID>
+        </m_items>
+    </m_MaleOutfits>
+
+    <m_FemaleOutfits>
+        <m_Name>PZTheMutants_Husk</m_Name>
+        <m_Top>false</m_Top>
+        <m_Pants>false</m_Pants>
+        <m_AllowPantsHue>false</m_AllowPantsHue>
+        <m_AllowPantsTint>false</m_AllowPantsTint>
+        <m_AllowTopTint>false</m_AllowTopTint>
+        <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+
+        <m_items>
+            <itemGUID>3f4d7a12-8c61-4e2b-a9f3-7d6c1b508e42</itemGUID>
+        </m_items>
+        <m_items>
+            <itemGUID>61c9f30e-d2a7-4b85-bf14-9e63a728c1d5</itemGUID>
+        </m_items>
+        <m_items>
+            <itemGUID>aceefad1-e66f-45d2-8d16-c99ea31a6ec4</itemGUID>
+        </m_items>
+    </m_FemaleOutfits>
+
+    <m_MaleOutfits>
+        <m_Name>PZTheMutants_Skitter</m_Name>
+        <m_Top>false</m_Top>
+        <m_Pants>false</m_Pants>
+        <m_AllowPantsHue>false</m_AllowPantsHue>
+        <m_AllowPantsTint>false</m_AllowPantsTint>
+        <m_AllowTopTint>false</m_AllowTopTint>
+        <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+
+        <m_items>
+            <itemGUID>340240ba-21de-412a-8eb9-55cc8a81175c</itemGUID>
+        </m_items>
+    </m_MaleOutfits>
+
+    <m_FemaleOutfits>
+        <m_Name>PZTheMutants_Skitter</m_Name>
+        <m_Top>false</m_Top>
+        <m_Pants>false</m_Pants>
+        <m_AllowPantsHue>false</m_AllowPantsHue>
+        <m_AllowPantsTint>false</m_AllowPantsTint>
+        <m_AllowTopTint>false</m_AllowTopTint>
+        <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+
+        <m_items>
+            <itemGUID>340240ba-21de-412a-8eb9-55cc8a81175c</itemGUID>
+        </m_items>
+    </m_FemaleOutfits>
+
+    <m_MaleOutfits>
+        <m_Name>PZTheMutants_Wrecker</m_Name>
+        <m_Top>false</m_Top>
+        <m_Pants>false</m_Pants>
+        <m_AllowPantsHue>false</m_AllowPantsHue>
+        <m_AllowPantsTint>false</m_AllowPantsTint>
+        <m_AllowTopTint>false</m_AllowTopTint>
+        <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+
+        <m_items>
+            <itemGUID>97e9f319-f4ef-4cc7-8f28-c9f73c175328</itemGUID>
+        </m_items>
+
+        <m_items>
+            <itemGUID>ab71632e-3097-4b4f-81b0-545b37dcb1e2</itemGUID>
+        </m_items>
+    </m_MaleOutfits>
+
+    <m_FemaleOutfits>
+        <m_Name>PZTheMutants_Wrecker</m_Name>
+        <m_Top>false</m_Top>
+        <m_Pants>false</m_Pants>
+        <m_AllowPantsHue>false</m_AllowPantsHue>
+        <m_AllowPantsTint>false</m_AllowPantsTint>
+        <m_AllowTopTint>false</m_AllowTopTint>
+        <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+
+        <m_items>
+            <itemGUID>97e9f319-f4ef-4cc7-8f28-c9f73c175328</itemGUID>
+        </m_items>
+        <m_items>
+            <itemGUID>ab71632e-3097-4b4f-81b0-545b37dcb1e2</itemGUID>
+        </m_items>
+    </m_FemaleOutfits>
+
+    <m_MaleOutfits>
+        <m_Name>PZTheMutants_Leaper</m_Name>
+        <m_Top>false</m_Top>
+        <m_Pants>true</m_Pants>
+        <m_AllowPantsHue>false</m_AllowPantsHue>
+        <m_AllowPantsTint>false</m_AllowPantsTint>
+        <m_AllowTopTint>false</m_AllowTopTint>
+        <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+        <m_items>
+            <itemGUID>9236764c-cb8d-4049-876f-821d11a25bbb</itemGUID>
+        </m_items>
+    </m_MaleOutfits>
+
+    <m_FemaleOutfits>
+        <m_Name>PZTheMutants_Leaper</m_Name>
+        <m_Top>false</m_Top>
+        <m_Pants>true</m_Pants>
+        <m_AllowPantsHue>false</m_AllowPantsHue>
+        <m_AllowPantsTint>false</m_AllowPantsTint>
+        <m_AllowTopTint>false</m_AllowTopTint>
+        <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+        <m_items>
+            <itemGUID>9236764c-cb8d-4049-876f-821d11a25bbb</itemGUID>
+        </m_items>
+    </m_FemaleOutfits>
+
+    <m_MaleOutfits>
+        <m_Name>PZTheMutants_Weeper</m_Name>
+        <m_Top>false</m_Top>
+        <m_Pants>false</m_Pants>
+        <m_AllowPantsHue>false</m_AllowPantsHue>
+        <m_AllowPantsTint>false</m_AllowPantsTint>
+        <m_AllowTopTint>false</m_AllowTopTint>
+        <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+
+        <m_items>
+            <itemGUID>70c05e85-4900-4b7a-b0a2-20e03ad869e4</itemGUID>
+        </m_items>
+
+        <m_items>
+            <itemGUID>b4db1607-b0a3-4ff1-b870-5406dda7103f</itemGUID>
+        </m_items>
+        <m_items>
+            <itemGUID>b9166b32-b056-42a7-8af2-c2b9fce864d4</itemGUID>
+        </m_items>
+    </m_MaleOutfits>
+
+    <m_FemaleOutfits>
+        <m_Name>PZTheMutants_Weeper</m_Name>
+        <m_Top>false</m_Top>
+        <m_Pants>false</m_Pants>
+        <m_AllowPantsHue>false</m_AllowPantsHue>
+        <m_AllowPantsTint>false</m_AllowPantsTint>
+        <m_AllowTopTint>false</m_AllowTopTint>
+        <m_AllowTShirtDecal>false</m_AllowTShirtDecal>
+
+        <m_items>
+            <itemGUID>70c05e85-4900-4b7a-b0a2-20e03ad869e4</itemGUID>
+        </m_items>
+
+        <m_items>
+            <itemGUID>b4db1607-b0a3-4ff1-b870-5406dda7103f</itemGUID>
+        </m_items>
+        <m_items>
+            <itemGUID>b9166b32-b056-42a7-8af2-c2b9fce864d4</itemGUID>
+        </m_items>
+    </m_FemaleOutfits>
+</outfitManager>

@@ -1,0 +1,18 @@
+{
+  "Sandbox_HGTS": "Here Goes The Sun",
+
+  "Sandbox_HereGoesTheSun_EnableGodRays": "Enable God Rays",
+  "Sandbox_HereGoesTheSun_EnableGodRays_Tooltip": "When enabled, sun rays will be visually rendered on the screen during sunrise and sunset, depending on the sun's position.",
+
+  "Sandbox_HereGoesTheSun_EnableStormMood": "Enable Storm Mood",
+  "Sandbox_HereGoesTheSun_EnableStormMood_Tooltip": "When enabled, rain mutes the colours and dims the daylight a little. Strength follows the rain: a drizzle barely changes anything, a downpour gives the full effect. Fades in and out smoothly.",
+
+  "Sandbox_HereGoesTheSun_StormMoodDesaturation": "Storm Mood: colour loss (%)",
+  "Sandbox_HereGoesTheSun_StormMoodDesaturation_Tooltip": "How grey the world gets in the heaviest rain. 0 = keep colours, 100 = black and white. Never greyer than the game itself makes it (fog). The original mod used 60 / 85 / 100.",
+
+  "Sandbox_HereGoesTheSun_StormMoodDarkening": "Storm Mood: daylight dimming (%)",
+  "Sandbox_HereGoesTheSun_StormMoodDarkening_Tooltip": "How much darker daylight gets in the heaviest rain, relative to the normal light at that hour (nights stay as dark as usual).",
+
+  "Sandbox_HereGoesTheSun_StormMoodMaxHours": "Storm Mood: max hours",
+  "Sandbox_HereGoesTheSun_StormMoodMaxHours_Tooltip": "After this many in-game hours of storm mood the colours come back, even if it keeps raining. The mood can return once the weather has been clear for about half that time. 0 = no limit."
+}

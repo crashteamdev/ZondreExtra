@@ -1,0 +1,9 @@
+name=Here Goes the Sun (Zondre fork)
+id=ZondreHereGoesTheSun
+description=Zondre fork of Here Goes the Sun 2.1 by Bass (god rays by SportXAI) for Build 42.21: god rays fixed for the current game, gentler and configurable storm mood that follows the rain, daily sunsets on dedicated servers. Do not enable with the original HereGoesTheSun.
+incompatible=HereGoesTheSun
+poster=poster.png
+icon=icon.png
+modversion=0.1.0
+versionMin=42.15
+author=Bass (original), Zondre (fork)

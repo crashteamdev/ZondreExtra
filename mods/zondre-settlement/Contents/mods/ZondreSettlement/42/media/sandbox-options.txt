@@ -1,0 +1,465 @@
+VERSION = 1,
+
+option ZondreSettlement.SmartNPCEnabled
+{
+    type = boolean,
+    default = false,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_SmartNPCEnabled,
+}
+
+option ZondreSettlement.Enabled
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_Enabled,
+}
+
+option ZondreSettlement.MaxMembers
+{
+    type = integer,
+    min = 1,
+    max = 30,
+    default = 8,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_MaxMembers,
+}
+
+option ZondreSettlement.MaxTerritoryArea
+{
+    type = integer,
+    min = 100,
+    max = 60000,
+    default = 10000,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_MaxTerritoryArea,
+}
+
+option ZondreSettlement.MaxRects
+{
+    type = integer,
+    min = 1,
+    max = 20,
+    default = 10,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_MaxRects,
+}
+
+option ZondreSettlement.YardMargin
+{
+    type = integer,
+    min = 0,
+    max = 20,
+    default = 6,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_YardMargin,
+}
+
+option ZondreSettlement.RecruitDifficulty
+{
+    type = enum,
+    numValues = 3,
+    default = 2,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_RecruitDifficulty,
+    valueTranslation = ZondreSettlement_RecruitDifficulty,
+}
+
+option ZondreSettlement.AllowRecruitFromGroups
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_AllowRecruitFromGroups,
+}
+
+option ZondreSettlement.AllowRecruitOutposts
+{
+    type = boolean,
+    default = false,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_AllowRecruitOutposts,
+}
+
+option ZondreSettlement.AllowRecruitScripted
+{
+    type = boolean,
+    default = false,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_AllowRecruitScripted,
+}
+
+option ZondreSettlement.AutoIdleOnArrival
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_AutoIdleOnArrival,
+}
+
+option ZondreSettlement.FollowersRide
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_FollowersRide,
+}
+
+option ZondreSettlement.GroupRecruitment
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_GroupRecruitment,
+}
+
+option ZondreSettlement.BadActors
+{
+    type = enum,
+    numValues = 4,
+    default = 2,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_BadActors,
+    valueTranslation = ZondreSettlement_BadActors,
+}
+
+option ZondreSettlement.TraitorViolence
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_TraitorViolence,
+}
+
+option ZondreSettlement.TraitorStrikesOnlyWhileOnline
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_TraitorStrikesOnlyWhileOnline,
+}
+
+option ZondreSettlement.TraitorRoadBetrayal
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_TraitorRoadBetrayal,
+}
+
+option ZondreSettlement.FalseHints
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_FalseHints,
+}
+
+option ZondreSettlement.TraitorCollusion
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_TraitorCollusion,
+}
+
+option ZondreSettlement.RaidInsiders
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_RaidInsiders,
+}
+
+option ZondreSettlement.TraitorDeals
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_TraitorDeals,
+}
+
+option ZondreSettlement.ConfrontEvidence
+{
+    type = integer,
+    min = 0,
+    max = 10,
+    default = 2,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_ConfrontEvidence,
+}
+
+option ZondreSettlement.ScavengeMinHours
+{
+    type = integer,
+    min = 1,
+    max = 72,
+    default = 6,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_ScavengeMinHours,
+}
+
+option ZondreSettlement.ScavengeMaxHours
+{
+    type = integer,
+    min = 1,
+    max = 168,
+    default = 18,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_ScavengeMaxHours,
+}
+
+option ZondreSettlement.ScavengeRisk
+{
+    type = integer,
+    min = 0,
+    max = 400,
+    default = 100,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_ScavengeRisk,
+}
+
+option ZondreSettlement.LootMultiplier
+{
+    type = integer,
+    min = 10,
+    max = 500,
+    default = 100,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_LootMultiplier,
+}
+
+option ZondreSettlement.RunEvents
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_RunEvents,
+}
+
+option ZondreSettlement.RunRescues
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_RunRescues,
+}
+
+option ZondreSettlement.RescueZombies
+{
+    type = integer,
+    min = 0,
+    max = 20,
+    default = 6,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_RescueZombies,
+}
+
+option ZondreSettlement.RunRumors
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_RunRumors,
+}
+
+option ZondreSettlement.Economy
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_Economy,
+}
+
+option ZondreSettlement.FoodPerMemberPerDay
+{
+    type = integer,
+    min = 0,
+    max = 400,
+    default = 100,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_FoodPerMemberPerDay,
+}
+
+option ZondreSettlement.WaterPerMemberPerDay
+{
+    type = integer,
+    min = 0,
+    max = 10,
+    default = 2,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_WaterPerMemberPerDay,
+}
+
+option ZondreSettlement.EconomyWhileOwnersOffline
+{
+    type = boolean,
+    default = false,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_EconomyWhileOwnersOffline,
+}
+
+option ZondreSettlement.Visitors
+{
+    type = enum,
+    numValues = 4,
+    default = 3,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_Visitors,
+    valueTranslation = ZondreSettlement_Visitors,
+}
+
+option ZondreSettlement.Raids
+{
+    type = enum,
+    numValues = 4,
+    default = 3,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_Raids,
+    valueTranslation = ZondreSettlement_Raids,
+}
+
+option ZondreSettlement.RaidMinDay
+{
+    type = integer,
+    min = 0,
+    max = 120,
+    default = 5,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_RaidMinDay,
+}
+
+option ZondreSettlement.SettlementRaidHeat
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_SettlementRaidHeat,
+}
+
+option ZondreSettlement.Relationships
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_Relationships,
+}
+
+option ZondreSettlement.HiddenBites
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_HiddenBites,
+}
+
+option ZondreSettlement.PersonalRequests
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_PersonalRequests,
+}
+
+option ZondreSettlement.LeaderChallenges
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_LeaderChallenges,
+}
+
+option ZondreSettlement.Skills
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_Skills,
+}
+
+option ZondreSettlement.Fatigue
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_Fatigue,
+}
+
+option ZondreSettlement.CleanerGraffiti
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_CleanerGraffiti,
+}
+
+option ZondreSettlement.CleanerCorpseDelayHours
+{
+    type = integer,
+    min = 0,
+    max = 48,
+    default = 1,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_CleanerCorpseDelayHours,
+}
+
+option ZondreSettlement.DumpMaxDistance
+{
+    type = integer,
+    min = 5,
+    max = 150,
+    default = 40,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_DumpMaxDistance,
+}
+
+option ZondreSettlement.RealFarming
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_RealFarming,
+}
+
+option ZondreSettlement.FarmerHarvest
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_FarmerHarvest,
+}
+
+option ZondreSettlement.AbstractFarmYield
+{
+    type = integer,
+    min = 0,
+    max = 500,
+    default = 100,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_AbstractFarmYield,
+}
+
+option ZondreSettlement.Tutorial
+{
+    type = boolean,
+    default = true,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_Tutorial,
+}
+
+option ZondreSettlement.ShowExactStats
+{
+    type = boolean,
+    default = false,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_ShowExactStats,
+}
+
+option ZondreSettlement.DebugLog
+{
+    type = boolean,
+    default = false,
+    page = ZondreSettlement,
+    translation = ZondreSettlement_DebugLog,
+}

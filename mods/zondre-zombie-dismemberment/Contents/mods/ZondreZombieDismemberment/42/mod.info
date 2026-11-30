@@ -1,0 +1,9 @@
+name=Zombie Dismemberment (Zondre fork)
+id=ZondreZombieDismemberment
+description=Zondre fork of Zombie Dismemberment [B42.21] by ChokoGrimes for multiplayer: the server decides cuts and tells nearby players, outfits no longer change on the corpse, stumps stay visible under jackets, lost gear goes to the corpse inventory, A-Life NPCs and special zombies are left alone. Do not enable with the original ZombieDismembermentB42.
+incompatible=ZombieDismembermentB42
+icon=icon.png
+poster=poster.png
+modversion=0.1.0
+versionMin=42.21
+author=ChokoGrimes (original), Zondre (fork)

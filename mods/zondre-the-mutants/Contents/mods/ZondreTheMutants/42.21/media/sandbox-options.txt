@@ -1,0 +1,61 @@
+VERSION = 1,
+
+option PZTheMutants.PukerSpawnPercentage
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.4,
+    page = PZTheMutants,
+    translation = PZTheMutants_PukerSpawnPercentage,
+}
+
+option PZTheMutants.HuskSpawnPercentage
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.4,
+    page = PZTheMutants,
+    translation = PZTheMutants_HuskSpawnPercentage,
+}
+
+option PZTheMutants.SkitterSpawnPercentage
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.4,
+    page = PZTheMutants,
+    translation = PZTheMutants_SkitterSpawnPercentage,
+}
+
+option PZTheMutants.WreckerSpawnPercentage
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.4,
+    page = PZTheMutants,
+    translation = PZTheMutants_WreckerSpawnPercentage,
+}
+
+option PZTheMutants.LeaperSpawnPercentage
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.4,
+    page = PZTheMutants,
+    translation = PZTheMutants_LeaperSpawnPercentage,
+}
+
+option PZTheMutants.WeeperSpawnPercentage
+{
+    type = double,
+    min = 0.0,
+    max = 100.0,
+    default = 0.4,
+    page = PZTheMutants,
+    translation = PZTheMutants_WeeperSpawnPercentage,
+}

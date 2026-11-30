@@ -1,0 +1,71 @@
+module PZTheMutants
+{
+    imports
+    {
+        Base
+    }
+
+    item WreckerTrousers
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:Clothing,
+        ClothingItem = PZTheMutants_Wrecker_Trousers,
+        BodyLocation = Pants,
+        Weight = 0.0,
+        WorldRender = false,
+        hidden = true,
+        CanHaveHoles = false,
+        BloodLocation = UpperLegs,
+    }
+
+    item HuskTrousers
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:Clothing,
+        ClothingItem = PZTheMutants_Husk_Trousers,
+        BodyLocation = Pants,
+        Weight = 0.0,
+        WorldRender = false,
+        hidden = true,
+        CanHaveHoles = false,
+        BloodLocation = UpperLegs,
+    }
+
+    item LeaperHoodie
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:Clothing,
+        ClothingItem = PZTheMutants_Leaper_Hoodie,
+        BodyLocation = SweaterHat,
+        Weight = 0.0,
+        WorldRender = false,
+        hidden = true,
+        CanHaveHoles = false,
+        BloodLocation = UpperBody;LowerBody;Neck;Head,
+    }
+
+    item WeeperDress
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:Clothing,
+        ClothingItem = PZTheMutants_Weeper_Dress,
+        BodyLocation = BodyCostume,
+        Weight = 0.0,
+        WorldRender = false,
+        hidden = true,
+        CanHaveHoles = false,
+        BloodLocation = UpperBody;LowerBody,
+    }
+
+    item WeeperVeil
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:Clothing,
+        ClothingItem = PZTheMutants_Weeper_Veil,
+        BodyLocation = Hat,
+        Weight = 0.0,
+        WorldRender = false,
+        hidden = true,
+        CanHaveHoles = false,
+    }
+}

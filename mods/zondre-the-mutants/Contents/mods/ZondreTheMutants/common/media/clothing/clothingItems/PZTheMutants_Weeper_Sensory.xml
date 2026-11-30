@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_GUID>70c05e85-4900-4b7a-b0a2-20e03ad869e4</m_GUID>
+    <m_Static>false</m_Static>
+
+    <m_BaseTextures>Armor\PZTheMutants_InvisibleArmor</m_BaseTextures>
+
+    <m_AllowRandomHue>false</m_AllowRandomHue>
+    <m_AllowRandomTint>false</m_AllowRandomTint>
+</clothingItem>

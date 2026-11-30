@@ -1,0 +1,8 @@
+name=Zondre Settlement (A-Life)
+id=ZondreSettlement
+modversion=0.13.0
+versionMin=42.21.0
+description=Needs Project A-Life (ProjectALifeNPCs). State of Decay-like settlements: claim a house and its yard, invite A-Life survivors to live there and give them work.
+description=NPCs decide for themselves (reputation, their needs, their character). Some join with bad intentions - and may change their mind.
+description=Roles: follow (a bodyguard at your side), free time, rest, guard posts, perimeter patrol, farming, supply runs for a chosen kind of supplies. Food and water come from the settlement storage.
+poster=poster.png

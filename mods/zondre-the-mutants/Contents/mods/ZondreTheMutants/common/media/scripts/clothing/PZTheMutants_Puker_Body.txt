@@ -1,0 +1,32 @@
+module PZTheMutants
+{
+    imports
+    {
+        Base
+    }
+
+    item PukerBodyMale
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:Clothing,
+        ClothingItem = PZTheMutants_Puker_BodyMale,
+        BodyLocation = PZTheMutants:MutantBody,
+        Weight = 0.0,
+        WorldRender = false,
+        hidden = true,
+        CanHaveHoles = false,
+        BloodLocation = Head;Neck;UpperBody;LowerBody;Bag;Groin;UpperArms;LowerArms;Hands;UpperLegs;LowerLegs;Shoes,
+    }
+    item PukerBodyFemale
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:Clothing,
+        ClothingItem = PZTheMutants_Puker_BodyFemale,
+        BodyLocation = PZTheMutants:MutantBody,
+        Weight = 0.0,
+        WorldRender = false,
+        hidden = true,
+        CanHaveHoles = false,
+        BloodLocation = Head;Neck;UpperBody;LowerBody;Bag;Groin;UpperArms;LowerArms;Hands;UpperLegs;LowerLegs;Shoes,
+    }
+}

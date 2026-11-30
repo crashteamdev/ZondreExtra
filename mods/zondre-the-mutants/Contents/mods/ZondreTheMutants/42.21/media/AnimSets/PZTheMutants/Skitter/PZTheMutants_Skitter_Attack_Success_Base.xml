@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode x_extends="ZondreTheMutants-e359ec60-8ab0-4d7e-9e2f-c9378bae0a04">
+    <m_Name>PZTheMutants_Skitter_Attack_Success_Base</m_Name>
+    <m_AnimName>Zombie_CrawlLunge_Success</m_AnimName>
+
+    <!-- Keep the actual strike / recovery at vanilla speed. -->
+    <m_SpeedScale>0.80</m_SpeedScale>
+    <m_BlendTime>0.30</m_BlendTime>
+    <m_BlendOutTime>0.50</m_BlendOutTime>
+
+    <m_Conditions x_name="de9b2526-bd4f-481b-97bd-f9574b757e3d">
+        <m_Value>true</m_Value>
+    </m_Conditions>
+
+    <m_Events x_name="849d3d3e-7be4-4004-b958-95e063ead916">
+        <m_EventName>SetVariable</m_EventName>
+        <m_ParameterValue>PlayerHitReaction=CrawlerBite</m_ParameterValue>
+    </m_Events>
+
+    <m_Events x_name="814de8ab-e2d6-42c3-9198-f2e70a942f72">
+        <m_EventName>AttackCollisionCheck</m_EventName>
+        <m_TimePc>0.5</m_TimePc>
+        <m_ParameterValue>Bite</m_ParameterValue>
+    </m_Events>
+</animNode>

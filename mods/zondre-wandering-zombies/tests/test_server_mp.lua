@@ -53,6 +53,34 @@ local function ownedPack(world, owners, count)
 end
 
 describe("server hordes (multiplayer)", function()
+    it("forms and executes cross-owner hordes when only the server legacy square is absent", function()
+        local world, pA, pB = newWorld()
+        local pack = ownedPack(world, {pA, pB}, 6)
+        for _, z in ipairs(pack) do
+            local legacy = z.isExistInTheWorld
+            z.isExistInTheWorld = function(self)
+                local env = world.currentEnv
+                if env and env.isServer() then return false end
+                return legacy(self)
+            end
+        end
+        local envs, server = boot(world, pA, pB)
+        formHorde(envs, server, 6)
+        H.tickAll(envs, 600)
+        assert_gt(server.ZWZBrain.stats.sent, 0)
+        for _, z in ipairs(pack) do
+            assert_gt(pathsBy(z, z.owner == pA and "A" or "B"), 0)
+            assert_eq(pathsBy(z, "server"), 0)
+        end
+    end)
+
+    it("game VMs never inherit the stock interpreter's next function", function()
+        local world, pA, pB = newWorld()
+        local envs = boot(world, pA, pB)
+        for _, env in ipairs(envs) do assert_nil(env.next) end
+        H.tickAll(envs, 5)
+    end)
+
     it("zombies of two different owners form one horde, each pathed by its owner only", function()
         local world, pA, pB = newWorld()
         local pack = ownedPack(world, { pA, pB }, 6)

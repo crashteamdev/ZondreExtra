@@ -1,0 +1,21 @@
+module PZTheMutants
+{
+    imports
+    {
+        Base
+    }
+
+    item WeeperSensory
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:Clothing,
+        ClothingItem = PZTheMutants_Weeper_Sensory,
+        BodyLocation = PZTheMutants:InvisibleSensory,
+        Weight = 0.0,
+        WorldRender = false,
+        hidden = true,
+        CanHaveHoles = false,
+        VisionModifier = 0.01,
+        HearingModifier = 0.01,
+    }
+}

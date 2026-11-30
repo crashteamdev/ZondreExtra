@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode x_extends="ZondreTheMutants-ea889cd4-4462-4b1b-b0b2-f2c05618e0d2">
+    <m_Name>PZTheMutants_Husk_DefensiveWalk_Lunge_Network</m_Name>
+
+    <m_useDeferredMovement>true</m_useDeferredMovement>
+    <m_DeferredBoneName>Translation_Data</m_DeferredBoneName>
+</animNode>

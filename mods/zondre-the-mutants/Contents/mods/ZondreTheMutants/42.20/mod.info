@@ -1,0 +1,8 @@
+name=Zondre The Mutants
+id=ZondreTheMutants
+description=The Mutants by SiaCatty, adapted for Zondre / Project A-Life. Do not enable PZTheMutants alongside this fork.
+modversion=0.1.2
+incompatible=PZTheMutants
+
+pack=PZTheMutants_Puke
+tiledef=PZTheMutants_Puke 7015

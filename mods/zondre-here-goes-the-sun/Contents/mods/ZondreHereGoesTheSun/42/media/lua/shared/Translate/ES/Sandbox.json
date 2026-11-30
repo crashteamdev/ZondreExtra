@@ -1,0 +1,7 @@
+{
+  "Sandbox_HGTS": "Here Goes The Sun",
+  "Sandbox_HereGoesTheSun_EnableGodRays": "Habilitar rayos de sol",
+  "Sandbox_HereGoesTheSun_EnableGodRays_Tooltip": "Con esta opción activada se verán visualmente los rayos de sol en la esquina de la pantalla correspondiente al amanecer o atardecer.",
+  "Sandbox_HereGoesTheSun_EnableStormMood": "Habilitar Mood de Tormenta",
+  "Sandbox_HereGoesTheSun_EnableStormMood_Tooltip": "Si está activo, las tormentas pueden aplicar una desaturación cinematográfica y un ambiente más oscuro (con transición suave)."
+}

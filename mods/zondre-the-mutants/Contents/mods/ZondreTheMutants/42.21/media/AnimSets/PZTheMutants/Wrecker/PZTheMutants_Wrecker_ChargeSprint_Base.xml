@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animNode>
+	<m_Name>PZTheMutants_Wrecker_ChargeSprint_Base</m_Name>
+
+	<m_Priority>10</m_Priority>
+	<m_ConditionPriority>1000</m_ConditionPriority>
+
+	<m_AnimName>Zombie_PZM_Wrecker_ChargeSprint</m_AnimName>
+	<m_useDeferredMovement>true</m_useDeferredMovement>
+	<m_DeferredBoneName>Translation_Data</m_DeferredBoneName>
+	<m_Looped>true</m_Looped>
+	<m_BlendTime>0.10</m_BlendTime>
+	<m_BlendOutTime>0.10</m_BlendOutTime>
+	<m_SpeedScale>1.40</m_SpeedScale>
+	<m_StopAnimOnExit>true</m_StopAnimOnExit>
+	<m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+
+	<m_Conditions>
+        <m_Name>PZTheMutants_WreckerActive</m_Name>
+        <m_Type>BOOL</m_Type>
+        <m_BoolValue>true</m_BoolValue>
+    </m_Conditions>
+	<m_Conditions>
+        <m_Name>PZTheMutants_ActionId</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_StringValue>charge</m_StringValue>
+    </m_Conditions>
+	<m_Conditions>
+        <m_Name>PZTheMutants_ActionPhase</m_Name>
+        <m_Type>STRING</m_Type>
+        <m_StringValue>sprint</m_StringValue>
+    </m_Conditions>
+
+	<m_Events x_name="3dd27ea4-6e2f-4dfe-b107-d92cfb998c04">
+		<m_EventName>Footstep</m_EventName>
+		<m_TimePc>0.15</m_TimePc>
+		<m_ParameterValue>sprint</m_ParameterValue>
+	</m_Events>
+	<m_Events x_name="68b95e74-f32c-415d-9614-20aa0e76d131">
+		<m_EventName>Footstep</m_EventName>
+		<m_TimePc>0.6</m_TimePc>
+		<m_ParameterValue>sprint</m_ParameterValue>
+	</m_Events>
+</animNode>

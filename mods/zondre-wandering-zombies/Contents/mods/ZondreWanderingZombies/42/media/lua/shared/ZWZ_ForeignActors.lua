@@ -19,6 +19,13 @@ ZWZForeign = ZWZForeign or {
 function wzIsForeignActor(zombie)
     if zombie == nil then return false end
 
+    -- Special mutants keep their own AI even when Blackout is not enabled.
+    local api = PZTheMutants and PZTheMutants.API
+    if api and type(api.isMutant) == "function" then
+        local okMutant, claimed = pcall(api.isMutant, zombie)
+        if okMutant and claimed == true then return true end
+    end
+
     local ok, data = pcall(zombie.getModData, zombie)
     if ok and type(data) == "table" then
         for _, key in ipairs(ZWZForeign.markers) do

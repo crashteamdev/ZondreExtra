@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<fileGuidTable>
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Puker_BodyMale.xml</path>
+        <guid>d7236896-254d-5767-9c87-3a0b2b515499</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Puker_BodyFemale.xml</path>
+        <guid>0025799b-a431-42a8-93f1-2856959565ed</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Husk_Body.xml</path>
+        <guid>61c9f30e-d2a7-4b85-bf14-9e63a728c1d5</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Skitter_Body.xml</path>
+        <guid>340240ba-21de-412a-8eb9-55cc8a81175c</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Wrecker_Body.xml</path>
+        <guid>97e9f319-f4ef-4cc7-8f28-c9f73c175328</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Husk_Body_Armor.xml</path>
+        <guid>3f4d7a12-8c61-4e2b-a9f3-7d6c1b508e42</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Husk_Head_Armor.xml</path>
+        <guid>d47e81b3-0f26-49ad-8c72-5ba1e6f93420</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Weeper_Sensory.xml</path>
+        <guid>70c05e85-4900-4b7a-b0a2-20e03ad869e4</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Wrecker_Trousers.xml</path>
+        <guid>ab71632e-3097-4b4f-81b0-545b37dcb1e2</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Husk_Trousers.xml</path>
+        <guid>aceefad1-e66f-45d2-8d16-c99ea31a6ec4</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Leaper_Hoodie.xml</path>
+        <guid>9236764c-cb8d-4049-876f-821d11a25bbb</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Weeper_Dress.xml</path>
+        <guid>b4db1607-b0a3-4ff1-b870-5406dda7103f</guid>
+    </files>
+
+    <files>
+        <path>media/clothing/clothingItems/PZTheMutants_Weeper_Veil.xml</path>
+        <guid>b9166b32-b056-42a7-8af2-c2b9fce864d4</guid>
+    </files>
+
+    <files>
+        <path>media/AnimSets/PZTheMutants/Husk/PZTheMutants_Husk_DefensiveWalk_Base.xml</path>
+        <guid>ea889cd4-4462-4b1b-b0b2-f2c05618e0d2</guid>
+    </files>
+    <files>
+        <path>media/AnimSets/PZTheMutants/Leaper/PZTheMutants_Leaper_Pounce_Base.xml</path>
+        <guid>bc67641d-e2a9-4f1f-bcea-28efa880c421</guid>
+    </files>
+    <files>
+        <path>media/AnimSets/PZTheMutants/Leaper/PZTheMutants_Leaper_PounceRecovery_Base.xml</path>
+        <guid>5f3276b6-0317-439f-9608-d85543a249cf</guid>
+    </files>
+    <files>
+        <path>media/AnimSets/PZTheMutants/Leaper/PZTheMutants_Leaper_PounceWindup_Base.xml</path>
+        <guid>6db7b663-b0fa-4bc6-bc76-610219fa2af4</guid>
+    </files>
+    <files>
+        <path>media/AnimSets/PZTheMutants/Puker/PZTheMutants_Puker_Puke_Base.xml</path>
+        <guid>197c4269-a44f-46f2-9af6-a739df487565</guid>
+    </files>
+    <files>
+        <path>media/AnimSets/PZTheMutants/Skitter/PZTheMutants_Skitter_Attack_Fail_Base.xml</path>
+        <guid>e359ec60-8ab0-4d7e-9e2f-c9378bae0a04</guid>
+    </files>
+    <files>
+        <path>media/AnimSets/PZTheMutants/Skitter/PZTheMutants_Skitter_Attack_Start_Base.xml</path>
+        <guid>42bf7075-7630-472e-aaf5-37cc40fb04a8</guid>
+    </files>
+    <files>
+        <path>media/AnimSets/PZTheMutants/Skitter/PZTheMutants_Skitter_Attack_Success_Base.xml</path>
+        <guid>5f3be452-03a9-4a48-a69e-adae08ef3969</guid>
+    </files>
+    <files>
+        <path>media/AnimSets/PZTheMutants/Skitter/PZTheMutants_Skitter_Rush_Base.xml</path>
+        <guid>961be54f-311d-40e0-8047-195a7694d10b</guid>
+    </files>
+    <files>
+        <path>media/AnimSets/PZTheMutants/Wrecker/PZTheMutants_Wrecker_ChargeRecovery_Base.xml</path>
+        <guid>67cfe389-c25d-4013-b397-f99b4e22b596</guid>
+    </files>
+    <files>
+        <path>media/AnimSets/PZTheMutants/Wrecker/PZTheMutants_Wrecker_ChargeSprint_Base.xml</path>
+        <guid>4dd81879-f0af-4d65-91ff-4dbf53e11a57</guid>
+    </files>
+    <files>
+        <path>media/AnimSets/PZTheMutants/Wrecker/PZTheMutants_Wrecker_ChargeWarn_Base.xml</path>
+        <guid>03df4811-fa10-4668-bd7e-7d34e9b61f54</guid>
+    </files>
+
+</fileGuidTable>

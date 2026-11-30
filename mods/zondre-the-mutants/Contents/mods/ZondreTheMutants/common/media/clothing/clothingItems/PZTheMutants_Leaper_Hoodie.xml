@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>Clothing\Leaper\PZTheMutants_Leaper_Hoodie</m_MaleModel>
+    <m_FemaleModel>Clothing\Leaper\PZTheMutants_Leaper_HoodieFemale</m_FemaleModel>
+    <m_GUID>9236764c-cb8d-4049-876f-821d11a25bbb</m_GUID>
+    <m_Static>false</m_Static>
+    <m_AllowRandomHue>false</m_AllowRandomHue>
+    <m_AllowRandomTint>false</m_AllowRandomTint>
+    <m_AttachBone></m_AttachBone>
+    <m_HatCategory>nohair</m_HatCategory>
+
+    <textureChoices>Clothing\PZM_HoodieUP_Red</textureChoices>
+
+</clothingItem>

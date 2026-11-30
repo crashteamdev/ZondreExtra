@@ -1,0 +1,8 @@
+name=Blackout Predators (Zondre fork)
+id=ZondreBlackoutPredators
+description=Local Zondre adaptation of Blackout Predators by Glapnak / Zerok203. A-Life NPC ownership fence and cooperative night hunting. Original textures credited in the repository's UPSTREAM.md. Do not enable with the original or Extended.
+incompatible=blackoutpredators,BlackoutPredatorsExtended
+poster=poster.png
+icon=icon.png
+modversion=0.1.6
+versionMin=42.0

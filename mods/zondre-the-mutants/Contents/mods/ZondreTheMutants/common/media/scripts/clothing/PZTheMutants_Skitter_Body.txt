@@ -1,0 +1,20 @@
+module PZTheMutants
+{
+    imports
+    {
+        Base
+    }
+
+    item SkitterBody
+    {
+        DisplayCategory = Clothing,
+        ItemType = base:Clothing,
+        ClothingItem = PZTheMutants_Skitter_Body,
+        BodyLocation = PZTheMutants:MutantBody,
+        Weight = 0.0,
+        WorldRender = false,
+        hidden = true,
+        CanHaveHoles = false,
+        BloodLocation = Head;Neck;UpperBody;LowerBody;Bag;Groin;UpperArms;LowerArms;Hands;UpperLegs;LowerLegs;Shoes,
+    }
+}

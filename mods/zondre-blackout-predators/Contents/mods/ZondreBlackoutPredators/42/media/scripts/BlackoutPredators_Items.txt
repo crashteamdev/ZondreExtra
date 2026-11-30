@@ -1,0 +1,18 @@
+module BlackoutPredators
+{
+    imports
+    {
+        Base,
+    }
+
+    item BP_Volatile
+    {
+        DisplayCategory = ZedDmg,
+        ItemType = base:clothing,
+        ClothingItem = BP_Volatile,
+        BodyLocation = ZedDmg,
+        WorldRender = false,
+        hidden = true,
+        Weight = 0,
+    }
+}
