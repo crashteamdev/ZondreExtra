@@ -8,6 +8,7 @@
 --   * walks a member found outside the territory home, one leg at a time;
 --   * otherwise returns nil so A-Life's own stance / scavenge modules take over.
 
+require "ProjectALife/Combat/ALifeWeapons"
 require "ZondreSettlement/ZS_Core"
 require "ZondreSettlement/ZS_Config"
 require "ZondreSettlement/ZS_State"

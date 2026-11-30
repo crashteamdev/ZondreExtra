@@ -1,6 +1,5 @@
 -- Small, generation-bound item replication. Only server-owned State supplies deltas.
 require 'ZondreSettlement/ZS_Core'
-require 'ProjectALife/Combat/ALifeWeapons'
 local Z=ZondreSettlement
 local E={seen={},generations={},adapters={}}
 Z.EquipmentState=E

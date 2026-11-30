@@ -357,7 +357,7 @@ local function installChoices()
             if row.id == choice.id then present = true; break end
         end
         if not present then
-            -- keep NPC_OPEN first and YES/NO last (the window relies on both)
+            -- Insert settlement topics before the first A-Life answer.
             local at = #intents.choices + 1
             for index, row in ipairs(intents.choices) do
                 if row.answer then at = index; break end

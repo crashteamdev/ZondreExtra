@@ -148,6 +148,8 @@ function H.boot(opts)
         local square = squares[key]
         if square == nil then
             square = baseGet(cell, math.floor(x), math.floor(y), math.floor(z or 0))
+            square.isFree = function() return true end
+            square.TreatAsSolidFloor = function(s) return s:getZ() == 0 end
             square.objects = {}
             square.getObjects = function(s) return PZ.javaList(s.objects) end
             square.getBuilding = function(s) return rawget(s, "building") end
