@@ -1,4 +1,5 @@
 if type(isClient)=='function' and isClient() then return end
+require "ProjectALife/Combat/ALifeWeapons"
 require 'ZondreSettlement/ZS_EquipmentState'
 local Z=ZondreSettlement
 local E={adapters={}}

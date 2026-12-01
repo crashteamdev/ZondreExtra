@@ -188,6 +188,39 @@ local function board(t, uid, shell)
 end
 
 describe("getting into the leader's car", function()
+    it("leaves an A-Life crew member in their car and follows again once on foot", function()
+        local t, alice, uid, shell = road()
+        local crewCar = car(t, 8, 160, 104)
+        local truck = car(t, 7, 150, 104)
+        t.env.require("ProjectALife/Driving/ALifeDrivingSeats")
+        shell.getVehicle = function() return crewCar end
+        getIn(alice, truck)
+        tick(t)
+        assert_nil(t.ZS.Ledger.member(uid).ride)
+        assert_eq(t.record(uid).lifecycle, "active")
+        shell.getVehicle = function() return nil end
+        board(t, uid, shell)
+    end)
+
+    it("cancels entry if A-Life records a seat before the follower is parked", function()
+        local t, alice, uid, shell = road()
+        local crewCar = car(t, 8, 152, 104)
+        local truck = car(t, 7, 150, 104)
+        getIn(alice, truck)
+        tick(t)
+        walk(t, uid, shell)
+        tick(t)
+        assert_eq(t.ZS.Ledger.member(uid).ride.state, "entering")
+        t.env.require("ProjectALife/Driving/ALifeDrivingSeats")
+        t.A.DrivingSeats.records[shell] = { uid = uid, generation = t.record(uid).generation,
+            vehicle = crewCar, seat = 1 }
+        tick(t, 500)
+        assert_nil(t.ZS.Ledger.member(uid).ride)
+        assert_eq(t.record(uid).lifecycle, "active")
+        assert_eq(t.ZS.Ride.metrics.why.alife_seated, 1)
+        assert_false(has(truck.sounds, "seat1:enter"))
+    end)
+
     it("walks to the nearest free seat's door, the door opens, they get in and it shuts", function()
         local t, alice, uid, shell = road()
         local truck = car(t, 7, 150, 104)

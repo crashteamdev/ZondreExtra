@@ -3,10 +3,8 @@
 -- when the leader gets out they get out the same way, each through their own
 -- door, and follow on foot again.
 --
--- An A-Life NPC is a zombie shell and cannot sit in a seat, so a rider is the
--- A-Life record alone: dormant, held out of the world while the car drives and
--- moved along with it. What players see and hear is what a player getting in or
--- out would make (vanilla ISVehicleMenu.onEnterAux / onExitAux): the walk to the
+-- Settlement keeps its passenger dormant and moves the record with the car.
+-- Boarding follows vanilla ISVehicleMenu.onEnterAux / onExitAux: the walk to the
 -- seat's "outside" position, the door opening, the passenger's enter/exit sound,
 -- the door closing. The game does not sync door animations and sounds (its own
 -- TODO), so the server sets the door state and every client nearby plays them
@@ -87,6 +85,17 @@ end
 function Ride.vehicleOf(player)
     if player == nil then return nil end
     return ZS.call(player, "getVehicle")
+end
+
+-- A-Life 1.5.4 can own a seat even when the shell has no native vehicle.
+local function alreadySeated(shell)
+    if shell == nil then return false end
+    local seats = ProjectALife and ProjectALife.DrivingSeats
+    if seats and type(seats.vehicle) == "function" then
+        local ok, vehicle = pcall(seats.vehicle, shell)
+        return not ok or vehicle ~= nil -- keep the body if A-Life cannot resolve its seat
+    end
+    return Ride.vehicleOf(shell) ~= nil
 end
 
 function Ride.idOf(vehicle)
@@ -361,7 +370,9 @@ function Ride.boardFor(key, members, now)
         local sx, sy, sz = ZS.position(shell)
         if sx ~= nil and ZS.shellAlive(shell) and math.floor(sz or 0) == math.floor(vz or 0) then
             local d2 = ZS.dist2(sx, sy, vx, vy)
-            if d2 <= reach then near[#near + 1] = { member = member, x = sx, y = sy, d2 = d2 } end
+            if d2 <= reach and not alreadySeated(shell) then
+                near[#near + 1] = { member = member, x = sx, y = sy, d2 = d2 }
+            end
         end
     end
     table.sort(near, function(a, b) return a.d2 < b.d2 end)
@@ -386,6 +397,8 @@ end
 -- At the door: open it (a locked one: wait and say so), then get in.
 function Ride.arrive(member, ride, vehicle, now)
     if ride.state ~= "boarding" then return true end
+    local shell = ZS.shellFor(member.uid)
+    if alreadySeated(shell) then return Ride.cancel(member, "alife_seated") end
     local _, door = Ride.doorOf(vehicle, ride.seat)
     if door ~= nil and ZS.call(door, "isLocked") == true and ZS.call(door, "isOpen") ~= true then
         if ride.lockedMs == nil then
@@ -394,7 +407,6 @@ function Ride.arrive(member, ride, vehicle, now)
         end
         return false
     end
-    local shell = ZS.shellFor(member.uid)
     if shell ~= nil then pcall(function() shell:faceThisObject(vehicle) end) end
     if Ride.openDoor(vehicle, ride.seat, false) then ride.opened = true end
     ride.state = "entering"
@@ -435,6 +447,7 @@ function Ride.stepBoarding(member, ride, now)
     if shell == nil or body == nil or body.lifecycle ~= "active" or not ZS.shellAlive(shell) then
         return Ride.cancel(member, "no_body")
     end
+    if alreadySeated(shell) then return Ride.cancel(member, "alife_seated") end
     local sx, sy = ZS.position(shell)
     -- someone sat down there meanwhile: the next free seat
     if ZS.call(vehicle, "isSeatOccupied", ride.seat) == true then
@@ -479,6 +492,7 @@ function Ride.stepEntering(member, ride, now)
         return Ride.cancel(member, "orders")
     end
     if ZS.call(vehicle, "isSeatOccupied", ride.seat) == true then return Ride.cancel(member, "seat_taken", 1000) end
+    if alreadySeated(ZS.shellFor(member.uid)) then return Ride.cancel(member, "alife_seated") end
     local parked, why = Ride.park(member)
     if not parked then return Ride.cancel(member, "park_failed:" .. tostring(why)) end
     Ride.fx(vehicle, "enter", nil, ride.seat)

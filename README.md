@@ -1,8 +1,10 @@
 # ZondreExtra
 
-Project Zomboid (Build 42.21) extensions for the Zondre server.
+Project Zomboid (Build 42.22.2) extensions for the Zondre server.
 
-Current prepared bundle: **0.1.16**. Adds measurable Laya decisions, safe work fallback,
+Current prepared bundle **0.1.17** targets Project A-Life 1.5.4 for Settlement. Followers already riding with an A-Life crew keep their seats.
+
+Version 0.1.16 added measurable Laya decisions, safe work fallback,
 hybrid work ranking and occupied-slot polling; see [decision policy](mods/zondre-settlement/DECISIONS.md).
 Includes contextual nearby-owner decisions (including
 followers) and real weapon/ammunition handover. See [companion behavior and equipment](mods/zondre-settlement/COMPANIONS.md).
@@ -78,7 +80,7 @@ dist/                     generated ZondreExtra.zip (git-ignored)
 bash tools/build-workshop.sh
 ```
 
-Архив: `dist/ZondreExtra.zip`. Это **один Workshop item** с четырьмя независимыми
+Архив: `dist/ZondreExtra.zip`. Это **один Workshop item** с шестью независимыми
 Mod ID, а не отдельная публикация каждого форка. Инструкция первой загрузки,
 обновлений и статуса разрешений: [workshop/README.md](workshop/README.md).
 Повторная сборка заменяет только сгенерированный ZIP; публикация/сервер не меняются.
@@ -94,7 +96,14 @@ ZondreWanderingZombies. Keep third-party snapshots private pending redistributio
 tools/lua-test.sh
 ```
 
-Needs Docker only. The script builds a tiny `alpine + lua5.1` image on first run,
+The full integration suites read local copies of
+Project A-Life 1.5.4 (item `3803984183`, manifest `2865504447189745152`),
+with its `mods/ProjectALifeNPCs` directory under `alife/`, and Zombie
+Dismemberment (item `3811483602`, manifest `5289318737283597252`), with its
+`mods/` directory under `upstream/zombie-dismemberment-3811483602/`.
+The Workshop builder only includes the six component mods.
+
+The script uses Docker to build a tiny `alpine + lua5.1` image on first run,
 syntax-checks every Lua file (`luac -p`) and runs the suites. `VERBOSE=1` prints
 the mods' own log output. A single file: `tools/lua-test.sh mods/<mod>/tests/test_x.lua`.
 

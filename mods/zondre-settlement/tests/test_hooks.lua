@@ -37,16 +37,21 @@ describe("ZondreSettlement hooks", function()
         assert_eq(t.A.Relations.status, before)
     end)
 
-    it("registers the settler module and keeps NPC_OPEN first and YES/NO last", function()
+    it("registers the settler module and inserts its topics before the A-Life answers", function()
         local t = H.boot({ mode = "server", client = false })
         assert_true(t.A.ModuleRegistry.get("zsSettler") ~= nil)
         local choices = t.A.TalkIntents.choices
         assert_eq(choices[1].id, "NPC_OPEN")
-        assert_eq(choices[#choices].id, "NO")
-        assert_eq(choices[#choices - 1].id, "YES")
-        local found = false
-        for _, choice in ipairs(choices) do if choice.id == "ZS_RECRUIT" then found = true end end
-        assert_true(found)
+        local positions, firstAnswer = {}, nil
+        for index, choice in ipairs(choices) do
+            positions[choice.id] = index
+            if choice.answer and firstAnswer == nil then firstAnswer = index end
+        end
+        assert_true(firstAnswer ~= nil)
+        for _, choice in ipairs(t.ZS.Hooks.choices) do
+            assert_true(positions[choice.id] > 1 and positions[choice.id] < firstAnswer)
+        end
+        assert_true(positions.YES >= firstAnswer and positions.NO > positions.YES)
     end)
 
     it("classifies English free text as a recruitment request", function()

@@ -1,6 +1,6 @@
 {
   "name": "ZondreExtra",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "preview": "mods/zondre-wandering-zombies/preview.png",
   "mods": [
     {"source": "mods/zondre-wandering-zombies/Contents/mods/ZondreWanderingZombies", "id": "ZondreWanderingZombies"},

@@ -61,8 +61,11 @@ class WorkshopBuildTests(unittest.TestCase):
             (mod / branch).mkdir()
             (mod / branch / "mod.info").write_text("name=Third\nid=Third\n")
         self.config["mods"].append({"id": "Third", "source": source})
-        files, _, manifest = self.collect("3812237939")
+        files, dirs, manifest = self.collect("3812237939")
         self.assertEqual(manifest["mods"], ["First", "Second", "Third"])
+        for branch in ("common", "42.20", "42.21"):
+            for folder in ("AnimSets", "actiongroups"):
+                self.assertIn(f"ZondreExtra/Contents/mods/Third/{branch}/media/{folder}/", dirs)
         for branch in ("42.20", "42.21"):
             self.assertIn(f"ZondreExtra/Contents/mods/Third/{branch}/mod.info", files)
         (mod / "42.20/mod.info").write_text("id=Wrong\n")

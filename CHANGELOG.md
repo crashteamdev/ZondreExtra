@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- ZondreExtra 0.1.17 targets Project Zomboid 42.22.2. Settlement 0.13.1
+  declares its Project A-Life dependency and leaves crew members in their A-Life
+  seats, including when A-Life takes a seat during settlement boarding. Existing
+  settlement passengers continue their trips using their saved records.
+  Equipment loads its A-Life weapons dependency during server Lua initialization.
+  The Workshop archive includes the animation directories scanned by the 42.22
+  loader. All twelve Puker floor sprites retain their original tile definition (7015).
+
 - **ZondreSettlement: followers ride along.** When the leader gets into a
   stopped vehicle, settlers following them within 20 tiles walk (or run) to the
   door of the nearest free passenger seat, the door opens, they get in with the

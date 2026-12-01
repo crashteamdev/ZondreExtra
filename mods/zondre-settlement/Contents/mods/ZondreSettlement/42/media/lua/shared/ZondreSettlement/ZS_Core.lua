@@ -7,7 +7,7 @@
 ZondreSettlement = ZondreSettlement or {}
 local ZS = ZondreSettlement
 
-ZS.VERSION = "0.13.0"
+ZS.VERSION = "0.13.1"
 ZS.MODULE = "ZondreSettlement"
 ZS.MODDATA = "ZondreSettlement.v1"
 

@@ -1,7 +1,7 @@
 version=1
 id=3812237939
 title=ZondreExtra
-description=Zondre server mod pack for Project Zomboid Build 42.21. One Workshop item, six independently enabled mods.
+description=Zondre server mod pack for Project Zomboid Build 42.22.2. One Workshop item, six independently enabled mods.
 description=
 description=ZondreWanderingZombies: gradual horde growth, cohesion, server-led multiplayer hordes, restart recovery and Project A-Life NPC protection. Fork of Wandering Zombies by Ryuku: https://steamcommunity.com/sharedfiles/filedetails/?id=2983905789
 description=ZondreBlackoutPredators: night predators with Project A-Life NPC ownership protection and cooperative night hunting. Physically seek shelter before dawn; outdoor sunlight progressively kills them through normal death, without despawn/teleport or spreadable fire. Indoor sleep and UV protection remain. Fork of Blackout Predators by Glapnak / Zerok203: https://steamcommunity.com/sharedfiles/filedetails/?id=3766513120
@@ -13,6 +13,7 @@ description=ZondreZombieDismemberment: cutting weapons and shotguns take off arm
 description=
 description=Enable the desired Mod IDs separately. Do NOT enable the original WanderingZombies / WanderingZombiesWIP, blackoutpredators, PZTheMutants, HereGoesTheSun or ZombieDismembermentB42 alongside their forks. BlackoutPredatorsExtended is not supported by this package.
 description=This is a development build: live multiplayer smoke testing is still required.
+description=0.1.17 targets Build 42.22.2. Settlement respects NPC vehicle seats managed by Project A-Life 1.5.4.
 description=0.1.16: settlement Laya decisions use full distributions, per-context instructions, safe board fallback, hybrid work ranking and faster reply polling. Bounded private outcome audit requires updating the separate server bridge; no extra model/client dependency. Includes 0.1.15 nearby reasoning and real weapon/ammunition handover.
 description=0.1.11: predators physically retreat before seasonal/configured dawn, sunlight causes native death outside. Replaces unpublished 0.1.10 deletion approach. Two sandbox settings; update server and restart clients together.
 description=0.1.9: adds ZondreZombieDismemberment 0.1.0 (new). Includes 0.1.8. Other components unchanged.

@@ -81,7 +81,12 @@ def collect(root, config, metadata, workshop_id=None):
         ids.add(expected.casefold())
         names.add(source.name.casefold())
         prefix = f"{name}/Contents/mods/{source.name}"
-        dirs.add(f"{prefix}/common/")  # Keep the mandatory directory even if empty.
+        # The 42.22 dedicated server walks both paths in every active mod layer.
+        layers = {"common"} | {info.parent.name for info in infos}
+        for layer in layers:
+            for folder in ("AnimSets", "actiongroups"):
+                dirs.add(f"{prefix}/{layer}/media/{folder}/")
+        dirs.add(f"{prefix}/common/")
         for path in sorted(source.rglob("*")):
             relative = path.relative_to(source)
             if path.is_symlink():
