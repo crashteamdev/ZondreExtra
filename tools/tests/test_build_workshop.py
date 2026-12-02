@@ -142,6 +142,10 @@ class WorkshopBuildTests(unittest.TestCase):
         self.assertEqual(first, output.read_bytes())
         with zipfile.ZipFile(output) as archive:
             self.assertIsNone(archive.testzip())
+            for entry in archive.infolist():
+                with self.subTest(entry=entry.filename):
+                    self.assertEqual(entry.date_time, (1980, 1, 1, 0, 0, 0))
+                    self.assertEqual(entry.create_system, 3)
             self.assertIn("ZondreExtra/Contents/mods/First/common/", archive.namelist())
             for path, digest in manifest["files"].items():
                 self.assertEqual(hashlib.sha256(archive.read(path)).hexdigest(), digest)
