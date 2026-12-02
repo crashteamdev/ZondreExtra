@@ -11,6 +11,7 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
+ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)
 BLOCKED = {".exe", ".dll", ".bat", ".app", ".dylib", ".sh", ".so", ".zip",
            ".py", ".java", ".class", ".pyc"}
 
@@ -160,7 +161,7 @@ def build(root, output, workshop_id=None):
     try:
         with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
             for path in sorted(dirs | set(files)):
-                info = zipfile.ZipInfo(path, date_time=(1980, 1, 1, 0, 0, 0))
+                info = zipfile.ZipInfo(path, date_time=ZIP_EPOCH)
                 info.create_system = 3
                 info.external_attr = ((0o40755 if path.endswith("/") else 0o100644) << 16)
                 info.compress_type = zipfile.ZIP_DEFLATED
