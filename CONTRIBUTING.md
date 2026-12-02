@@ -1,3 +1,3 @@
 # Contributing
 
-See the Tests section of the README for instructions on running the Lua test suites.
+Please describe the purpose of your change in the pull request.
