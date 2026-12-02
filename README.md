@@ -40,7 +40,7 @@ a key and a HUD button for the window, first steps and one-time hints, important
 pop-ups with an unread count, greyed-out orders with reasons).
 Includes 0.1.6's dedicated-server horde fix and 0.1.5's bounded Blackout/Mutants
 A-Life wrapper chain.
-See [CHANGELOG.md](CHANGELOG.md). Update the existing Workshop item, then
+See the [changelog](CHANGELOG.md). Update the existing Workshop item, then
 fully restart clients after the server is updated; no live hotfix is included.
 
 ```
