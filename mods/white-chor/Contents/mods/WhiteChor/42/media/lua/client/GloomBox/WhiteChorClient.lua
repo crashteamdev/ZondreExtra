@@ -2,7 +2,7 @@ if not isClient() or isServer() then return end
 require "GloomBox/WhiteChorShared"
 local C = GloomBoxWhiteChor
 if C.client then return end
-local K = { directives = {}, walks = {}, errors = 0 }
+local K = { directives = {}, walks = {}, held = {}, errors = 0 }
 C.client = K
 local function now() return getTimestampMs() end
 local function cancel(actor, shell)
@@ -62,6 +62,9 @@ function K.control(actor, shell, at)
     local pace=d and d.pace or "walk"
     local walk = K.walks[actor.uid]
     if phase == "walk" and C.distance(C.position(shell), target) > 1.5 then
+        -- Removing or expiring the directive clears its walk record. The next
+        -- owned hold must still stop native movement, even after an earlier hold.
+        K.held[actor.uid] = nil
         if walk == nil or walk.generation ~= actor.generation or walk.action.status ~= "running"
                 or C.distance(walk.target, target) > 2 or walk.pace~=pace then
             cancel(actor, shell)
@@ -72,8 +75,8 @@ function K.control(actor, shell, at)
         end
         A.DecisionLoop.states[actor.uid] = {kind="idle",intent="white_chor_walk",cooldownUntilMs=at+1000}
     else
-        if walk ~= nil or not K.held or K.held[actor.uid] ~= phase then cancel(actor, shell) end
-        K.held = K.held or {}; K.held[actor.uid] = phase
+        if walk ~= nil or K.held[actor.uid] ~= phase then cancel(actor, shell) end
+        K.held[actor.uid] = phase
         if phase == "surrender" then A.Animations.apply(shell, "surrender")
         else A.Animations.clear(shell) end
         if phase=='watch' and shell.faceLocationF then shell:faceLocationF(target.x,target.y) end

@@ -39,3 +39,29 @@ K.receive(C.module,"directive",d); K.menu(0,menu,{},false)
 assert(T.option and T.option.label=="Пусть решит сам")
 d.pace="teleport"; assert(not C.validDirective(d)); d.pace=nil
 d.generation=4; d.sequence=4; d.target.x=0/0; assert(not C.validDirective(d))
+
+-- Losing a walk directive after a previous hold must stop the native action once.
+local function think() ProjectALife.DecisionLoop.think(a.uid,T.time) end
+for _,reason in ipairs({'remove','expiry'}) do
+    local order={protocol=C.protocol,uid=a.uid,generation=a.generation,phase='hold',
+        target={x=1010,y=1000,z=0},sequence=7,leaseMs=15000}
+    K.receive(C.module,'directive',order); think()
+    order.phase='walk'; order.sequence=8
+    K.receive(C.module,'directive',order); think()
+    assert(K.walks[a.uid] and K.walks[a.uid].action.status=='running')
+    local stops,cancels=T.stops,T.cancelled
+    K.receive(C.module,'remove',{uid=a.uid,generation=a.generation-1}); think()
+    assert(K.directives[a.uid] and T.stops==stops and T.cancelled==cancels)
+    T.owns=false
+    if reason=='remove' then
+        K.receive(C.module,'remove',{uid=a.uid,generation=a.generation})
+    else
+        T.time=T.time+order.leaseMs+61000; K.tick()
+    end
+    think()
+    assert(not K.directives[a.uid] and T.stops==stops and T.cancelled==cancels)
+    T.owns=true; think()
+    assert(T.stops==stops+1 and T.cancelled==cancels+1,reason..' must stop the walk when the client has authority')
+    think()
+    assert(T.stops==stops+1 and T.cancelled==cancels+1,'Holding must not cancel the same walk twice')
+end
