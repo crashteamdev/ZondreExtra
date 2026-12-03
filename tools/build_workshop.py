@@ -107,7 +107,7 @@ def collect(root, config, metadata, workshop_id=None):
         raise ValueError("Preview must be a PNG")
     width, height = struct.unpack(">II", preview[16:24])
     # Verified against SteamWorkshopItem.validatePreviewImage in PZ 42.21.
-    if (width != height and width not in (256, 512)) or len(preview) > 1024000:
+    if (width, height) not in ((256, 256), (512, 512)) or len(preview) > 1024000:
         raise ValueError("Preview must be 256x256 or 512x512, at most 1,024,000 bytes")
     text = metadata.decode("utf-8-sig")
     values = properties(metadata)
@@ -115,7 +115,7 @@ def collect(root, config, metadata, workshop_id=None):
         "public", "friendsOnly", "private", "unlisted"
     }:
         raise ValueError("Invalid workshop.txt version/visibility")
-    item_id = values.get("id", "").strip()
+    item_id = workshop_id if workshop_id is not None else values.get("id", "").strip()
     if item_id and (not re.fullmatch(r"[1-9][0-9]*", item_id) or int(item_id) >= 2**64):
         raise ValueError("Workshop ID must be a positive Steam item ID; omit it for first upload")
     lines = [line for line in text.splitlines() if not line.startswith("id=")]
@@ -160,7 +160,7 @@ def build(root, output, workshop_id=None):
     try:
         with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
             for path in sorted(dirs | set(files)):
-                info = zipfile.ZipInfo(path.lower(), date_time=(1980, 1, 1, 0, 0, 0))
+                info = zipfile.ZipInfo(path, date_time=(1980, 1, 1, 0, 0, 0))
                 info.create_system = 3
                 info.external_attr = ((0o40755 if path.endswith("/") else 0o100644) << 16)
                 info.compress_type = zipfile.ZIP_DEFLATED
