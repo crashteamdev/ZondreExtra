@@ -159,7 +159,7 @@ def build(root, output, workshop_id=None):
         temporary = Path(temp.name)
     try:
         with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-            for path in sorted(dirs | set(files)):
+            for path in sorted(dirs):
                 info = zipfile.ZipInfo(path, date_time=(1980, 1, 1, 0, 0, 0))
                 info.create_system = 3
                 info.external_attr = ((0o40755 if path.endswith("/") else 0o100644) << 16)
