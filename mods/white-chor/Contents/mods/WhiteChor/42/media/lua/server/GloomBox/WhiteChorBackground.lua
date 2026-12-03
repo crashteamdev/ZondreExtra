@@ -55,6 +55,33 @@ function B.enqueue(kind,g,from,to)
         created=d.hours,expires=d.hours+B.settings.ttlHours,state='queued'}
     return true
 end
+local function planFromHome(g,home,budget)
+    local links=C.city.store().links
+    -- Slot zero is expansion; the other slots are routes. Resume after the
+    -- last successful enqueue so a newly free slot can serve a different plan.
+    local first=g.nextBackgroundPlanIndex or 0
+    for offset=0,#links do
+        local index=(first+offset)%(#links+1)
+        local added
+        if index==0 then
+            if home.city and #g.members>=30 and (g.supplies or 0)>=#g.members*3 then
+                added=B.enqueue('expand',g,home.id)
+            end
+        else
+            local link=links[index]
+            local destination=link.from==home.id and site(link.to)
+            if destination and destination.status=='open' then
+                added=B.enqueue('supply',g,home.id,destination.id)
+            end
+        end
+        if added then
+            g.nextBackgroundPlanIndex=index+1
+            budget=budget-1
+            if budget==0 then break end
+        end
+    end
+    return budget
+end
 function B.generate()
     local d=B.store(); if d.hours<d.nextPlanHour then return end
     d.nextPlanHour=d.hours+B.settings.planGapHours
@@ -67,17 +94,8 @@ function B.generate()
             local home=g.homeSite and site(g.homeSite)
             if not home or home.status~='open' then
                 if B.enqueue('settle',g) then budget=budget-1 end
-            elseif home.status=='open' and home.groupId==g.id then
-                for _,link in ipairs(C.city.store().links) do
-                    local destination=site(link.to)
-                    if link.from==home.id and destination and destination.status=='open' then
-                        if B.enqueue('supply',g,home.id,destination.id) then budget=budget-1 end
-                        if budget<=0 then break end
-                    end
-                end
-                if budget>0 and home.city and #g.members>=30 and (g.supplies or 0)>=#g.members*3 then
-                    if B.enqueue('expand',g,home.id) then budget=budget-1 end
-                end
+            elseif home.groupId==g.id then
+                budget=planFromHome(g,home,budget)
             end
         end
     end

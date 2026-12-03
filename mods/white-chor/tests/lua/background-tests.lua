@@ -89,6 +89,28 @@ for _,queued in ipairs(stale) do B.finish(queued,'expired','test') end
 for i=1,40 do B.enqueue('settle',{id='history-'..i}); B.finish(d.plans[1],'cancelled','test') end
 assert(#d.history==32 and #d.plans==0)
 assert(parent.supplies==200 and child.supplies==20 and W.demography.population()==population)
+-- A saved queue with two supply routes must give expansion the next free slot.
+-- While expansion is pending, deliveries must still visit both destinations.
+local second={id='bg-second',status='open'}
+parent=group(root.groupId,1400,40,200); parent.homeSite=root.id
+E.store().shelters={root,destination,second}; world.groups={parent}
+world.city.links={link,{from=root.id,to=second.id}}
+world.background=nil; d=B.store()
+assert(B.enqueue('supply',parent,root.id,destination.id))
+assert(B.enqueue('supply',parent,root.id,second.id))
+B.fulfill('supply',parent.id,root.id,destination.id)
+B.generate()
+local expansion=plan('expand')
+assert(expansion and #d.plans==2, 'Expansion must get a free slot alongside recurring supply')
+local visited={}
+for i=1,3 do
+    local supply=plan('supply')
+    assert(supply and #d.plans==2 and B.pending(expansion))
+    B.fulfill('supply',parent.id,root.id,supply.to)
+    d.hours=d.nextPlanHour; B.generate()
+    visited[plan('supply').to]=true
+end
+assert(visited[destination.id] and visited[second.id], 'Supply planning must rotate through eligible destinations')
 C.defense.active[root.id]=nil; T.player.getX=playerX
 getCell,S.clientsReady,instanceItem,E.accessible,E.bag,ZombRand,U.route,A.ActorRegistry.update=cell,ready,factory,accessible,bag,random,route,update
 E.publicSquare=public

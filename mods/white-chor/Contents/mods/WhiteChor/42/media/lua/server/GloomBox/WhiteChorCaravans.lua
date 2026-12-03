@@ -247,7 +247,10 @@ function V.tickMission(m)
             if record and record.generation==member.generation and record.lifecycle=='dead' then
                 member.dead=true; C.world.capture(m.base.group)
                 if i==1 then V.finish(m,'carrier_dead'); return end
-                if m.phase~='returning' then V.turn(m,'escort_dead') end
+                if m.phase~='returning' then
+                    V.turn(m,'escort_dead')
+                    return -- recheck the carrier's position against the new waypoint next tick
+                end
             elseif not member.dead then
                 member.missingSince=member.missingSince or now()
                 if now()-member.missingSince>V.settings.missingMs then V.finish(m,'unknown_binding'); return end

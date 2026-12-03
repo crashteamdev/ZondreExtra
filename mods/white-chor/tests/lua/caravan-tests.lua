@@ -115,9 +115,15 @@ V.tickMission(m); assert(not V.active[m.id] and #from.members==40 and to.supplie
 fixture(); assert(V.start(link)); m=mission(); V.tickMission(m); position(m)
 V.finish(m,'disabled'); assert(#caches==1 and caches[1]:getInventory():getItems():size()==4)
 assert(from.supplies==180 and to.supplies==20 and m.log.cached==4 and m.log.refunded==0)
--- Escort death keeps the carrier alive and makes it return, without reviving the escort.
-fixture(); assert(V.start(link)); m=mission(); T.records[m.members[2].uid].lifecycle='dead'
-drive(m); assert(#from.members==39 and from.supplies==200 and to.supplies==20)
+-- Losing the escort at the outbound waypoint must not count as arriving back home.
+fixture(); assert(V.start(link)); m=mission(); V.tickMission(m); position(m)
+assert(m.reachedIndex==1 and m.index==7)
+T.records[m.members[2].uid].lifecycle='dead'; V.tickMission(m)
+assert(V.active[m.id]==m and m.phase=='returning' and m.index==1, 'Carrier must walk back to the source')
+V.tickMission(m) -- the carrier is still at waypoint seven
+assert(V.active[m.id]==m and m.log.refunded==0 and #caches==0)
+drive(m)
+assert(#from.members==39 and from.supplies==200 and to.supplies==20 and m.log.refunded==20)
 -- A large crowd turns the mission back, rather than sending it to a suicidal rite.
 fixture(); assert(V.start(link)); m=mission(); for i=1,8 do T.zombies[i]=T.body(1000,1000) end
 V.tickMission(m); assert(m.phase=='returning'); T.zombies={}; drive(m)
