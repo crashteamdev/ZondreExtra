@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- ZondreExtra 0.1.18 includes WhiteChor 0.5.16 as an optional component. Enable
+  `WhiteChor` after `ProjectALifeNPCs`. Existing choir saves and sandbox options
+  use the same keys as the standalone mod. See the [migration guide](mods/white-chor/README.md#подключение-на-сервере).
+
 - ZondreExtra 0.1.17 targets Project Zomboid 42.22.2. Settlement 0.13.1
   declares its Project A-Life dependency and leaves crew members in their A-Life
   seats, including when A-Life takes a seat during settlement boarding. Existing

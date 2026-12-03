@@ -2,7 +2,7 @@
 
 Внутри одного Workshop item остаются независимые Mod ID:
 `ZondreWanderingZombies`, `ZondreBlackoutPredators`, `ZondreTheMutants`, `ZondreSettlement`,
-`ZondreHereGoesTheSun` и `ZondreZombieDismemberment`. Клиенты скачивают один item,
+`ZondreHereGoesTheSun`, `ZondreZombieDismemberment` и `WhiteChor`. Клиенты скачивают один item,
 а сервер включает нужные части через `Mods=`. Исходники A-Life не входят в пакет.
 
 ## Сборка на Mac
@@ -32,6 +32,7 @@ ZondreExtra/
     ZondreSettlement/{common,42}/
     ZondreHereGoesTheSun/{common,42}/
     ZondreZombieDismemberment/{common,42}/
+    WhiteChor/{common,42}/
 ```
 
 В архив попадают только явно перечисленные в `workshop/package.json` игровые
@@ -87,8 +88,8 @@ item через игру. Если в обновлении удалён како
 Сборка прямо на Windows тоже возможна, если установлен Python 3.9+:
 `py -3 tools\build_workshop.py --workshop-id 3812237939`.
 
-На сервере в дальнейшем будет **один** ID пакета в `WorkshopItems=`, но оба
-желаемых Mod ID в `Mods=`. Остальные серверные моды при этом не удаляются.
+В `WorkshopItems=` укажите ID пакета, а в `Mods=` включите нужные компоненты.
+Для WhiteChor также нужен Project A-Life. [Подключение и переход с отдельной версии](../mods/white-chor/README.md#подключение-на-сервере).
 Уберите оригиналы `WanderingZombies/WanderingZombiesWIP` и `blackoutpredators`,
 если они были включены; `BlackoutPredatorsExtended` пока не поддерживается.
 Развёртывание требует одинаковой сборки у клиентов/сервера и отдельного

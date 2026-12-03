@@ -1,0 +1,8 @@
+name=WhiteChor
+id=WhiteChor
+incompatible=GloomBoxWhiteChor
+author=GloomBox
+modversion=0.5.16
+description=White-clad processions, preachers, willing sacrifices and explosive purification rites. Multiplayer A-Life extension; no new game assets.
+require=ProjectALifeNPCs
+versionMin=42.21.0

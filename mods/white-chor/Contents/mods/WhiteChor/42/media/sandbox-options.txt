@@ -1,0 +1,81 @@
+VERSION = 1,
+
+option GloomBoxWhiteChor.Enabled
+{
+    type = boolean,
+    default = true,
+    page = GloomBoxWhiteChor,
+    translation = GloomBoxWhiteChor_Enabled,
+}
+
+option GloomBoxWhiteChor.PurificationBlasts
+{
+    type = boolean,
+    default = true,
+    page = GloomBoxWhiteChor,
+    translation = GloomBoxWhiteChor_PurificationBlasts,
+}
+
+option GloomBoxWhiteChor.SceneGapMinHours
+{
+    type = integer,
+    min = 1,
+    max = 240,
+    default = 8,
+    page = GloomBoxWhiteChor,
+    translation = GloomBoxWhiteChor_SceneGapMinHours,
+}
+
+option GloomBoxWhiteChor.SceneGapMaxHours
+{
+    type = integer,
+    min = 1,
+    max = 480,
+    default = 16,
+    page = GloomBoxWhiteChor,
+    translation = GloomBoxWhiteChor_SceneGapMaxHours,
+}
+
+option GloomBoxWhiteChor.WorldLetters
+{
+    type = boolean,
+    default = true,
+    page = GloomBoxWhiteChor,
+    translation = GloomBoxWhiteChor_WorldLetters,
+}
+
+option GloomBoxWhiteChor.WorldLetterGapHours
+{
+    type = integer,
+    min = 1,
+    max = 168,
+    default = 8,
+    page = GloomBoxWhiteChor,
+    translation = GloomBoxWhiteChor_WorldLetterGapHours,
+}
+
+option GloomBoxWhiteChor.Theft
+{
+    type = boolean,
+    default = true,
+    page = GloomBoxWhiteChor,
+    translation = GloomBoxWhiteChor_Theft,
+}
+
+option GloomBoxWhiteChor.MaxShelters
+{
+    type = integer,
+    min = 0,
+    max = 64,
+    default = 12,
+    page = GloomBoxWhiteChor,
+    translation = GloomBoxWhiteChor_MaxShelters,
+}
+
+option GloomBoxWhiteChor.Caravans
+{
+    type = boolean,
+    default = true,
+    page = GloomBoxWhiteChor,
+    translation = GloomBoxWhiteChor_Caravans,
+}
