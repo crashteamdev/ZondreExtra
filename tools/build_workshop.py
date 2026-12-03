@@ -11,9 +11,6 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
-ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)
-ZIP_SYSTEM_UNIX = 3
-ZIP_COMPRESSION = zipfile.ZIP_DEFLATED
 BLOCKED = {".exe", ".dll", ".bat", ".app", ".dylib", ".sh", ".so", ".zip",
            ".py", ".java", ".class", ".pyc"}
 
@@ -127,9 +124,9 @@ def collect(root, config, metadata, workshop_id=None):
     files[f"{name}/workshop.txt"] = ("\n".join(lines) + "\n").encode("utf-8")
     files[f"{name}/preview.png"] = preview
     hashes = {path: hashlib.sha256(data).hexdigest() for path, data in sorted(files.items())}
-    digest = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
+    content_sha256 = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
     manifest = {"package": name, "version": config["version"], "workshop_id": item_id or None,
-                "mods": [m["id"] for m in config["mods"]], "content_sha256": digest,
+                "mods": [m["id"] for m in config["mods"]], "content_sha256": content_sha256,
                 "files": hashes, "publication_permissions": "not verified"}
     files[f"{name}/build-manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
     for path in files:
@@ -161,12 +158,12 @@ def build(root, output, workshop_id=None):
     with tempfile.NamedTemporaryFile(dir=output.parent, prefix=".workshop-", suffix=".zip", delete=False) as temp:
         temporary = Path(temp.name)
     try:
-        with zipfile.ZipFile(temporary, "w", compression=ZIP_COMPRESSION, compresslevel=9) as archive:
+        with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
             for path in sorted(dirs | set(files)):
-                info = zipfile.ZipInfo(path, date_time=ZIP_EPOCH)
-                info.create_system = ZIP_SYSTEM_UNIX
+                info = zipfile.ZipInfo(path, date_time=(1980, 1, 1, 0, 0, 0))
+                info.create_system = 3
                 info.external_attr = ((0o40755 if path.endswith("/") else 0o100644) << 16)
-                info.compress_type = ZIP_COMPRESSION
+                info.compress_type = zipfile.ZIP_DEFLATED
                 archive.writestr(info, files.get(path, b""))
         with zipfile.ZipFile(temporary) as archive:
             if archive.testzip() is not None:
