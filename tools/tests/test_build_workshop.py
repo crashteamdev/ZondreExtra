@@ -77,6 +77,14 @@ class WorkshopBuildTests(unittest.TestCase):
         self.assertEqual(manifest["workshop_id"], "1234567890")
         self.assertEqual(files["ZondreExtra/workshop.txt"].count(b"id=1234567890"), 1)
 
+    def test_explicit_workshop_id_overrides_metadata(self):
+        self.metadata += b"id=100\n"
+        files, _, manifest = self.collect("200")
+        self.assertEqual(manifest["workshop_id"], "200")
+        lines = files["ZondreExtra/workshop.txt"].splitlines()
+        self.assertEqual([line for line in lines if line.startswith(b"id=")], [b"id=200"])
+        self.assertEqual(self.collect()[2]["workshop_id"], "100")
+
     def test_renamed_mod_guid_namespace_and_targets_validated(self):
         mod = self.root / self.config["mods"][0]["source"]
         self.config["mods"][0]["validate_guid_namespace"] = True
@@ -130,9 +138,12 @@ class WorkshopBuildTests(unittest.TestCase):
             self.collect()
 
     def test_preview_dimensions_rejected(self):
-        (self.root / "preview.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x00\x00\x00\rIHDR" + struct.pack(">II", 512, 256))
-        with self.assertRaisesRegex(ValueError, "256x256"):
-            self.collect()
+        header = (self.root / "preview.png").read_bytes()[:16]
+        for width, height in ((512, 256), (128, 128)):
+            with self.subTest(width=width, height=height):
+                (self.root / "preview.png").write_bytes(header + struct.pack(">II", width, height))
+                with self.assertRaisesRegex(ValueError, "256x256"):
+                    self.collect()
 
     def test_deterministic_zip_and_previous_build_survives_failure(self):
         output = self.root / "dist/ZondreExtra.zip"

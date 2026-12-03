@@ -107,7 +107,7 @@ def collect(root, config, metadata, workshop_id=None):
         raise ValueError("Preview must be a PNG")
     width, height = struct.unpack(">II", preview[16:24])
     # Verified against SteamWorkshopItem.validatePreviewImage in PZ 42.21.
-    if width != height or width not in (256, 512) or len(preview) > 1024000:
+    if (width, height) not in ((256, 256), (512, 512)) or len(preview) > 1024000:
         raise ValueError("Preview must be 256x256 or 512x512, at most 1,024,000 bytes")
     text = metadata.decode("utf-8-sig")
     values = properties(metadata)
