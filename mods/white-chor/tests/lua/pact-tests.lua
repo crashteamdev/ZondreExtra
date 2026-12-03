@@ -57,13 +57,14 @@ playerInv:Remove(taskItem); playerInv:AddItem(forged); x=1180
 assert(not P.deliver(h,destination,bags[destination.id],p),'Copying a token does not reproduce the physical item')
 playerInv:Remove(forged); playerInv:AddItem(taskItem)
 local backpack=instanceItem('Base.Bag_DuffelBag'); playerInv:Remove(taskItem)
+for i=1,513 do backpack:getInventory():AddItem(instanceItem('Base.Nails')) end
 backpack:getInventory():AddItem(taskItem); playerInv:AddItem(backpack)
 local foodBefore=bags[destination.id]:getInventory():getItems():size()
 assert(P.deliver(h,destination,bags[destination.id],p))
 assert(task.state=='delivered' and task.reward=='food' and P.contains(bags[destination.id]:getInventory(),taskItem))
 assert(bags[destination.id]:getInventory():getItems():size()==foodBefore,'Receipt replaces one actual food item')
 assert(not P.deliver(h,destination,bags[destination.id],p))
-assert(#playerInv.items==2 and playerInv.items[2].md.WhiteChorAid and backpack:getInventory():getItems():size()==0)
+assert(#playerInv.items==2 and playerInv.items[2].md.WhiteChorAid and backpack:getInventory():getItems():size()==513)
 -- Finite debt is not consumed by an unavailable reward and cannot be replayed.
 P.credit(h,p,2); local debt=P.debt(h,p); local owed=debt.credit
 local stock=bags[destination.id]:getInventory(); local removed={}

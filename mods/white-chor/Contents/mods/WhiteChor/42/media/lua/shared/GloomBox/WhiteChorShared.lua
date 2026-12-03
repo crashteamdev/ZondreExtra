@@ -36,6 +36,23 @@ end
 function C.role(actor)
     return actor and actor.factionId == C.faction and C.roles[actor.profileId] or nil
 end
+-- Quest items may be inside a carried bag. Return its owner for the server transfer.
+function C.findCarriedItem(inventory,matches,depth,seen)
+    depth=depth or 0
+    if not inventory or depth>3 or not inventory.getItems then return end
+    seen=seen or {}
+    if seen[inventory] then return end
+    seen[inventory]=true
+    local items=inventory:getItems()
+    for i=0,items:size()-1 do
+        local item=items:get(i)
+        if matches(item) then return item,inventory end
+        if item.getInventory then
+            local found,owner=C.findCarriedItem(item:getInventory(),matches,depth+1,seen)
+            if found then return found,owner end
+        end
+    end
+end
 function C.finite(n)
     return type(n) == "number" and n == n and math.abs(n) < 1000000
 end

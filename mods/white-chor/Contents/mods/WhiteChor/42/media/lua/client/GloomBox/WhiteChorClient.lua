@@ -183,15 +183,10 @@ function K.choice(playerNum,uid,generation,choice)
 end
 -- Client-side hint only; the server still validates the real item before acting.
 function K.carries(inventory,key,depth)
-    depth=depth or 0
-    if not inventory or depth>3 or type(inventory.getItems)~='function' then return false end
-    local items=inventory:getItems()
-    for i=0,math.min(items:size(),256)-1 do
-        local item=items:get(i); local md=item.getModData and item:getModData()
-        if md and md[key] and not md[key..'Delivered'] and not md[key..'Cancelled'] then return true end
-        if item.getInventory and K.carries(item:getInventory(),key,depth+1) then return true end
-    end
-    return false
+    return C.findCarriedItem(inventory,function(item)
+        local md=item.getModData and item:getModData()
+        return md and md[key] and not md[key..'Delivered'] and not md[key..'Cancelled']
+    end,depth)~=nil
 end
 function K.menu(playerNum,context,objects,test)
     if test then return end
@@ -210,15 +205,18 @@ function K.menu(playerNum,context,objects,test)
     if square and square:getBuilding() and p:getZ()==0 then
         add('Это моё жилище',playerNum,K.recruitmentCommand,'chorHome')
     end
-    local inventory=p.getInventory and p:getInventory()
-    local courier=K.carries(inventory,'WhiteChorCourier')
-    local relic=K.carries(inventory,'WhiteChorRelic')
+    local courier,relic
     local seen={}
     local function addBag(item)
         if not item or type(item.getModData)~='function' then return end
         local md=item:getModData()
         if md.WhiteChorShelter and not seen[md.WhiteChorShelter] then
             local site=md.WhiteChorShelter; seen[site]=true
+            if courier==nil then
+                local inventory=p.getInventory and p:getInventory()
+                courier=K.carries(inventory,'WhiteChorCourier')
+                relic=K.carries(inventory,'WhiteChorRelic')
+            end
             add('Попросить порцию из пункта помощи',playerNum,K.societyCommand,'aid',nil,nil,site)
             add('Попросить одежду из запаса',playerNum,K.societyCommand,'clothing',nil,nil,site)
             add('Передать припас или одежду общине',playerNum,K.societyCommand,'donate',nil,nil,site)

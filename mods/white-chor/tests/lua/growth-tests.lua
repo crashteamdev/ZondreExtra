@@ -69,8 +69,8 @@ F.observe(root,{T.player},{},T.hour);assert(root.virtualControl==0.1 and root.vi
 -- Unpaused native time pays once, partial native time receives only the missing supplement.
 world.background={hours=0,plans={},history={}}
 B.clock({});T.time=T.time+3600000;T.hour=T.hour+12;B.clock({})
-assert(B.store().hours==0)
-T.time=T.time+3600000;T.hour=T.hour+4;B.clock({});assert(B.store().hours==8)
+assert(B.store().hours==0 and B.store().planHours==12)
+T.time=T.time+3600000;T.hour=T.hour+4;B.clock({});assert(B.store().hours==8 and B.store().planHours==24)
 local hours=B.store().hours;B.clock({});assert(B.store().hours==hours)
 -- Fair retries: an impossible head plan cannot consume every subsequent eligible retry.
 local try,generate,strategic=B.try,B.generate,F.step

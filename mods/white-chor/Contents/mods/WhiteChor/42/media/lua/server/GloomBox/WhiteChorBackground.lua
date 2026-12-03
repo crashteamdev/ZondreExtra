@@ -11,6 +11,8 @@ local function site(id)
 end
 function B.store()
     local d=C.world.store(); d.background=d.background or {version=1,hours=0,sequence=0,plans={},history={},cursor=1,nextPlanHour=0}
+    -- Existing plan deadlines were relative to the accumulated offline supplement.
+    if d.background.planHours==nil then d.background.planHours=d.background.hours end
     return d.background
 end
 function B.clock(players)
@@ -18,17 +20,20 @@ function B.clock(players)
     -- A long process gap is treated as downtime, with bounded catch-up. No game clock is advanced.
     local gameHour=hour()
     local nativeElapsed=math.max(0,gameHour-(d.lastGameHour or gameHour))
+    local supplement=0
     if d.empty or #players==0 or elapsed>120000 then
         local nominal=math.min(B.settings.maxCatchupHours,elapsed/3600000*B.settings.hoursPerRealHour)
-        d.hours=d.hours+math.max(0,nominal-nativeElapsed)
+        supplement=math.max(0,nominal-nativeElapsed)
     end
+    d.hours=d.hours+supplement -- city simulation already includes native game time
+    d.planHours=d.planHours+nativeElapsed+supplement
     d.lastMs=at; d.lastGameHour=gameHour; d.empty=#players==0
 end
 function B.finish(plan,state,reason)
     local d=B.store(); local found=false
     for i,p in ipairs(d.plans) do if p==plan then table.remove(d.plans,i); found=true; break end end
     if not found then return end
-    d.history[#d.history+1]={id=plan.id,kind=plan.kind,groupId=plan.groupId,state=state,reason=reason,hours=d.hours}
+    d.history[#d.history+1]={id=plan.id,kind=plan.kind,groupId=plan.groupId,state=state,reason=reason,hours=d.planHours}
     while #d.history>32 do table.remove(d.history,1) end
 end
 function B.fulfill(kind,groupId,from,to)
@@ -52,7 +57,7 @@ function B.enqueue(kind,g,from,to)
     if n>=B.settings.maxPerGroup then return false end
     d.sequence=d.sequence+1
     d.plans[#d.plans+1]={id='chor-plan:'..d.sequence,kind=kind,groupId=g.id,from=from,to=to,
-        created=d.hours,expires=d.hours+B.settings.ttlHours,state='queued'}
+        created=d.planHours,expires=d.planHours+B.settings.ttlHours,state='queued'}
     return true
 end
 local function planFromHome(g,home,budget)
@@ -83,8 +88,8 @@ local function planFromHome(g,home,budget)
     return budget
 end
 function B.generate()
-    local d=B.store(); if d.hours<d.nextPlanHour then return end
-    d.nextPlanHour=d.hours+B.settings.planGapHours
+    local d=B.store(); if d.planHours<d.nextPlanHour then return end
+    d.nextPlanHour=d.planHours+B.settings.planGapHours
     local groups=C.world.store().groups; local budget=B.settings.maxNewPerStep
     for _=1,#groups do
         if budget<=0 then break end
@@ -172,7 +177,7 @@ function B.step(players)
     if C.cityBackground then C.cityBackground.step(players) end
     local d=B.store(); local remove={}
     for _,p in ipairs(d.plans) do
-        if d.hours>=p.expires then remove[#remove+1]=p
+        if d.planHours>=p.expires then remove[#remove+1]=p
         elseif p.state=='working' and now()-(p.workMs or 0)>130000 then p.state='queued' end
     end
     for _,p in ipairs(remove) do B.finish(p,'expired','planning_lifetime') end

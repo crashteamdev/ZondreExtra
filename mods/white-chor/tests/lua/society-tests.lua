@@ -114,6 +114,18 @@ K.menu(0,context,{{getItem=function() return bag end}},false)
 assert(menu['Белый хор'] and menu['Попросить порцию из пункта помощи'])
 -- Courier delivery and relic options appear only when the player carries those items.
 assert(menu['Взять курьерское письмо'] and not menu['Доставить курьерское письмо'] and not menu['Вернуть тетрадь первого голоса'])
+local bagInventory=T.societyInventory()
+local originalInventory=p.getInventory
+p.getInventory=function() return bagInventory end
+for i=1,256 do bagInventory:AddItem(instanceItem('Base.Nails')) end
+local letter=bagInventory:AddItem(instanceItem('Base.Notebook'))
+letter.md.WhiteChorCourier='late-letter'
+local pack=bagInventory:AddItem(instanceItem('Base.Bag_DuffelBag')):getInventory()
+for i=1,256 do pack:AddItem(instanceItem('Base.Nails')) end
+pack:AddItem(instanceItem('Base.Notebook')).md.WhiteChorRelic='late-relic'
+menu={}; K.menu(0,context,{{getItem=function() return bag end}},false)
+assert(menu['Доставить курьерское письмо'] and menu['Вернуть тетрадь первого голоса'], 'Quest actions must include late inventory entries')
+p.getInventory=originalInventory
 K.societyCommand(0,'aid',nil,nil,site.id)
 assert(T.hello[3]=='societyAction' and T.hello[4].siteId==site.id)
 instanceItem=factory; ProjectALife.Reputation.playerKey=reputation

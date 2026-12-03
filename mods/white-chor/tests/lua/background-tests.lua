@@ -107,10 +107,26 @@ for i=1,3 do
     local supply=plan('supply')
     assert(supply and #d.plans==2 and B.pending(expansion))
     B.fulfill('supply',parent.id,root.id,supply.to)
-    d.hours=d.nextPlanHour; B.generate()
+    d.planHours=d.nextPlanHour; B.generate()
     visited[plan('supply').to]=true
 end
 assert(visited[destination.id] and visited[second.id], 'Supply planning must rotate through eligible destinations')
+-- An older save has deadlines measured from accumulated offline hours.
+world.background={hours=30,sequence=1,cursor=1,nextPlanHour=42,lastGameHour=T.hour,lastMs=T.time,
+    plans={{id='old-plan',kind='expand',groupId=parent.id,from=root.id,state='queued',created=10,expires=45}},history={}}
+d=world.background
+S.clientsReady=function() return false end
+local function onlineHours(n)
+    T.hour=T.hour+n; T.time=T.time+60000; B.step({T.player})
+end
+onlineHours(11)
+assert(#d.plans==1 and d.nextPlanHour==42, 'Preserve remaining time on saved deadlines')
+onlineHours(1)
+assert(plan('supply') and plan('supply').created==42, 'Online game time must trigger recurring planning')
+onlineHours(3)
+assert(#d.history==1 and d.history[1].id=='old-plan' and d.history[1].state=='expired' and d.history[1].hours==45)
+assert(d.hours==30, 'Native time must not be added to the city economy supplement')
+T.hour=gameHour
 C.defense.active[root.id]=nil; T.player.getX=playerX
 getCell,S.clientsReady,instanceItem,E.accessible,E.bag,ZombRand,U.route,A.ActorRegistry.update=cell,ready,factory,accessible,bag,random,route,update
 E.publicSquare=public

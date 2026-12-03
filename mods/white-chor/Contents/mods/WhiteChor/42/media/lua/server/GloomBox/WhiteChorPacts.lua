@@ -33,24 +33,16 @@ function Pacts.items(inv)
     return out
 end
 function Pacts.contains(inv,item)
-    for _,v in ipairs(Pacts.items(inv)) do if v==item then return true end end
+    if not inv or not inv.getItems then return false end
+    local list=inv:getItems()
+    for i=0,list:size()-1 do if list:get(i)==item then return true end end
     return false
 end
 function Pacts.find(inv,id)
     for _,item in ipairs(Pacts.items(inv)) do if Pacts.itemId(item)==id then return item end end
 end
-function Pacts.seek(inv,id,depth,budget)
-    depth=depth or 0; budget=budget or {left=512,seen={}}
-    if not inv or depth>3 or budget.seen[inv] then return end
-    budget.seen[inv]=true
-    for _,item in ipairs(Pacts.items(inv)) do
-        if budget.left<=0 then return end; budget.left=budget.left-1
-        if Pacts.itemId(item)==id then return item,inv end
-        if item.getInventory then
-            local found,owner=Pacts.seek(item:getInventory(),id,depth+1,budget)
-            if found then return found,owner end
-        end
-    end
+function Pacts.seek(inv,id)
+    return C.findCarriedItem(inv,function(item) return Pacts.itemId(item)==id end)
 end
 function Pacts.transfer(item,from,to)
     if not Pacts.contains(from,item) or from==to then return false end
