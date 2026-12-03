@@ -1,0 +1,38 @@
+/* Internal event prop, not craftable or lootable. Native PipeBomb visuals. */
+module GloomBoxWhiteChor
+{
+    item PurificationCharge
+    {
+        DisplayCategory = Explosives,
+        ItemType = base:weapon,
+        Weight = 1.5,
+        Icon = PipeBomb,
+        ExplosionPower = 70,
+        ExplosionRange = 4,
+        ExplosionSound = PipeBombExplode,
+        ExplosionTimer = 0,
+        ExplosionDuration = 0,
+        SensorRange = 0,
+        NoiseRange = 80,
+        FireRange = 0,
+        FireStartingEnergy = 0,
+        FireStartingChance = 0,
+        SmokeRange = 0,
+        MaxDamage = 0.0,
+        MaxHitcount = 0,
+        MaxRange = 10.0,
+        MinDamage = 0.0,
+        MinimumSwingtime = 1.5,
+        PhysicsObject = Base.PipeBomb,
+        PlacedSprite = constructedobjects_01_32,
+        SwingAmountBeforeImpact = 0.1,
+        SwingAnim = Throw,
+        SwingSound = PipeBombThrow,
+        Swingtime = 1.5,
+        Tooltip = Tooltip_Trap,
+        UseSelf = true,
+        WeaponSprite = PipeBomb,
+        WorldStaticModel = PipeBomb,
+        ConditionMax = 1,
+    }
+}

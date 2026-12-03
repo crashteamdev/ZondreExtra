@@ -1,0 +1,21 @@
+{
+  "Sandbox_GloomBoxWhiteChor": "White Choir",
+  "Sandbox_GloomBoxWhiteChor_Enabled": "Enable White Choir",
+  "Sandbox_GloomBoxWhiteChor_Enabled_tooltip": "Disabling ends scenes without blasts; community records are kept.",
+  "Sandbox_GloomBoxWhiteChor_PurificationBlasts": "Cleanser blasts",
+  "Sandbox_GloomBoxWhiteChor_PurificationBlasts_tooltip": "When off, cleansers only gather crowds and never detonate.",
+  "Sandbox_GloomBoxWhiteChor_SceneGapMinHours": "Minimum gap between large scenes (h)",
+  "Sandbox_GloomBoxWhiteChor_SceneGapMinHours_tooltip": "In-game hours between processions, vigils and calls.",
+  "Sandbox_GloomBoxWhiteChor_SceneGapMaxHours": "Maximum gap between large scenes (h)",
+  "Sandbox_GloomBoxWhiteChor_SceneGapMaxHours_tooltip": "Upper bound of the random gap.",
+  "Sandbox_GloomBoxWhiteChor_WorldLetters": "Letters in the world",
+  "Sandbox_GloomBoxWhiteChor_WorldLetters_tooltip": "Choir notes appear in loaded areas near players.",
+  "Sandbox_GloomBoxWhiteChor_WorldLetterGapHours": "Letter interval (h)",
+  "Sandbox_GloomBoxWhiteChor_WorldLetterGapHours_tooltip": "Base interval; district influence shortens it by up to half.",
+  "Sandbox_GloomBoxWhiteChor_Theft": "Theft during visits",
+  "Sandbox_GloomBoxWhiteChor_Theft_tooltip": "Zealous communities may take small supplies from a marked home.",
+  "Sandbox_GloomBoxWhiteChor_MaxShelters": "Aid shelters per world",
+  "Sandbox_GloomBoxWhiteChor_MaxShelters_tooltip": "Shelters open at the same time.",
+  "Sandbox_GloomBoxWhiteChor_Caravans": "Caravans",
+  "Sandbox_GloomBoxWhiteChor_Caravans_tooltip": "Keepers carry real canned food between aid shelters."
+}

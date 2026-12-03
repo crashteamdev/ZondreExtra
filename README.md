@@ -2,7 +2,9 @@
 
 Project Zomboid (Build 42.22.2) extensions for the Zondre server.
 
-Current prepared bundle **0.1.17** targets Project A-Life 1.5.4 for Settlement. Followers already riding with an A-Life crew keep their seats.
+Current prepared bundle **0.1.18** adds WhiteChor 0.5.16, an optional Project A-Life faction with processions, aid shelters and supply caravans. See the [component and migration guide](mods/white-chor/README.md).
+
+Version 0.1.17 targets Project A-Life 1.5.4 for Settlement. Followers already riding with an A-Life crew keep their seats.
 
 Version 0.1.16 added measurable Laya decisions, safe work fallback,
 hybrid work ranking and occupied-slot polling; see [decision policy](mods/zondre-settlement/DECISIONS.md).
@@ -63,6 +65,9 @@ mods/                     one source folder per component mod (B42 layout)
   zondre-zombie-dismemberment/
     Contents/mods/ZondreZombieDismemberment/{common,42}
     tests/                cuts, corpses, MP protocol, memory; native Kahlua checks
+  white-chor/
+    Contents/mods/WhiteChor/{common,42}
+    tests/                native Kahlua regressions and Workshop validation
 upstream/                 pristine third-party mods we fork (for diffs)
 services/laya-bridge/      private inference bridge, deployment and tests (not Workshop content)
 tools/
@@ -80,7 +85,7 @@ dist/                     generated ZondreExtra.zip (git-ignored)
 bash tools/build-workshop.sh
 ```
 
-Архив: `dist/ZondreExtra.zip`. Это **один Workshop item** с шестью независимыми
+Архив: `dist/ZondreExtra.zip`. Это **один Workshop item** с семью независимыми
 Mod ID, а не отдельная публикация каждого форка. Инструкция первой загрузки,
 обновлений и статуса разрешений: [workshop/README.md](workshop/README.md).
 Повторная сборка заменяет только сгенерированный ZIP; публикация/сервер не меняются.
@@ -101,7 +106,7 @@ Project A-Life 1.5.4 (item `3803984183`, manifest `2865504447189745152`),
 with its `mods/ProjectALifeNPCs` directory under `alife/`, and Zombie
 Dismemberment (item `3811483602`, manifest `5289318737283597252`), with its
 `mods/` directory under `upstream/zombie-dismemberment-3811483602/`.
-The Workshop builder only includes the six component mods.
+The Workshop builder only includes the seven component mods.
 
 The script uses Docker to build a tiny `alpine + lua5.1` image on first run,
 syntax-checks every Lua file (`luac -p`) and runs the suites. `VERBOSE=1` prints

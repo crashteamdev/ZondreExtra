@@ -1,0 +1,21 @@
+{
+  "Sandbox_GloomBoxWhiteChor": "Белый хор",
+  "Sandbox_GloomBoxWhiteChor_Enabled": "Включить Белый хор",
+  "Sandbox_GloomBoxWhiteChor_Enabled_tooltip": "Выключение завершает сцены без подрывов; записи общин сохраняются.",
+  "Sandbox_GloomBoxWhiteChor_PurificationBlasts": "Подрывы очищающих",
+  "Sandbox_GloomBoxWhiteChor_PurificationBlasts_tooltip": "Если выключено, очищающие только собирают толпу и не взрываются.",
+  "Sandbox_GloomBoxWhiteChor_SceneGapMinHours": "Минимальный интервал крупных встреч (ч)",
+  "Sandbox_GloomBoxWhiteChor_SceneGapMinHours_tooltip": "Игровые часы между процессиями, бдениями и призывами.",
+  "Sandbox_GloomBoxWhiteChor_SceneGapMaxHours": "Максимальный интервал крупных встреч (ч)",
+  "Sandbox_GloomBoxWhiteChor_SceneGapMaxHours_tooltip": "Верхняя граница случайного интервала.",
+  "Sandbox_GloomBoxWhiteChor_WorldLetters": "Послания в мире",
+  "Sandbox_GloomBoxWhiteChor_WorldLetters_tooltip": "Записки хора появляются в загруженных районах рядом с игроками.",
+  "Sandbox_GloomBoxWhiteChor_WorldLetterGapHours": "Интервал посланий (ч)",
+  "Sandbox_GloomBoxWhiteChor_WorldLetterGapHours_tooltip": "Базовый интервал; влияние общин в районе сокращает его до половины.",
+  "Sandbox_GloomBoxWhiteChor_Theft": "Кражи при визитах",
+  "Sandbox_GloomBoxWhiteChor_Theft_tooltip": "Фанатичные общины могут уносить мелкие припасы из отмеченного жилища.",
+  "Sandbox_GloomBoxWhiteChor_MaxShelters": "Пунктов помощи на мир",
+  "Sandbox_GloomBoxWhiteChor_MaxShelters_tooltip": "Одновременно открытых пунктов помощи.",
+  "Sandbox_GloomBoxWhiteChor_Caravans": "Караваны",
+  "Sandbox_GloomBoxWhiteChor_Caravans_tooltip": "Хранители переносят настоящие консервы между пунктами помощи."
+}
