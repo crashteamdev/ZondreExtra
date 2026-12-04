@@ -124,9 +124,9 @@ def collect(root, config, metadata, workshop_id=None):
     files[f"{name}/workshop.txt"] = ("\n".join(lines) + "\n").encode("utf-8")
     files[f"{name}/preview.png"] = preview
     hashes = {path: hashlib.sha256(data).hexdigest() for path, data in sorted(files.items())}
-    digest = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
+    content_sha256 = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
     manifest = {"package": name, "version": config["version"], "workshop_id": item_id or None,
-                "mods": [m["id"] for m in config["mods"]], "content_sha256": digest,
+                "mods": [m["id"] for m in config["mods"]], "content_sha256": content_sha256,
                 "files": hashes, "publication_permissions": "not verified"}
     files[f"{name}/build-manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
     for path in files:
