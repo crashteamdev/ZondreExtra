@@ -77,7 +77,7 @@ ID `3812237939` уже сохранён в `workshop/workshop.txt`; обычна
 его для обновления этого же item. При необходимости его можно передать явно:
 
 ```bash
-bash tools/build-workshop.sh --workshop-id 3812237939
+bash tools/build-workshop.sh --item-id 3812237939
 ```
 
 Замените содержимое **той же** папки ZondreExtra на Windows и обновите существующий

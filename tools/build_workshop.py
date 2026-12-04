@@ -140,7 +140,7 @@ def collect(root, config, metadata, workshop_id=None):
         "https://projectzomboid.com/blog/modding-policy/\n"
         "Extract ZondreExtra into %UserProfile%\\Zomboid\\Workshop\\ on the Steam/PZ PC.\n"
         "In PZ: Workshop > Create and update items > ZondreExtra.\n"
-        "First upload: no id field. Later: build with --workshop-id YOUR_ZONDREEXTRA_ITEM_ID.\n"
+        "First upload: no id field. Later: build with --item-id YOUR_ZONDREEXTRA_ITEM_ID.\n"
         "Keep the same ID on updates; do not use an original author's ID or White Choir's ID.\n"
         "Original mods must not be enabled together with their Zondre forks.\n"
         "See workshop.txt for the complete included mod list and original credits.\n"
@@ -176,7 +176,7 @@ def build(root, output, workshop_id=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--workshop-id", help="Your ZondreExtra Workshop item ID for subsequent updates")
+    parser.add_argument("--item-id", dest="workshop_id", help="Your ZondreExtra Workshop item ID for subsequent updates")
     parser.add_argument("--output", type=Path, default=ROOT / "dist/ZondreExtra.zip")
     args = parser.parse_args()
     try:
