@@ -13,6 +13,12 @@ builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 
 
+class PropertiesTests(unittest.TestCase):
+    def test_metadata_with_bom_comments_and_equals_in_value(self):
+        metadata = "#ignored=value\r\nno separator\r\nname=First=Mod\r\n".encode("utf-8-sig")
+        self.assertEqual(builder.properties(metadata), {"name": "First=Mod"})
+
+
 class WorkshopBuildTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

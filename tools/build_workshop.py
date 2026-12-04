@@ -25,8 +25,8 @@ def source_path(root, relative):
 
 
 def properties(data):
-    return dict(line.split("=", 1) for line in data.decode("utf-8-sig").splitlines()
-                if "=" in line and not line.startswith("#"))
+    lines = data.decode("utf-8-sig").splitlines()
+    return dict(line.split("=", 1) for line in lines if "=" in line and not line.startswith("#"))
 
 
 def validate_guid_namespace(source, mod_id, infos):
@@ -159,7 +159,7 @@ def build(root, output, workshop_id=None):
         temporary = Path(temp.name)
     try:
         with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-            for path in sorted(dirs | set(files)):
+            for path in sorted(dirs):
                 info = zipfile.ZipInfo(path, date_time=(1980, 1, 1, 0, 0, 0))
                 info.create_system = 3
                 info.external_attr = ((0o40755 if path.endswith("/") else 0o100644) << 16)
