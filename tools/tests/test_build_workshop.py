@@ -6,6 +6,7 @@ import struct
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
 
 script = Path(__file__).resolve().parents[1] / "build_workshop.py"
 spec = importlib.util.spec_from_file_location("builder", script)
@@ -133,6 +134,17 @@ class WorkshopBuildTests(unittest.TestCase):
         (self.root / "preview.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x00\x00\x00\rIHDR" + struct.pack(">II", 512, 256))
         with self.assertRaisesRegex(ValueError, "256x256"):
             self.collect()
+
+    def test_manifest_mismatch_preserves_previous_archive(self):
+        output = self.root / "dist/ZondreExtra.zip"
+        builder.build(self.root, output)
+        previous = output.read_bytes()
+        files, dirs, manifest = self.collect()
+        files["ZondreExtra/workshop.txt"] += b"title=Changed\n"
+        with patch.object(builder, "collect", return_value=(files, dirs, manifest)):
+            with self.assertRaisesRegex(ValueError, "does not match manifest: ZondreExtra/workshop.txt"):
+                builder.build(self.root, output)
+        self.assertEqual(output.read_bytes(), previous)
 
     def test_deterministic_zip_and_previous_build_survives_failure(self):
         output = self.root / "dist/ZondreExtra.zip"

@@ -148,6 +148,14 @@ def collect(root, config, metadata, workshop_id=None):
     return files, dirs, manifest
 
 
+def archived_sha256(archive_path, member):
+    digest = hashlib.sha256()
+    with zipfile.ZipFile(archive_path) as archive, archive.open(member) as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def build(root, output, workshop_id=None):
     if output.suffix.lower() != ".zip":
         raise ValueError("Output must be a generated .zip archive")
@@ -168,6 +176,9 @@ def build(root, output, workshop_id=None):
         with zipfile.ZipFile(temporary) as archive:
             if archive.testzip() is not None:
                 raise ValueError("ZIP integrity check failed")
+        for member, expected in manifest["files"].items():
+            if archived_sha256(temporary, member) != expected:
+                raise ValueError(f"ZIP content does not match manifest: {member}")
         os.replace(temporary, output)
     finally:
         temporary.unlink(missing_ok=True)
