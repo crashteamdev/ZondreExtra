@@ -29,6 +29,21 @@ describe("ZondreSettlement hooks", function()
         assert_nil(status["talk.respond"])
     end)
 
+    it("rechecks outsider hostility when the settlement changes owners", function()
+        local t = H.boot({ mode = "server", client = false })
+        local state, hooks = t.ZS.State, t.ZS.Hooks
+        t.player("alice", 100, 100)
+        local bob = t.player("bob", 101, 100)
+        local outsider = { uid = "stranger", memory = {} }
+        local function stance(_, player)
+            return player == bob and "hostile" or "neutral"
+        end
+        state.setTerritory("home", { sid = "home", owners = { alice = true } })
+        assert_false(hooks.outsiderHostileTo(outsider, "home", stance))
+        state.setTerritory("home", { sid = "home", owners = { bob = true } })
+        assert_true(hooks.outsiderHostileTo(outsider, "home", stance))
+    end)
+
     it("is idempotent: a second install does not wrap twice", function()
         local t = H.boot({ mode = "server", client = false })
         local before = t.A.Relations.status
