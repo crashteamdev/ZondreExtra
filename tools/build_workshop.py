@@ -11,6 +11,8 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
+PREVIEW_MAX_BYTES = 1024 * 1024
+PREVIEW_DIMENSIONS = {(256, 256), (512, 512)}
 BLOCKED = {".exe", ".dll", ".bat", ".app", ".dylib", ".sh", ".so", ".zip",
            ".py", ".java", ".class", ".pyc"}
 
@@ -107,8 +109,8 @@ def collect(root, config, metadata, workshop_id=None):
         raise ValueError("Preview must be a PNG")
     width, height = struct.unpack(">II", preview[16:24])
     # Verified against SteamWorkshopItem.validatePreviewImage in PZ 42.21.
-    if width != height or width not in (256, 512) or len(preview) > 1_024_000:
-        raise ValueError("Preview must be 256x256 or 512x512, at most 1,024,000 bytes")
+    if (width, height) not in PREVIEW_DIMENSIONS or len(preview) > PREVIEW_MAX_BYTES:
+        raise ValueError(f"Preview must be 256x256 or 512x512, at most {PREVIEW_MAX_BYTES:,} bytes")
     text = metadata.decode("utf-8-sig")
     values = properties(metadata)
     if values.get("version") != "1" or values.get("visibility") not in {
