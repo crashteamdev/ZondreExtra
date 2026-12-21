@@ -120,7 +120,9 @@ function Hooks.outsiderHostileTo(outsider, sid, originalStance)
     local now = ZS.nowMs()
     local key = tostring(outsider.uid) .. "|" .. tostring(sid)
     local cached = hostileCache[key]
-    if cached ~= nil and now - cached.at < 2000 then return cached.value end
+    if cached ~= nil and cached.revision == State.revision and now - cached.at < 2000 then
+        return cached.value
+    end
     local value = false
     local memory = type(outsider.memory) == "table" and outsider.memory or {}
     if memory.hostileOverride == true then
@@ -131,7 +133,7 @@ function Hooks.outsiderHostileTo(outsider, sid, originalStance)
             if ok and stance == "hostile" then value = true; break end
         end
     end
-    hostileCache[key] = { at = now, value = value }
+    hostileCache[key] = { at = now, value = value, revision = State.revision }
     return value
 end
 
