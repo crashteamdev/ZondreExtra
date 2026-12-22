@@ -11,6 +11,8 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
+PREVIEW_MAX_BYTES = 1024 * 1024
+PREVIEW_SIZES = {(256, 256), (512, 512)}
 BLOCKED = {".exe", ".dll", ".bat", ".app", ".dylib", ".sh", ".so", ".zip",
            ".py", ".java", ".class", ".pyc"}
 
@@ -76,10 +78,12 @@ def collect(root, config, metadata, workshop_id=None):
                 raise ValueError(f"Unexpected Mod ID in {info}")
         if mod.get("validate_guid_namespace"):
             validate_guid_namespace(source, expected, infos)
-        if expected.casefold() in ids or source.name.casefold() in names:
+        id_key = expected.casefold()
+        folder_key = source.name.casefold()
+        if id_key in ids or folder_key in names:
             raise ValueError(f"Duplicate Mod ID/folder: {expected}")
-        ids.add(expected.casefold())
-        names.add(source.name.casefold())
+        ids.add(id_key)
+        names.add(folder_key)
         prefix = f"{name}/Contents/mods/{source.name}"
         # The 42.22 dedicated server walks both paths in every active mod layer.
         layers = {"common"} | {info.parent.name for info in infos}
@@ -107,7 +111,7 @@ def collect(root, config, metadata, workshop_id=None):
         raise ValueError("Preview must be a PNG")
     width, height = struct.unpack(">II", preview[16:24])
     # Verified against SteamWorkshopItem.validatePreviewImage in PZ 42.21.
-    if width != height or width not in (256, 512) or len(preview) > 1_024_000:
+    if (width, height) not in PREVIEW_SIZES or len(preview) > PREVIEW_MAX_BYTES:
         raise ValueError("Preview must be 256x256 or 512x512, at most 1,024,000 bytes")
     text = metadata.decode("utf-8-sig")
     values = properties(metadata)
